@@ -1,11 +1,11 @@
 # 豆包输入法 macOS 离线语音模型分析
 
 > [!NOTE]
-> `main` 分支记录豆包输入法 macOS `1.1.2` 的静态分析结果与验证工具。旧版归档在 Git Tag（例如 `git checkout tags/macos_1.1.0`）。本项目仅用于技术学习以及安全与架构研究，使用前请先阅读[合规与使用边界](#合规与使用边界)。
+> `main` 分支记录豆包输入法 macOS `1.2.1` 的静态分析结果与验证工具。旧版归档在 Git Tag（例如 `git checkout tags/macos_1.1.0`）。本项目仅用于技术学习以及安全与架构研究，使用前请先阅读[合规与使用边界](#合规与使用边界)。
 
 ## 核心结论
 
-豆包输入法 macOS `1.1.2` 包含专业版（1.48 GB）和通用版（463 MB）两套离线 ASR 模型，以及 108 MB 上下文辅助词典。
+豆包输入法 macOS `1.2.1` 包含专业版（1.48 GB）和通用版（463 MB）两套离线 ASR 模型，以及 108 MB 上下文辅助词典。
 
 - 每套 ASR 模型只包含 6 个内部文件。ASR 权重采用 MNN 格式，打包在 `stream.packed` 与 `nonstream.packed`（通用版文件名为 `no_stream.packed`）中；VAD 网络继续使用 `vad_v4.pth.pthlite`。两套模型的 VAD 网络、fbank 参数和 CMVN 矩阵完全一致。
 - 专业版（`LiteASRP_v1.2.0_7`）将流式和非流式权重分开保存（`share_weight: false`），非流式路径独立提取特征并在 Apple Metal GPU 上运行。
@@ -14,9 +14,9 @@
 - FLUTE v2 与 v3 的内部文件正文采用同一条 XOR 公式还原：`P[i] = C[i] ^ b"symphony"[i % 8] ^ (i & 255)`，其中 `i` 是每个内部文件内的相对字节偏移。
 - 官方离线包托管在 `byteeffecttos.com` CDN。在 LuLu 防火墙中仅放行 `effect.snssdk.com:443` 和 `*.byteeffecttos.com:443` 即可下载模型；下载完成后，断网状态下本地离线转写仍然正常。
 
-## 1.1.2 模型清单
+## 1.2.1 模型清单
 
-下表列出豆包输入法 macOS `1.1.2` 离线语音功能的 3 个组件。
+下表列出豆包输入法 macOS `1.2.1` 离线语音功能的 3 个组件。
 
 | 属性 | 专业版（`acllm_pro_model_mac`） | 通用版（`acllm_general_model_mac`） | 上下文辅助（`acllm_context_model_mac`） |
 | :--- | :--- | :--- | :--- |
@@ -43,13 +43,13 @@
 
 下图基于 [专业版配置](model-config/pro-config.yaml)、[通用版配置](model-config/general-config.yaml) 以及 `.packed` 内部图结构绘制，展示 VAD 与尾静音快检、流式实时路径，以及专业版独立权重与通用版共享骨干的差异。
 
-![豆包输入法 1.1.2 离线语音识别架构](diagrams/doubao-asr-architecture.png)
+![豆包输入法 1.2.1 离线语音识别架构](diagrams/doubao-asr-architecture.png)
 
 [查看架构图原图](diagrams/doubao-asr-architecture.png) · [Graphviz 源码](diagrams/doubao-asr-architecture.dot) · [架构图说明与重新渲染步骤](diagrams/README.md)
 
 ## 复现容器校验与模型提取
 
-仓库不提供模型源包或权重。运行下列命令前，先在本地豆包输入法中下载离线语音模型。工具支持 `1.1.2` 专业版、通用版和 `1.1.0` 旧版模型。
+仓库不提供模型源包或权重。运行下列命令前，先在本地豆包输入法中下载离线语音模型。工具支持 `1.2.1` 专业版、通用版和 `1.1.0` 旧版模型。
 
 1. 安装 Python 依赖（需要 Python 3.11 或更高版本）：
 
@@ -129,9 +129,10 @@ doubao-ime-analysis/
 
 | 项目 | 详情 |
 | :--- | :--- |
-| 目标应用 | 豆包输入法 macOS `1.1.2`（Build `1`，Wave `1.1.2.2`，Build Number `1010202`） |
-| 主程序 SHA-256 | `c36348f714eb4e9883487d1b7b96e1ad5e57d1d13545da084173b4785173df7b` |
-| 测试环境 | macOS 27.2.1 (`26B131`) · MacBook Air Apple M5 (16 GB) · Python 3.12.12 |
+| 目标应用 | 豆包输入法 macOS `1.2.1`（Build `1`，Wave `1.2.1.2`，Build Number `1020102`） |
+| 主程序 SHA-256 | `f10720264429d1e44dd87b88fa03925f364ae9c48ba3f1f7fdeff519aafad5f2` |
+| 模型校验环境 | macOS 27.2.1 (`26B131`) · MacBook Air Apple M5 (16 GB) · Python 3.12.12 |
+| 安装包扫描来源 | `DoubaoImeInstaller_v1020102_release_20261223_173313_9baf16f6.zip`（2026-12-23，Linux Python 3.12.16 只读扫描） |
 | 运行依赖 | `numpy==2.3.5` · `pycryptodome==3.23.0` |
 
 ## 合规与使用边界

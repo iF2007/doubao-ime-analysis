@@ -1,523 +1,523 @@
 {
-  "app_version": "1.1.2",
+  "app_version": "1.2.1",
   "path": "/Library/Input Methods/DoubaoIme.app/Contents/MacOS/DoubaoIme",
-  "binary_sha256": "c36348f714eb4e9883487d1b7b96e1ad5e57d1d13545da084173b4785173df7b",
+  "binary_sha256": "f10720264429d1e44dd87b88fa03925f364ae9c48ba3f1f7fdeff519aafad5f2",
   "mnn_string_count": 501,
   "matches": [
     {
-      "offset": 20323856,
+      "offset": 22348400,
       "text": "flute::asr::ntp_cif::PromptProcessor"
     },
     {
-      "offset": 20324048,
+      "offset": 22348592,
       "text": "flute::asr::ntp_cif::PantherLLMEngineCreator"
     },
     {
-      "offset": 20430859,
+      "offset": 22455371,
       "text": "N7panther4lite3cpu26QW4ConformerLayerRopeChunkE"
     },
     {
-      "offset": 20430879,
+      "offset": 22455391,
       "text": "QW4ConformerLayerRopeChunkE"
     },
     {
-      "offset": 20432128,
+      "offset": 22456640,
       "text": "N7panther4lite3cpu19W4A8Gpt2TransformerE"
     },
     {
-      "offset": 20432148,
+      "offset": 22456660,
       "text": "W4A8Gpt2TransformerE"
     },
     {
-      "offset": 21468685,
+      "offset": 23544209,
       "text": "flute.asr.ntp_cif.AsrExecutorWithContext"
     },
     {
-      "offset": 21468726,
+      "offset": 23544250,
       "text": "flute.asr.ntp_cif.AsrExecutor"
     },
     {
-      "offset": 21468756,
+      "offset": 23544280,
       "text": "flute.asr.ntp_cif.AsrContextExecutor"
     },
     {
-      "offset": 22194130,
+      "offset": 24269638,
       "text": "flute.asr.acllm.GPT2Tokenizer"
     },
     {
-      "offset": 22194160,
+      "offset": 24269668,
       "text": "flute.asr.acllm.HFTokenizer"
     },
     {
-      "offset": 22194188,
+      "offset": 24269696,
       "text": "flute.asr.ntp_cif.PromptProcessor"
     },
     {
-      "offset": 22194222,
+      "offset": 24269730,
       "text": "flute.asr.ntp_cif.DecoderContextActor"
     },
     {
-      "offset": 22194260,
+      "offset": 24269768,
       "text": "flute.asr.ntp_cif.FeatureExtractorActor"
     },
     {
-      "offset": 22194300,
+      "offset": 24269808,
       "text": "flute.asr.ntp_cif.EncoderActor"
     },
     {
-      "offset": 22194331,
+      "offset": 24269839,
       "text": "flute.asr.ntp_cif.TgtSpkEncoderActor"
     },
     {
-      "offset": 22194368,
+      "offset": 24269876,
       "text": "flute.asr.ntp_cif.DecoderActor"
     },
     {
-      "offset": 22194399,
+      "offset": 24269907,
       "text": "flute.asr.ntp_cif.DecoderMixerActor"
     },
     {
-      "offset": 22194435,
+      "offset": 24269943,
       "text": "flute.asr.ntp_cif.DecoderPostActor"
     },
     {
-      "offset": 22194470,
+      "offset": 24269978,
       "text": "flute.asr.ntp_cif.PostActor"
     },
     {
-      "offset": 22194498,
+      "offset": 24270006,
       "text": "flute.asr.ntp_cif.PostTrackActor"
     },
     {
-      "offset": 22194531,
+      "offset": 24270039,
       "text": "flute.asr.ntp_cif.PantherLLMStreamContextActor"
     },
     {
-      "offset": 22194578,
+      "offset": 24270086,
       "text": "flute.asr.ntp_cif.PantherLLMNonStreamContextActor"
     },
     {
-      "offset": 22194628,
+      "offset": 24270136,
       "text": "flute.asr.ntp_cif.RagRunner"
     },
     {
-      "offset": 22194656,
+      "offset": 24270164,
       "text": "flute.asr.ntp_cif.IntegrationActor"
     },
     {
-      "offset": 22194691,
+      "offset": 24270199,
       "text": "flute.asr.ntp_cif.IntegrationEngineCreator"
     },
     {
-      "offset": 22194734,
+      "offset": 24270242,
       "text": "flute.asr.ntp_cif.AsrIntentVmActor"
     },
     {
-      "offset": 22226245,
+      "offset": 24301753,
       "text": "flute.vad.TailVadProbeActor"
     },
     {
-      "offset": 22250181,
+      "offset": 24325689,
       "text": "QW4ConformerLayerRopeChunk: ffn1 layernorm init failed[0m"
     },
     {
-      "offset": 22250347,
+      "offset": 24325855,
       "text": "QW4ConformerLayerRopeChunk: attn layernorm init failed[0m"
     },
     {
-      "offset": 22250428,
+      "offset": 24325936,
       "text": "QW4ConformerLayerRopeChunk: is_mha_quant=1, no catcher scales, using dynamic quant_bmm (mode=2)[0m"
     },
     {
-      "offset": 22250554,
+      "offset": 24326062,
       "text": "QW4ConformerLayerRopeChunk: pos_emb_mat_size[%d] != attn_left[%d]+chunk_size[%d][0m"
     },
     {
-      "offset": 22250661,
+      "offset": 24326169,
       "text": "QW4ConformerLayerRopeChunk: pos_rope rebuilt (streaming=%d, f32->bf16=%d, frames=%d->%d, HD=%d, total=%d floats)[0m"
     },
     {
-      "offset": 22250804,
+      "offset": 24326312,
       "text": "QW4ConformerLayerRopeChunk: conv layernorm init failed[0m"
     },
     {
-      "offset": 22250889,
+      "offset": 24326397,
       "text": "QW4ConformerLayerRopeChunk: conv2 init failed[0m"
     },
     {
-      "offset": 22250965,
+      "offset": 24326473,
       "text": "QW4ConformerLayerRopeChunk: conv2 layernorm init failed[0m"
     },
     {
-      "offset": 22251051,
+      "offset": 24326559,
       "text": "QW4ConformerLayerRopeChunk: ffn2 layernorm init failed[0m"
     },
     {
-      "offset": 22251136,
+      "offset": 24326644,
       "text": "QW4ConformerLayerRopeChunk: out layernorm init failed[0m"
     },
     {
-      "offset": 22251220,
+      "offset": 24326728,
       "text": "QW4ConformerLayerRopeChunk: failed to allocate kv_scales_buffer (%d floats)[0m"
     },
     {
-      "offset": 22252211,
+      "offset": 24327719,
       "text": "QW4ConformerLayerRopeChunk: format must be PthBTN[0m"
     },
     {
-      "offset": 22252287,
+      "offset": 24327795,
       "text": "QW4ConformerLayerRopeChunk: attn_left_context < attn_right_context is unsupported now[0m"
     },
     {
-      "offset": 22252496,
+      "offset": 24328004,
       "text": "QW4ConformerLayerRopeChunkKernel: chunk_size error %d![0m"
     },
     {
-      "offset": 22252581,
+      "offset": 24328089,
       "text": "QW4ConformerLayerRopeChunkKernel: stream not support mask![0m"
     },
     {
-      "offset": 22252670,
+      "offset": 24328178,
       "text": "QW4ConformerLayerRopeChunkKernel: stream first/mid not support T %dwith param chunksize:%d![0m"
     },
     {
-      "offset": 22252792,
+      "offset": 24328300,
       "text": "QW4ConformerLayerRopeChunkKernel: unsupported mask type/dtype[0m"
     },
     {
-      "offset": 22253009,
+      "offset": 24328517,
       "text": "QW4ConformerLayerRopeChunk: ffn1 layernorm compute failed[0m"
     },
     {
-      "offset": 22253889,
+      "offset": 24329397,
       "text": "QW4ConformerLayerRopeChunk: attn layernorm compute failed[0m"
     },
     {
-      "offset": 22254789,
+      "offset": 24330297,
       "text": "QW4ConformerLayerRopeChunk: conv layernorm compute failed[0m"
     },
     {
-      "offset": 22254877,
+      "offset": 24330385,
       "text": "QW4ConformerLayerRopeChunk: conv2 compute failed[0m"
     },
     {
-      "offset": 22254956,
+      "offset": 24330464,
       "text": "QW4ConformerLayerRopeChunk: conv2 layernorm compute failed[0m"
     },
     {
-      "offset": 22255186,
+      "offset": 24330694,
       "text": "QW4ConformerLayerRopeChunk: ffn2 layernorm compute failed[0m"
     },
     {
-      "offset": 22255917,
+      "offset": 24331425,
       "text": "QW4ConformerLayerRopeChunk: out layernorm compute failed[0m"
     },
     {
-      "offset": 22276513,
+      "offset": 24352016,
       "text": "PthCpuProviderQW4ConformerLayerRopeChunk"
     },
     {
-      "offset": 22276527,
+      "offset": 24352030,
       "text": "QW4ConformerLayerRopeChunk"
     },
     {
-      "offset": 22276554,
+      "offset": 24352057,
       "text": "QW4ConformerLayerRopeChunk"
     },
     {
-      "offset": 22276658,
+      "offset": 24352161,
       "text": "QW4ConformerLayerRopeChunk\", \"QW4ConformerLayerRopeChunk\", cpu::BuildLiteKernelCreateInfo<cpu::LITE_KERNEL_CLASS_NAME( PthCpuProvider, QW4ConformerLayerRopeChunk)>)"
     },
     {
-      "offset": 22276843,
+      "offset": 24352346,
       "text": "QW4ConformerLayerRopeChunk info failed"
     },
     {
-      "offset": 22336719,
+      "offset": 24412222,
       "text": "PthCpuProviderW4A8GPT2TransformerBlock"
     },
     {
-      "offset": 22375753,
+      "offset": 24451256,
       "text": "QW4ConformerLayerRopeChunk only support format BTN"
     },
     {
-      "offset": 22390083,
+      "offset": 24465586,
       "text": "W4A8Gpt2Transformer ffn activation only support gelu"
     },
     {
-      "offset": 22390736,
+      "offset": 24466239,
       "text": "W4A8Gpt2TransformerKernel Init failed"
     },
     {
-      "offset": 22390845,
+      "offset": 24466348,
       "text": "W4A8Gpt2Transformer input x shape is not valid"
     },
     {
-      "offset": 22390985,
+      "offset": 24466488,
       "text": "W4A8Gpt2Transformer compute failed"
     },
     {
-      "offset": 44983836,
+      "offset": 49159772,
       "text": "flute::asr::ntp_cif::PantherLLMEngineCreator"
     },
     {
-      "offset": 45023674,
+      "offset": 49199610,
       "text": "flute::asr::ntp_cif::PromptProcessor"
     },
     {
-      "offset": 45082320,
+      "offset": 49258256,
       "text": "N7panther4lite3cpu26QW4ConformerLayerRopeChunkE"
     },
     {
-      "offset": 45082340,
+      "offset": 49258276,
       "text": "QW4ConformerLayerRopeChunkE"
     },
     {
-      "offset": 45083504,
+      "offset": 49259440,
       "text": "N7panther4lite3cpu19W4A8Gpt2TransformerE"
     },
     {
-      "offset": 45083524,
+      "offset": 49259460,
       "text": "W4A8Gpt2TransformerE"
     },
     {
-      "offset": 46122309,
+      "offset": 50349208,
       "text": "flute.asr.ntp_cif.AsrExecutorWithContext"
     },
     {
-      "offset": 46122350,
+      "offset": 50349249,
       "text": "flute.asr.ntp_cif.AsrExecutor"
     },
     {
-      "offset": 46122380,
+      "offset": 50349279,
       "text": "flute.asr.ntp_cif.AsrContextExecutor"
     },
     {
-      "offset": 46848328,
+      "offset": 51075215,
       "text": "flute.asr.acllm.GPT2Tokenizer"
     },
     {
-      "offset": 46848358,
+      "offset": 51075245,
       "text": "flute.asr.acllm.HFTokenizer"
     },
     {
-      "offset": 46848386,
+      "offset": 51075273,
       "text": "flute.asr.ntp_cif.PromptProcessor"
     },
     {
-      "offset": 46848420,
+      "offset": 51075307,
       "text": "flute.asr.ntp_cif.DecoderContextActor"
     },
     {
-      "offset": 46848458,
+      "offset": 51075345,
       "text": "flute.asr.ntp_cif.FeatureExtractorActor"
     },
     {
-      "offset": 46848498,
+      "offset": 51075385,
       "text": "flute.asr.ntp_cif.EncoderActor"
     },
     {
-      "offset": 46848529,
+      "offset": 51075416,
       "text": "flute.asr.ntp_cif.TgtSpkEncoderActor"
     },
     {
-      "offset": 46848566,
+      "offset": 51075453,
       "text": "flute.asr.ntp_cif.DecoderActor"
     },
     {
-      "offset": 46848597,
+      "offset": 51075484,
       "text": "flute.asr.ntp_cif.DecoderMixerActor"
     },
     {
-      "offset": 46848633,
+      "offset": 51075520,
       "text": "flute.asr.ntp_cif.DecoderPostActor"
     },
     {
-      "offset": 46848668,
+      "offset": 51075555,
       "text": "flute.asr.ntp_cif.PostActor"
     },
     {
-      "offset": 46848696,
+      "offset": 51075583,
       "text": "flute.asr.ntp_cif.PostTrackActor"
     },
     {
-      "offset": 46848729,
+      "offset": 51075616,
       "text": "flute.asr.ntp_cif.PantherLLMStreamContextActor"
     },
     {
-      "offset": 46848776,
+      "offset": 51075663,
       "text": "flute.asr.ntp_cif.PantherLLMNonStreamContextActor"
     },
     {
-      "offset": 46848826,
+      "offset": 51075713,
       "text": "flute.asr.ntp_cif.RagRunner"
     },
     {
-      "offset": 46848854,
+      "offset": 51075741,
       "text": "flute.asr.ntp_cif.IntegrationActor"
     },
     {
-      "offset": 46848889,
+      "offset": 51075776,
       "text": "flute.asr.ntp_cif.IntegrationEngineCreator"
     },
     {
-      "offset": 46848932,
+      "offset": 51075819,
       "text": "flute.asr.ntp_cif.AsrIntentVmActor"
     },
     {
-      "offset": 46880656,
+      "offset": 51107543,
       "text": "flute.vad.TailVadProbeActor"
     },
     {
-      "offset": 46901735,
+      "offset": 51128622,
       "text": "QW4ConformerLayerRopeChunk: ffn1 layernorm init failed[0m"
     },
     {
-      "offset": 46901901,
+      "offset": 51128788,
       "text": "QW4ConformerLayerRopeChunk: attn layernorm init failed[0m"
     },
     {
-      "offset": 46901982,
+      "offset": 51128869,
       "text": "QW4ConformerLayerRopeChunk: is_mha_quant=1, no catcher scales, using dynamic quant_bmm (mode=2)[0m"
     },
     {
-      "offset": 46902108,
+      "offset": 51128995,
       "text": "QW4ConformerLayerRopeChunk: pos_emb_mat_size[%d] != attn_left[%d]+chunk_size[%d][0m"
     },
     {
-      "offset": 46902215,
+      "offset": 51129102,
       "text": "QW4ConformerLayerRopeChunk: pos_rope rebuilt (streaming=%d, f32->bf16=%d, frames=%d->%d, HD=%d, total=%d floats)[0m"
     },
     {
-      "offset": 46902358,
+      "offset": 51129245,
       "text": "QW4ConformerLayerRopeChunk: conv layernorm init failed[0m"
     },
     {
-      "offset": 46902443,
+      "offset": 51129330,
       "text": "QW4ConformerLayerRopeChunk: conv2 init failed[0m"
     },
     {
-      "offset": 46902519,
+      "offset": 51129406,
       "text": "QW4ConformerLayerRopeChunk: conv2 layernorm init failed[0m"
     },
     {
-      "offset": 46902605,
+      "offset": 51129492,
       "text": "QW4ConformerLayerRopeChunk: ffn2 layernorm init failed[0m"
     },
     {
-      "offset": 46902690,
+      "offset": 51129577,
       "text": "QW4ConformerLayerRopeChunk: out layernorm init failed[0m"
     },
     {
-      "offset": 46902774,
+      "offset": 51129661,
       "text": "QW4ConformerLayerRopeChunk: failed to allocate kv_scales_buffer (%d floats)[0m"
     },
     {
-      "offset": 46903765,
+      "offset": 51130652,
       "text": "QW4ConformerLayerRopeChunk: format must be PthBTN[0m"
     },
     {
-      "offset": 46903841,
+      "offset": 51130728,
       "text": "QW4ConformerLayerRopeChunk: attn_left_context < attn_right_context is unsupported now[0m"
     },
     {
-      "offset": 46904050,
+      "offset": 51130937,
       "text": "QW4ConformerLayerRopeChunkKernel: chunk_size error %d![0m"
     },
     {
-      "offset": 46904135,
+      "offset": 51131022,
       "text": "QW4ConformerLayerRopeChunkKernel: stream not support mask![0m"
     },
     {
-      "offset": 46904224,
+      "offset": 51131111,
       "text": "QW4ConformerLayerRopeChunkKernel: stream first/mid not support T %dwith param chunksize:%d![0m"
     },
     {
-      "offset": 46904346,
+      "offset": 51131233,
       "text": "QW4ConformerLayerRopeChunkKernel: unsupported mask type/dtype[0m"
     },
     {
-      "offset": 46904563,
+      "offset": 51131450,
       "text": "QW4ConformerLayerRopeChunk: ffn1 layernorm compute failed[0m"
     },
     {
-      "offset": 46905443,
+      "offset": 51132330,
       "text": "QW4ConformerLayerRopeChunk: attn layernorm compute failed[0m"
     },
     {
-      "offset": 46906343,
+      "offset": 51133230,
       "text": "QW4ConformerLayerRopeChunk: conv layernorm compute failed[0m"
     },
     {
-      "offset": 46906431,
+      "offset": 51133318,
       "text": "QW4ConformerLayerRopeChunk: conv2 compute failed[0m"
     },
     {
-      "offset": 46906510,
+      "offset": 51133397,
       "text": "QW4ConformerLayerRopeChunk: conv2 layernorm compute failed[0m"
     },
     {
-      "offset": 46906740,
+      "offset": 51133627,
       "text": "QW4ConformerLayerRopeChunk: ffn2 layernorm compute failed[0m"
     },
     {
-      "offset": 46907471,
+      "offset": 51134358,
       "text": "QW4ConformerLayerRopeChunk: out layernorm compute failed[0m"
     },
     {
-      "offset": 46928020,
+      "offset": 51154902,
       "text": "PthCpuProviderQW4ConformerLayerRopeChunk"
     },
     {
-      "offset": 46928034,
+      "offset": 51154916,
       "text": "QW4ConformerLayerRopeChunk"
     },
     {
-      "offset": 46928061,
+      "offset": 51154943,
       "text": "QW4ConformerLayerRopeChunk"
     },
     {
-      "offset": 46928165,
+      "offset": 51155047,
       "text": "QW4ConformerLayerRopeChunk\", \"QW4ConformerLayerRopeChunk\", cpu::BuildLiteKernelCreateInfo<cpu::LITE_KERNEL_CLASS_NAME( PthCpuProvider, QW4ConformerLayerRopeChunk)>)"
     },
     {
-      "offset": 46928350,
+      "offset": 51155232,
       "text": "QW4ConformerLayerRopeChunk info failed"
     },
     {
-      "offset": 46988233,
+      "offset": 51215115,
       "text": "PthCpuProviderW4A8GPT2TransformerBlock"
     },
     {
-      "offset": 47027267,
+      "offset": 51254149,
       "text": "QW4ConformerLayerRopeChunk only support format BTN"
     },
     {
-      "offset": 47032613,
+      "offset": 51259495,
       "text": "QW4ConformerLayerRopeChunk CPU execution requested after CPU weights were released"
     },
     {
-      "offset": 47032922,
+      "offset": 51259804,
       "text": "QW4ConformerLayerRopeChunk Metal execution failed after CPU weights were released"
     },
     {
-      "offset": 47033886,
+      "offset": 51260768,
       "text": "QW4ConformerLayerRopeChunk layer_idx=%d had_handle=%d device=%.1fMB->%.1fMB freed=%.1fMB"
     },
     {
-      "offset": 47043256,
+      "offset": 51270138,
       "text": "W4A8Gpt2Transformer ffn activation only support gelu"
     },
     {
-      "offset": 47043909,
+      "offset": 51270791,
       "text": "W4A8Gpt2TransformerKernel Init failed"
     },
     {
-      "offset": 47044018,
+      "offset": 51270900,
       "text": "W4A8Gpt2Transformer input x shape is not valid"
     },
     {
-      "offset": 47044158,
+      "offset": 51271040,
       "text": "W4A8Gpt2Transformer compute failed"
     }
   ]

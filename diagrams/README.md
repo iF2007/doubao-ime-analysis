@@ -4,7 +4,7 @@
 
 | 文件 | 说明 |
 | :--- | :--- |
-| [doubao-asr-architecture.png](doubao-asr-architecture.png) | README 展示的 `1.1.2` 架构图（5720 × 1516 像素） |
+| [doubao-asr-architecture.png](doubao-asr-architecture.png) | README 展示的 `1.2.1` 架构图（5670 × 1177 像素） |
 | [doubao-asr-architecture.dot](doubao-asr-architecture.dot) | 可编辑的 Graphviz 源码 |
 
 ## 图例
@@ -21,7 +21,7 @@
 
 ## 重新渲染
 
-安装 Graphviz 后，在仓库根目录运行以下命令，即可重新生成 `5720 × 1516` 像素的 `doubao-asr-architecture.png`：
+安装 Graphviz 后，在仓库根目录运行以下命令，即可重新生成 `5670 × 1177` 像素的 `doubao-asr-architecture.png`：
 
 ```sh
 dot -Tpng diagrams/doubao-asr-architecture.dot -o diagrams/doubao-asr-architecture.png
