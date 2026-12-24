@@ -15,6 +15,8 @@
     "build_number": "1020102",
     "bundle_id": "com.bytedance.inputmethod.doubaoime",
     "path": "/Library/Input Methods/DoubaoIme.app",
+    "installer": "DoubaoImeInstaller_v1020102_release_20261223_173313_9baf16f6.zip",
+    "release_date": "2026-12-23",
     "binary_sha256": "f10720264429d1e44dd87b88fa03925f364ae9c48ba3f1f7fdeff519aafad5f2",
     "installed_binary_rechecked_matches_analysis": true
   },
@@ -66,5 +68,5 @@
     "lldb": "lldb-2103.0.34.407",
     "graphviz": "16.1.2"
   },
-  "execution": "Official installer DoubaoImeInstaller_v1020102_release_20261223_173313_9baf16f6.zip was inspected read-only on Linux (Python 3.12.16) for Info.plist, binary SHA-256, runtime markers, FLUTE/symphony code paths, and bundle strings; CDN model artifacts were verified unchanged via HTTP HEAD (same byte sizes, ETags, and Last-Modified dates). Container headers, ChaCha20 key derivation, symphony XOR payloads, and extracted configs were verified read-only on the macOS host recorded above."
+  "execution": "Official installer DoubaoImeInstaller_v1020102_release_20261223_173313_9baf16f6.zip was inspected read-only on Linux (Python 3.12.16) for Info.plist, binary SHA-256, runtime markers, FLUTE/symphony code paths, and bundle strings; diagrams/doubao-asr-architecture.png was rendered with Graphviz 2.43.0 (Noto Sans CJK SC). Live effect.snssdk.com/model/api/arithmetics metadata (aid=685343, busi_id=843934, sdk_version=1.0.0, device_platform=mac) and byteeffecttos.com HTTP HEAD responses confirmed all three offline models (versions, byte sizes, MD5 ETags, and Last-Modified dates) are unchanged. Container headers, ChaCha20 key derivation, symphony XOR payloads, and extracted configs were verified read-only on the macOS host recorded above."
 }

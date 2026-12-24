@@ -182,7 +182,7 @@ def extract_runtime_markers(main_bin: Path, app_version: str) -> dict:
     matches.sort(key=lambda x: (x["offset"], x["text"]))
     return {
         "app_version": app_version,
-        "path": str(main_bin),
+        "path": redact_home(main_bin),
         "binary_sha256": sha256,
         "mnn_string_count": mnn_count,
         "matches": matches,

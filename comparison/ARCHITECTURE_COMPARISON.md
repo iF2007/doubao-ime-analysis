@@ -10,7 +10,7 @@
 
 ## 专业版与通用版架构对比
 
-相比 `1.1.0` 的 20 个散装 `.pthlite` 文件，`1.2.1` 将推理引擎统一迁移到 `AsrContextExecutor` 与 `IntegrationEngineCreator`，改用 MNN `.packed` 打包，并新增 `tail_vad_probe`（10 帧尾静音快检）、`rag_words`（热词注入）和 18.5 s 分段上限。下表列出专业版与通用版的具体配置差异。
+`1.2.1` 通过 `AsrContextExecutor` 与 `IntegrationEngineCreator` 调度 MNN `.packed` 离线模型，两款模型共用 `tail_vad_probe`（10 帧尾静音快检）、`rag_words`（热词注入）和 18.5 s 分段上限。下表列出专业版与通用版的具体配置差异。
 
 | 维度 | 专业版（`acllm_pro_model_mac` 1.5） | 通用版（`acllm_general_model_mac` 1.8） |
 | :--- | :--- | :--- |
@@ -22,7 +22,6 @@
 | 解码器与图标记 | `stream.packed` 12 层、`nonstream.packed` 29 层（均内嵌 `.mnn` 与 RoPE） | `stream.packed` 12 层解码与编码器 `0..15` 层，`no_stream.packed` 含编码器 `16..23` 层（共 24 层 Macaron Conformer） |
 | 非流式最大 Token | `256` | `1000` |
 | Prompt 模板 | `lr_context`、`default` | `lr_context`、`default`、`bot_context` |
-| 相比 1.1.0 新增 | `tail_vad_probe`（10 帧尾静音快检）、`rag_words`（热词注入）、18.5 s 分段上限 | `tail_vad_probe`、`rag_words`、18.5 s 分段上限 |
 
 ## 与 efeslab/LiteASR 的差异
 
