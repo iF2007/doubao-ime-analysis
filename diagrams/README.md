@@ -17,7 +17,7 @@
 - 绿色节点表示两类转写输出。
 - 专业版（`LiteASRP_v1.2.0_7`，`share_weight: false`）经独立 `nonstream_feature_extractor` 进入 `nonstream.packed`（29 层解码器，Metal）。
 - 通用版（`LiteASRm_v1.0.1_5`，`share_weight: true`）沿紫色虚线复用流式输出的 880 维 `audio_proj`（4 倍下采样）。
-- `1.1.0` 单模型架构图保留在 Git Tag `macos_1.1.0`。
+- 历代模型演进见[离线模型演进与版本台账](../MODEL_HISTORY.md)，旧版架构图保留在对应 Git Tag（例如 `macos_1.1.0`）。
 
 ## 重新渲染
 

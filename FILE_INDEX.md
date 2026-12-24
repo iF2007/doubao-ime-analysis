@@ -1,10 +1,10 @@
 # 文件索引
 
-本分支（`main`，对应 macOS `1.2.1`）共包含 **31 个文件**，可使用 `python3 scripts/validate_repo.py` 核对索引与跟踪文件是否一致。`1.1.0` 旧版完整文件保留在 Git Tag `macos_1.1.0`。
+本分支（`main`，对应 macOS `1.2.1`）共包含 **32 个文件**，可使用 `python3 scripts/validate_repo.py` 核对索引与跟踪文件是否一致。历史模型变更见 [MODEL_HISTORY.md](MODEL_HISTORY.md)，各版本完整快照归档在 Git Tag（`macos_<VERSION>`）。
 
 | 目录 | 文件数 | 用途 |
 | :--- | ---: | :--- |
-| [根目录](#根目录) | 9 | 入口文档、Agent 指南与 Prompt、CDN 直链与 LuLu 规则、环境与依赖 |
+| [根目录](#根目录) | 10 | 入口文档、模型演进台账、Agent 指南与 Prompt、CDN 直链与 LuLu 规则、环境与依赖 |
 | [scripts/](#scripts) | 2 | 本机安装盘点与仓库一致性门禁脚本 |
 | [model-analysis/](#model-analysis) | 9 | FLUTE v2 与 v3 验证解包脚本、根种子和校验报告 |
 | [model-config/](#model-config) | 3 | 专业版与通用版配置及 fbank 参数 |
@@ -20,6 +20,7 @@
 | [.gitignore](.gitignore) | 忽略本机解包数据、模型权重文件、LuLu 备份与缓存 |
 | [AGENTS.md](AGENTS.md) | AI Agent 版本更新流程、核验门禁与分工规范 |
 | [FILE_INDEX.md](FILE_INDEX.md) | 仓库文件职责清单 |
+| [MODEL_HISTORY.md](MODEL_HISTORY.md) | 离线模型代际演进、分模型线历史 MD5 台账与客户端版本映射 |
 | [OFFLINE_MODEL_DOWNLOAD.md](OFFLINE_MODEL_DOWNLOAD.md) | 离线模型官方 CDN 直链、调度协议与 LuLu 防火墙规则 |
 | [PRIVACY.md](PRIVACY.md) | 收录范围、隐私脱敏与合规约束 |
 | [README.md](README.md) | 仓库入口、核心结论与复现命令 |

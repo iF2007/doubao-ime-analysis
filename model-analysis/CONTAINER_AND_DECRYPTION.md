@@ -2,7 +2,7 @@
 
 本参考文档记录豆包输入法 macOS `1.2.1` 离线 ASR 模型（专业版 `acllm_pro_model_mac` 1.5 和通用版 `acllm_general_model_mac` 1.8）的容器布局、目录表解密、正文还原公式与内部文件校验值。
 
-> `1.1.0` 旧版单模型（`acllm_main_model_mac` 1.8，含 20 个内部文件与 `model_md5s.txt` 清单）的记录保留在 Git Tag `macos_1.1.0`。
+> 历代模型的容器规格演变见[离线模型演进与版本台账](../MODEL_HISTORY.md)，旧版完整文件清单保留在对应 Git Tag（例如 `macos_1.1.0`）。
 
 ## 双模型容器规格
 

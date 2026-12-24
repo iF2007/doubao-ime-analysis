@@ -28,12 +28,20 @@
 | 权重与特征策略 | 流式与非流式独立权重；非流式运行于 Metal | 共享骨干权重；复用 880 维音频特征 | 静态词典与辅助模型 |
 | 校验与解包报告 | [专业版容器校验报告](model-analysis/container-verify-pro.json) · [专业版解包文件清单](model-analysis/extraction-report-pro.json) | [通用版容器校验报告](model-analysis/container-verify-general.json) · [通用版解包文件清单](model-analysis/extraction-report-general.json) | 见[离线模型直链与防火墙配置](OFFLINE_MODEL_DOWNLOAD.md) |
 
-> 1.1.0 旧版单模型（`acllm_main_model_mac` 1.8，825 MB，20 个内部文件）的分析与产物保留在 Git Tag `macos_1.1.0`。
+## 模型演进概览
+
+下表按模型代次倒序汇总已观察到的离线模型结构变化（连续无模型变更的客户端合并为版本区间；仅保留最近 5 个模型代次，完整分模型台账、历史 MD5 与全部客户端映射见 [离线模型演进与版本台账](MODEL_HISTORY.md)）。
+
+| 客户端范围 | 模型阵容 | 体积 | 容器与推理格式 | 相对上一代的关键变更 |
+| :--- | :--- | :--- | :--- | :--- |
+| `1.1.1` – `1.2.1`（当前） | 专业版 `1.5` + 通用版 `1.8` + 上下文 `1.1` | 1.48 GB + 463 MB + 108 MB | FLUTE v3 / v2（6 文件）· MNN `.packed` + VAD `.pthlite` | 单模型拆分为双模型；迁移至 MNN `.packed`；新增 `TailVadProbeActor`、`rag_words` 与 18.5 s 分段上限 |
+| `1.1.0`（[`macos_1.1.0`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.1.0)） | 单主模型 `1.8` + 上下文 `1.1` | 825 MB + 108 MB | FLUTE v3（20 文件）· Panther Lite `.pthlite` | 初始离线架构；28 层非流式解码，含 `non_s_draft.pthlite` 与 `model_md5s.txt` |
 
 ## 文档导航
 
-下列文档分别记录容器格式、网络规则与模型结构分析。
+下列文档分别记录模型演进、容器格式、网络规则与模型结构分析。
 
+- [离线模型演进与版本台账](MODEL_HISTORY.md)：历代模型变更总览、分模型线历史 MD5 台账与客户端版本映射。
 - [FLUTE 容器格式、密钥派生与内部文件清单](model-analysis/CONTAINER_AND_DECRYPTION.md)：FLUTE v2 与 v3 二进制布局、密钥派生步骤、XOR 还原算法和全部内部文件哈希。
 - [离线模型直链与 LuLu 防火墙配置](OFFLINE_MODEL_DOWNLOAD.md)：官方 CDN 下载直链、客户端调度接口参数以及最小放行和阻断规则。
 - [双模型与公开语音模型架构对比](comparison/ARCHITECTURE_COMPARISON.md)：专业版与通用版的配置差异，以及与 Seed-ASR、LiteASR 和实时语音模型的对比。
@@ -109,6 +117,7 @@
 ```text
 doubao-ime-analysis/
 ├── README.md                   仓库入口、核心结论与复现步骤
+├── MODEL_HISTORY.md            离线模型代际演进、分模型线台账与客户端映射
 ├── AGENTS.md                   AI Agent 维护规范与更新门禁
 ├── UPDATE_PROMPT.md            新版发布时的复用更新 Prompt
 ├── OFFLINE_MODEL_DOWNLOAD.md   官方 CDN 直链、调度接口与 LuLu 规则
