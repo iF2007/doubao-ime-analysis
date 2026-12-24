@@ -164,6 +164,7 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
 
     doc_version_markers = (
         ("FILE_INDEX.md", f"macOS `{app_ver}`"),
+        ("MODEL_HISTORY.md", f"`{app_ver}`"),
         ("OFFLINE_MODEL_DOWNLOAD.md", f"# {app_ver} "),
         ("model-analysis/CONTAINER_AND_DECRYPTION.md", f"# {app_ver} "),
         ("comparison/ARCHITECTURE_COMPARISON.md", f"# {app_ver} "),
@@ -173,6 +174,21 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
         doc_path = REPO_ROOT / rel
         if doc_path.is_file() and expected not in doc_path.read_text(encoding="utf-8"):
             errors.append(f"{rel} missing expected version marker from environment.json: {expected}")
+
+    history_path = REPO_ROOT / "MODEL_HISTORY.md"
+    if history_path.is_file():
+        history_text = history_path.read_text(encoding="utf-8")
+        if "MODEL_HISTORY.md" not in readme:
+            errors.append("README.md missing link to MODEL_HISTORY.md")
+        if app_sha[:12] not in history_text:
+            errors.append(
+                f"MODEL_HISTORY.md missing current binary_sha256 prefix ({app_sha[:12]})"
+            )
+        for variant, em in env.get("models", {}).items():
+            if isinstance(em, dict) and em.get("md5") and em["md5"] not in history_text:
+                errors.append(
+                    f"MODEL_HISTORY.md missing current {variant} model MD5 ({em['md5']})"
+                )
 
     rm = loaded_json.get("comparison/runtime-markers.json")
     if isinstance(rm, dict):

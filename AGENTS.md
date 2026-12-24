@@ -4,7 +4,7 @@
 
 ## 基本准则
 
-1. `main` 分支文档只写当前最新版本的状态和结论，不保留跨版本迁移或复核的过程记录。旧版产物保存在 Git Tag 中（例如 `macos_1.1.0`）。
+1. `main` 分支的核心技术文档（`README.md`、`OFFLINE_MODEL_DOWNLOAD.md`、`CONTAINER_AND_DECRYPTION.md`、`ARCHITECTURE_COMPARISON.md`）只写当前最新版本的状态和结论，不散落跨版本迁移或复核过程记录；历代模型变更与客户端映射统一维护在 `MODEL_HISTORY.md`（`README.md` 仅保留最近 5 个模型代次的精简概览表），旧版完整产物保存在 Git Tag 中（例如 `macos_1.1.0`）。
 2. 所有修改必须以本机 `/Library/Input Methods/DoubaoIme.app` 与 `~/Library/Application Support/DoubaoIme/` 的实测输出为准。模型未变化时只复跑校验，不改动现有校验哈希。
 3. 扫描范围必须覆盖整个 `.app` 包（含 `Applications/` 与 `Frameworks/`）以及本地数据目录，主动排查新增模型变体、容器格式、推理后端（MNN、CoreML、MLX、ONNX 等）、拆分动态库与新的外联域名。
 4. 遵守 [PRIVACY.md](PRIVACY.md) 约定的数据边界。不要提交模型权重、容器源包、应用二进制或 `.local-data/` 目录中的文件。文档和 JSON 报告中的本机主目录路径统一写成 `~`。Git 提交作者必须使用 `Anonymous <anonymous@invalid>`。
@@ -21,8 +21,8 @@
    ```
 
    重点检查输出中的 `diff_vs_repo`、`bundle_scan` 与 `local_models`：
-   - 如果只有主程序更新且模型未变，只刷新应用指纹、运行时标记、版本号与架构图标题。
-   - 如果模型、容器或推理架构发生变化，先对变化部分做静态与解包分析，再更新解包脚本、`model-config/`、`model-analysis/CONTAINER_AND_DECRYPTION.md`、报告 JSON、`comparison/ARCHITECTURE_COMPARISON.md` 与架构图。
+   - 如果只有主程序更新且模型未变，只刷新应用指纹、运行时标记、版本号与架构图标题，并在 `MODEL_HISTORY.md` 中扩展对应客户端区间、追加客户端映射行。
+   - 如果模型、容器或推理架构发生变化，先对变化部分做静态与解包分析，再更新解包脚本、`model-config/`、`model-analysis/CONTAINER_AND_DECRYPTION.md`、报告 JSON、`comparison/ARCHITECTURE_COMPARISON.md`、架构图，并在 `MODEL_HISTORY.md` 顶部新增代次行及变更模型对应分表行（遵守其 8 行折叠约定）。
 
 2. 校验本地离线模型并按需提取或刷新元数据：
 
@@ -38,7 +38,7 @@
    python3 scripts/inspect_installation.py --write-packed-layers
    ```
 
-3. 同步 `environment.json`、`README.md`、`OFFLINE_MODEL_DOWNLOAD.md`、`FILE_INDEX.md`、`model-analysis/CONTAINER_AND_DECRYPTION.md` 与 `comparison/ARCHITECTURE_COMPARISON.md`。如果版本号、模型阵容或数据流有变化，先更新 `diagrams/doubao-asr-architecture.dot` 并重新渲染，再检查 `diagrams/README.md` 中的像素尺寸：
+3. 同步 `environment.json`、`README.md`、`MODEL_HISTORY.md`、`OFFLINE_MODEL_DOWNLOAD.md`、`FILE_INDEX.md`、`model-analysis/CONTAINER_AND_DECRYPTION.md` 与 `comparison/ARCHITECTURE_COMPARISON.md`。如果版本号、模型阵容或数据流有变化，先更新 `diagrams/doubao-asr-architecture.dot` 并重新渲染，再检查 `diagrams/README.md` 中的像素尺寸：
 
    ```sh
    dot -Tpng diagrams/doubao-asr-architecture.dot -o diagrams/doubao-asr-architecture.png
