@@ -1,6 +1,6 @@
 # 文件索引
 
-本分支（`main`，对应 macOS `1.1.2`）共包含 **31 个文件**，可使用 `python3 scripts/validate_repo.py` 核对索引与跟踪文件是否一致。`1.1.0` 旧版完整文件保留在 Git Tag `macos_1.1.0`。
+本分支（`main`，对应 macOS `1.2.1`）共包含 **31 个文件**，可使用 `python3 scripts/validate_repo.py` 核对索引与跟踪文件是否一致。`1.1.0` 旧版完整文件保留在 Git Tag `macos_1.1.0`。
 
 | 目录 | 文件数 | 用途 |
 | :--- | ---: | :--- |

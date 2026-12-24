@@ -1,20 +1,21 @@
 {
-  "recorded_on": "2026-11-25",
+  "recorded_on": "2026-12-24",
   "analysis_dates": [
     "2026-11-09",
     "2026-11-10",
     "2026-11-18",
-    "2026-11-25"
+    "2026-11-25",
+    "2026-12-24"
   ],
   "application": {
     "name": "DoubaoIme",
-    "version": "1.1.2",
+    "version": "1.2.1",
     "build": "1",
-    "wave_build_version": "1.1.2.2",
-    "build_number": "1010202",
+    "wave_build_version": "1.2.1.2",
+    "build_number": "1020102",
     "bundle_id": "com.bytedance.inputmethod.doubaoime",
     "path": "/Library/Input Methods/DoubaoIme.app",
-    "binary_sha256": "c36348f714eb4e9883487d1b7b96e1ad5e57d1d13545da084173b4785173df7b",
+    "binary_sha256": "f10720264429d1e44dd87b88fa03925f364ae9c48ba3f1f7fdeff519aafad5f2",
     "installed_binary_rechecked_matches_analysis": true
   },
   "models": {
@@ -65,5 +66,5 @@
     "lldb": "lldb-2103.0.34.407",
     "graphviz": "16.1.2"
   },
-  "execution": "Installed files were inspected read-only. Container headers, ChaCha20 key derivation, symphony XOR payloads, extracted configs, and binary markers were independently verified without attaching to or modifying the running input method."
+  "execution": "Official installer DoubaoImeInstaller_v1020102_release_20261223_173313_9baf16f6.zip was inspected read-only on Linux (Python 3.12.16) for Info.plist, binary SHA-256, runtime markers, FLUTE/symphony code paths, and bundle strings; CDN model artifacts were verified unchanged via HTTP HEAD (same byte sizes, ETags, and Last-Modified dates). Container headers, ChaCha20 key derivation, symphony XOR payloads, and extracted configs were verified read-only on the macOS host recorded above."
 }

@@ -1,12 +1,12 @@
-# 1.1.2 离线模型容器格式、密钥派生与文件清单
+# 1.2.1 离线模型容器格式、密钥派生与文件清单
 
-本参考文档记录豆包输入法 macOS `1.1.2` 离线 ASR 模型（专业版 `acllm_pro_model_mac` 1.5 和通用版 `acllm_general_model_mac` 1.8）的容器布局、目录表解密、正文还原公式与内部文件校验值。
+本参考文档记录豆包输入法 macOS `1.2.1` 离线 ASR 模型（专业版 `acllm_pro_model_mac` 1.5 和通用版 `acllm_general_model_mac` 1.8）的容器布局、目录表解密、正文还原公式与内部文件校验值。
 
 > `1.1.0` 旧版单模型（`acllm_main_model_mac` 1.8，含 20 个内部文件与 `model_md5s.txt` 清单）的记录保留在 Git Tag `macos_1.1.0`。
 
 ## 双模型容器规格
 
-下表对比 `1.1.2` 两款离线 ASR 模型的源包属性、容器格式和报告链接。
+下表对比 `1.2.1` 两款离线 ASR 模型的源包属性、容器格式和报告链接。
 
 | 属性 | 专业版（`acllm_pro_model_mac`） | 通用版（`acllm_general_model_mac`） |
 | :--- | :--- | :--- |
@@ -56,7 +56,7 @@
 1. 文件名：以 `\x00` 结尾的 ASCII 路径（例如 `/config.yaml\x00`）。
 2. Offset：int64 LE（8 B），该内部文件在 `asr_model.model` 内的绝对起始偏移。
 3. Size：int64 LE（8 B），该内部文件的原始字节数。
-4. Mtime：int64 LE（8 B），修改时间戳（`1.1.2` 打包值均为 `1`）。
+4. Mtime：int64 LE（8 B），修改时间戳（`1.2.1` 打包值均为 `1`）。
 
 ## FLUTE v3 目录密钥派生
 
@@ -74,7 +74,7 @@
 5. 以 `key=M`、`nonce=Nonce`、`counter=0` 初始化 ChaCha20，加密 32 个 `0x00` 字节得到最终密钥 `K`。
 6. 以 `key=K`、`nonce=Nonce`、`counter=1`（seek 64 字节）解密目录密文 `header[33:]`。
 
-下表记录 `1.1.2` 两款模型的目录密钥派生与明文哈希实测值。
+下表记录 `1.2.1` 两款模型的目录密钥派生与明文哈希实测值。
 
 - 专业版 `1.5`（FLUTE v3）：
   - Nonce：`39a12d5e7dc541b5c5106c3f`
@@ -96,7 +96,7 @@ P[i] = C[i] ^ b"symphony"[i % 8] ^ (i & 255)
 
 使用 [extract_model.py](extract_model.py) 可将 `asr_model.model` 按 4 MiB 分块流式还原并校验 SHA-256。执行命令见[复现容器校验与模型提取](../README.md#复现容器校验与模型提取)。
 
-## 1.1.2 内部文件清单
+## 1.2.1 内部文件清单
 
 两款模型的 `vad_v4.pth.pthlite`、`fbank.conf` 与 `cmvn.txt` 完全一致，差异仅在 `.packed` 权重与 `config.yaml` 配置。完整 64 位 SHA-256 见[专业版解包文件清单](extraction-report-pro.json)和[通用版解包文件清单](extraction-report-general.json)。
 

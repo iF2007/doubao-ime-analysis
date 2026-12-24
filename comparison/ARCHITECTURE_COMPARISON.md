@@ -1,6 +1,6 @@
-# 1.1.2 模型结构与公开语音模型对比
+# 1.2.1 模型结构与公开语音模型对比
 
-本文档基于 `1.1.2` 的[专业版配置](../model-config/pro-config.yaml)、[通用版配置](../model-config/general-config.yaml)、`.packed` 图字符串和应用二进制静态标记，说明本地离线模型的架构选择以及它与公开语音模型的差异。
+本文档基于 `1.2.1` 的[专业版配置](../model-config/pro-config.yaml)、[通用版配置](../model-config/general-config.yaml)、`.packed` 图字符串和应用二进制静态标记，说明本地离线模型的架构选择以及它与公开语音模型的差异。
 
 ## 核心结论
 
@@ -10,7 +10,7 @@
 
 ## 专业版与通用版架构对比
 
-相比 `1.1.0` 的 20 个散装 `.pthlite` 文件，`1.1.2` 将推理引擎统一迁移到 `AsrContextExecutor` 与 `IntegrationEngineCreator`，改用 MNN `.packed` 打包，并新增 `tail_vad_probe`（10 帧尾静音快检）、`rag_words`（热词注入）和 18.5 s 分段上限。下表列出专业版与通用版的具体配置差异。
+相比 `1.1.0` 的 20 个散装 `.pthlite` 文件，`1.2.1` 将推理引擎统一迁移到 `AsrContextExecutor` 与 `IntegrationEngineCreator`，改用 MNN `.packed` 打包，并新增 `tail_vad_probe`（10 帧尾静音快检）、`rag_words`（热词注入）和 18.5 s 分段上限。下表列出专业版与通用版的具体配置差异。
 
 | 维度 | 专业版（`acllm_pro_model_mac` 1.5） | 通用版（`acllm_general_model_mac` 1.8） |
 | :--- | :--- | :--- |
@@ -26,9 +26,9 @@
 
 ## 与 efeslab/LiteASR 的差异
 
-下表将 `1.1.2` 本地模型与 [LiteASR 提交 `da5be85`](https://github.com/efeslab/LiteASR/tree/da5be85382a6fc22245803c18c820b5c1b049ef8) 以及公开模型 `lite-whisper-large-v3-turbo`（配置摘录见[公开模型与论文参考](public-references.json)）做对照。
+下表将 `1.2.1` 本地模型与 [LiteASR 提交 `da5be85`](https://github.com/efeslab/LiteASR/tree/da5be85382a6fc22245803c18c820b5c1b049ef8) 以及公开模型 `lite-whisper-large-v3-turbo`（配置摘录见[公开模型与论文参考](public-references.json)）做对照。
 
-| 维度 | 豆包输入法本地模型（`1.1.2`） | LiteASR（`lite-whisper-large-v3-turbo`） |
+| 维度 | 豆包输入法本地模型（`1.2.1`） | LiteASR（`lite-whisper-large-v3-turbo`） |
 | :--- | :--- | :--- |
 | 声学特征 | 16 kHz 采样率、80 维 fbank 与 CMVN | 128 维 mel |
 | 音频编码器 | 24 层 Conformer（Macaron FFN、Depthwise Conv 与 RoPE） | 32 层 Whisper Transformer 编码器 |
@@ -41,7 +41,7 @@
 
 [Seed-ASR 论文 v1](https://arxiv.org/html/2407.04675v1) 提出 Audio-conditioned LLM（AcLLM）架构，论文摘要提到该架构已用于豆包语音识别产品；[Seed-ASR 官方演示页](https://bytedancespeech.github.io/seedasr_tech_report/)展示的上下文字段与本地 `config.yaml` 中的 Prompt 占位符一致。下表对比云端与端侧配置。
 
-| 概念与能力 | Seed-ASR 论文与演示 | 豆包输入法 `1.1.2` 本地模型 |
+| 概念与能力 | Seed-ASR 论文与演示 | 豆包输入法 `1.2.1` 本地模型 |
 | :--- | :--- | :--- |
 | 音频编码器 | LUISE（约 2B 参数，32 层 Conformer） | 24 层 Conformer（端侧轻量版本） |
 | 语言模型 | 数百亿参数 MoE | 端侧小模型（专业版整包 1.48 GB，通用版 463 MB） |
@@ -56,6 +56,6 @@
 
 以下文件提供本页结论的原始配置与二进制扫描数据：
 
-- `1.1.2` 模型配置：[专业版配置](../model-config/pro-config.yaml) · [通用版配置](../model-config/general-config.yaml) · [ASR fbank 参数](../model-config/asr/feature_extractor/fbank.conf)
+- `1.2.1` 模型配置：[专业版配置](../model-config/pro-config.yaml) · [通用版配置](../model-config/general-config.yaml) · [ASR fbank 参数](../model-config/asr/feature_extractor/fbank.conf)
 - 静态算子与 `.packed` 扫描记录：[主程序运行时标记](runtime-markers.json) · [`.packed` 内嵌 `.mnn` 与层索引](packed-mnn-layers.json)
 - 公开资料来源：[公开仓库与论文链接](sources.json) · [LiteASR 与论文摘录](public-references.json)
