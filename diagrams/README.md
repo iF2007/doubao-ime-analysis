@@ -21,10 +21,10 @@
 
 ## 重新渲染
 
-安装 Graphviz 后，在仓库根目录运行以下命令，即可重新生成 `5670 × 1177` 像素的 `doubao-asr-architecture.png`：
+安装 Graphviz 后，在仓库根目录运行以下命令可重新生成 `doubao-asr-architecture.png`：
 
 ```sh
 dot -Tpng diagrams/doubao-asr-architecture.dot -o diagrams/doubao-asr-architecture.png
 ```
 
-源码默认使用 `PingFang SC` 字体。如果当前系统不是 macOS，先将该字体替换为系统自带中文字体后再渲染。
+源码默认使用 `PingFang SC` 字体；当前成品（`5670 × 1177` 像素）在 Linux 下将字体替换为 `Noto Sans CJK SC` 渲染（Graphviz `2.43.0`）。在 macOS 或其他中文字体下重新渲染时输出尺寸会有差异，更新成品后需同步修改本文件记录的尺寸。

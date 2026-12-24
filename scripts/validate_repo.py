@@ -12,6 +12,7 @@ Checks:
 """
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -33,7 +34,13 @@ FORBIDDEN_EXTENSIONS = {
     ".zip",
 }
 FORBIDDEN_PREFIXES = (".local-data/", ".local-tools/", ".audit/", "lulu-backups/")
-USER_PATH_RE = re.compile(r"/Users/[A-Za-z0-9._-]+/")
+USER_PATH_RE = re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+/")
+USER_PATH_PLACEHOLDERS = {
+    "/Users/<user>/",
+    "/Users/<username>/",
+    "/home/<user>/",
+    "/home/<username>/",
+}
 
 
 def git_ls_files() -> list[str]:
@@ -87,13 +94,6 @@ def check_file_index(tracked: list[str], errors: list[str]) -> None:
             f"FILE_INDEX.md claims {m.group(1)} files, but git tracks {len(tracked)}"
         )
 
-    readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    rm = re.search(r"全部\s+(\d+)\s+个文件的职责索引", readme_text)
-    if rm and int(rm.group(1)) != len(tracked):
-        errors.append(
-            f"README.md claims {rm.group(1)} files in directory tree, but git tracks {len(tracked)}"
-        )
-
 
 def check_markdown_links(tracked: list[str], errors: list[str]) -> None:
     for rel in tracked:
@@ -123,7 +123,7 @@ def check_privacy_and_hygiene(tracked: list[str], errors: list[str], warnings: l
         if path.suffix.lower() in {".md", ".json", ".yaml", ".yml", ".py", ".dot", ".conf", ".txt"}:
             text = path.read_text(encoding="utf-8", errors="ignore")
             for hit in USER_PATH_RE.findall(text):
-                if hit in ("/Users/<user>/", "/Users/<username>/"):
+                if hit in USER_PATH_PLACEHOLDERS:
                     continue
                 errors.append(f"Absolute home directory path leaked in {rel}: {hit}")
 
@@ -162,6 +162,18 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
         if expected not in readme:
             errors.append(f"README.md missing expected {label} from environment.json: {expected}")
 
+    doc_version_markers = (
+        ("FILE_INDEX.md", f"macOS `{app_ver}`"),
+        ("OFFLINE_MODEL_DOWNLOAD.md", f"# {app_ver} "),
+        ("model-analysis/CONTAINER_AND_DECRYPTION.md", f"# {app_ver} "),
+        ("comparison/ARCHITECTURE_COMPARISON.md", f"# {app_ver} "),
+        ("diagrams/README.md", f"`{app_ver}`"),
+    )
+    for rel, expected in doc_version_markers:
+        doc_path = REPO_ROOT / rel
+        if doc_path.is_file() and expected not in doc_path.read_text(encoding="utf-8"):
+            errors.append(f"{rel} missing expected version marker from environment.json: {expected}")
+
     rm = loaded_json.get("comparison/runtime-markers.json")
     if isinstance(rm, dict):
         if rm.get("app_version") != app_ver:
@@ -181,6 +193,34 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
                     f"comparison/packed-mnn-layers.json entry {item.get('file')!r} has "
                     f"app_version={item.get('app_version')!r} != {app_ver!r}"
                 )
+
+    models = env.get("models", {})
+    for variant, cfg_rel in (
+        ("pro", "model-config/pro-config.yaml"),
+        ("general", "model-config/general-config.yaml"),
+    ):
+        em = models.get(variant)
+        vrep = loaded_json.get(f"model-analysis/container-verify-{variant}.json")
+        erep = loaded_json.get(f"model-analysis/extraction-report-{variant}.json")
+        if isinstance(em, dict) and isinstance(vrep, dict):
+            if vrep.get("model_bytes") != em.get("bytes"):
+                errors.append(f"container-verify-{variant}.json model_bytes differs from environment.json")
+            if vrep.get("model_version") != em.get("version"):
+                errors.append(f"container-verify-{variant}.json model_version differs from environment.json")
+        if isinstance(em, dict) and isinstance(erep, dict):
+            if erep.get("source_bytes") != em.get("bytes") or erep.get("source_md5") != em.get("md5"):
+                errors.append(f"extraction-report-{variant}.json source metadata differs from environment.json")
+            by_path = {f.get("path"): f for f in erep.get("files", []) if isinstance(f, dict)}
+            for repo_rel, internal_path in (
+                (cfg_rel, "config.yaml"),
+                ("model-config/asr/feature_extractor/fbank.conf", "asr/feature_extractor/fbank.conf"),
+            ):
+                rec = by_path.get(internal_path)
+                cfg_path = REPO_ROOT / repo_rel
+                if rec and cfg_path.is_file():
+                    raw = cfg_path.read_bytes()
+                    if len(raw) != rec.get("size") or hashlib.sha256(raw).hexdigest() != rec.get("sha256"):
+                        errors.append(f"{repo_rel} differs from {internal_path} hash in extraction-report-{variant}.json")
 
     dot_text = (REPO_ROOT / "diagrams/doubao-asr-architecture.dot").read_text(encoding="utf-8")
     if f"豆包输入法 {app_ver}" not in dot_text:

@@ -18,8 +18,8 @@
 
 将下面模板中的 `<MD5>` 替换为上表对应值，即可直接访问模型文件：
 
-- 主节点：`https://lf26-effect-aweme.byteeffecttos.com/obj/ies.fe.effect/<MD5>?module=model`
-- 备用节点：`https://n98-lf-effect-aweme-302-ncdn.byteeffecttos.com/obj/ies.fe.effect/<MD5>?module=model`
+- 主节点：`https://lf26-effectcdn-tos.byteeffecttos.com/obj/ies.fe.effect/<MD5>?module=model`
+- 备用节点：`https://lf3-effectcdn-tos.byteeffecttos.com/obj/ies.fe.effect/<MD5>?module=model`
 
 ## 配置 LuLu 防火墙步骤
 
@@ -41,7 +41,7 @@
 
    | 域名 | 用途 |
    | :--- | :--- |
-| `pc-mon.zijieapi.com` 与 `*.zijieapi.com` | 行为与性能打点（`OimeReport` 击键记录 `recordKeyboardCommitEvent` 与体验改进数据 `reportUserExpImprovementData`） |
+   | `pc-mon.zijieapi.com` 与 `*.zijieapi.com` | 行为与性能打点（`OimeReport` 击键记录 `recordKeyboardCommitEvent` 与体验改进数据 `reportUserExpImprovementData`） |
    | `frontier*-audio-ime-*.doubao.com` | 实时云端语音转文字通道（WebSocket 和 QUIC 音频流） |
    | `speech.bytedance.com` | 云端语音识别接口 |
    | `api-normal.doubao.com` | 账号鉴权与心跳（`/passport/token/beat/v2/`） |
@@ -64,13 +64,15 @@ DoubaoImeSettings / IPC
               └─> MD5 校验与安装 -> ASRModel/versions/ & ContextAuxModel/versions/
 ```
 
-请求 `GET https://effect.snssdk.com/model/api/arithmetics` 时，客户端携带下列查询参数：
+请求 `GET https://effect.snssdk.com/model/api/arithmetics` 时，客户端携带下列核心查询参数（另附 `device_id`、`device_type`、`os_version`、`package_name`、`app_name`、`app_version`、`channel`、`region` 与 `status=1`）：
 
-- `sdk_version`：内置算法 SDK 版本，当前为 `2.9.115`（缺失时服务端返回 HTTP 400）。
+- `aid`：应用 ID，固定值 `685343`。
+- `busi_id`：离线模型业务 ID，固定值 `843934`（用于将返回限定为豆包输入法 macOS 的 3 个模型）。
+- `sdk_version`：清单接口版本，固定值 `1.0.0`（必填；缺失时响应 JSON 返回 `status_code: 400`）。
+- `platformSDKVersion` 与 `platform_sdk_version`：内置算法平台 SDK 版本，当前为 `2.9.115`。
 - `device_platform`：固定值 `mac`。
-- `aid`：应用 ID（例如 `843934` 或 `685343`）。
 
-服务端在 `data.arithmetics` 中按分组返回模型条目，包含 `name`、加密名称字段 `name_sec`（客户端调用 `resolvedModelName(from:context:)` 解密）、`version`、`uri`（MD5）以及 `url_list` 和 `zip_url_list`。安装完成后，客户端写入两份本地状态文件：
+服务端在 `data.arithmetics`（分组 `cakeCook`）中返回模型条目，包含 `name`、可选加密名称字段 `name_sec`（客户端调用 `resolvedModelName(from:context:)` 解密）、`version` 以及 `file_url`（内含 32 位 MD5 `uri`、`url_list` 和 `zip_url_list`）。安装完成后，客户端写入两份本地状态文件：
 
 - `~/Library/Application Support/DoubaoIme/ASRContext/offline_model_manifest.json`（Schema v2，已安装模型清单）
 - `~/Library/Application Support/DoubaoIme/ASRContext/offline_model_active_layout.json`（Schema v1，当前激活模型，例如 `selectedMainModelName: acllm_pro_model_mac`）
