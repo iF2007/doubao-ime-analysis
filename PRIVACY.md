@@ -6,7 +6,7 @@
 
 | 内容 | 状态 |
 | :--- | :--- |
-| 分析文档、FLUTE v2 与 v3 验证解包脚本、仓库核验脚本 | 公开 |
+| 分析文档、FLUTE v2/v3 与词表验证解密脚本、仓库核验脚本 | 公开 |
 | 离线模型配置文件（`pro-config.yaml`、`general-config.yaml` 与 `fbank.conf`） | 公开 |
 | FLUTE v3 固定根种子（`flute-v3-seed.bin`）、模型校验报告与词表清单元数据 JSON | 公开 |
 | 静态结构证据、架构图与公开资料链接 | 公开 |
@@ -27,6 +27,6 @@
 使用本仓库内容时需遵守下列边界：
 
 - 所有分析均基于本机合法获取的客户端与离线模型，不涉及对远程服务端的未授权探测、绕过或干扰。
-- `verify_container.py`、`extract_model.py` 与 `flute-v3-seed.bin` 只用于本地格式复现和完整性校验，不能用于模型提取后的商业集成或权重二次分发。
+- `verify_container.py`、`extract_model.py`、`flute-v3-seed.bin`、`verify_lexicon.py` 与 `extract_lexicon.py` 只用于本地格式复现和完整性校验，不能用于模型/词典提取后的商业集成或权重与词库二次分发。
 - [离线模型直链与 LuLu 防火墙配置](OFFLINE_MODEL_DOWNLOAD.md) 中的官方地址只用于个人离线部署与防火墙规则验证，禁止高并发拉取、自动化抓取或镜像分发。
 - 本项目与相关厂商无任何关联。如果权利方认为仓库存在不当内容，可通过 Issue 反馈，我们核实后会及时处理或移除。

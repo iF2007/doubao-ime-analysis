@@ -233,6 +233,22 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
             errors.append(
                 f"lexicon-analysis/bundled-lexicon-inventory.json build_number={lex.get('build_number')!r} != {build_num!r}"
             )
+        obf = lex.get("string_obfuscation")
+        if not isinstance(obf, dict) or not {"char8", "char16", "char32"}.issubset(obf):
+            errors.append(
+                "lexicon-analysis/bundled-lexicon-inventory.json missing string_obfuscation entries (char8/char16/char32)"
+            )
+        bundle = lex.get("oime_engine_resources_bundle")
+        if isinstance(bundle, dict) and isinstance(bundle.get("files"), list):
+            missing_enc = [
+                f.get("bundle_path")
+                for f in bundle["files"]
+                if isinstance(f, dict) and not f.get("encoding")
+            ]
+            if missing_enc:
+                errors.append(
+                    f"bundled-lexicon-inventory.json entries missing encoding: {missing_enc}"
+                )
 
     for variant, cfg_rel in (
         ("pro", "model-config/pro-config.yaml"),
@@ -289,33 +305,56 @@ def check_local_models(errors: list[str], warnings: list[str]) -> None:
     support = Path.home() / "Library/Application Support/DoubaoIme/ASRModel/versions"
     if not support.is_dir():
         warnings.append("Local DoubaoIme ASRModel directory not found; skipped local model checks")
-        return
+    else:
+        models = sorted(support.rglob("asr_model.model"))
+        if not models:
+            warnings.append("No local asr_model.model found; skipped verify_container.py")
+        for model in models:
+            res = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "model-analysis/verify_container.py"), "--model", str(model)],
+                capture_output=True,
+                text=True,
+            )
+            if res.returncode != 0:
+                errors.append(f"verify_container.py failed for {model.name}: {res.stderr.strip()}")
 
-    models = sorted(support.rglob("asr_model.model"))
-    if not models:
-        warnings.append("No local asr_model.model found; skipped verify_container.py")
-    for model in models:
-        res = subprocess.run(
-            [sys.executable, str(REPO_ROOT / "model-analysis/verify_container.py"), "--model", str(model)],
+        config_pairs = [
+            ("model-config/pro-config.yaml", ".local-data/extracted-pro/config.yaml"),
+            ("model-config/general-config.yaml", ".local-data/extracted-general/config.yaml"),
+            (
+                "model-config/asr/feature_extractor/fbank.conf",
+                ".local-data/extracted-pro/asr/feature_extractor/fbank.conf",
+            ),
+        ]
+        for repo_rel, local_rel in config_pairs:
+            local_path = REPO_ROOT / local_rel
+            if local_path.is_file():
+                if (REPO_ROOT / repo_rel).read_bytes() != local_path.read_bytes():
+                    errors.append(f"{repo_rel} differs from local extracted {local_rel}")
+
+    lex_script = REPO_ROOT / "lexicon-analysis/verify_lexicon.py"
+    if lex_script.is_file():
+        st = subprocess.run(
+            [sys.executable, str(lex_script), "--self-test"],
             capture_output=True,
             text=True,
         )
-        if res.returncode != 0:
-            errors.append(f"verify_container.py failed for {model.name}: {res.stderr.strip()}")
-
-    config_pairs = [
-        ("model-config/pro-config.yaml", ".local-data/extracted-pro/config.yaml"),
-        ("model-config/general-config.yaml", ".local-data/extracted-general/config.yaml"),
-        (
-            "model-config/asr/feature_extractor/fbank.conf",
-            ".local-data/extracted-pro/asr/feature_extractor/fbank.conf",
-        ),
-    ]
-    for repo_rel, local_rel in config_pairs:
-        local_path = REPO_ROOT / local_rel
-        if local_path.is_file():
-            if (REPO_ROOT / repo_rel).read_bytes() != local_path.read_bytes():
-                errors.append(f"{repo_rel} differs from local extracted {local_rel}")
+        if st.returncode != 0:
+            errors.append(f"verify_lexicon.py --self-test failed: {st.stderr.strip()}")
+        bundle = Path(
+            "/Library/Input Methods/DoubaoIme.app/Contents/Frameworks/"
+            "OimeEngine.framework/Versions/A/Resources/OimeEngineResources.bundle"
+        )
+        if bundle.is_dir():
+            res = subprocess.run(
+                [sys.executable, str(lex_script), "--bundle", str(bundle)],
+                capture_output=True,
+                text=True,
+            )
+            if res.returncode != 0:
+                errors.append(f"verify_lexicon.py failed for local bundle: {res.stderr.strip()}")
+        else:
+            warnings.append("Local OimeEngineResources.bundle not found; skipped bundle verification")
 
 
 def main() -> int:

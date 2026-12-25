@@ -80,7 +80,7 @@ FLUTE v2 和 v3 的所有内部文件正文使用同一还原公式，其中 `i`
 P[i] = C[i] ^ b"symphony"[i % 8] ^ (i & 255)
 ```
 
-使用 [extract_model.py](extract_model.py) 可将 `asr_model.model` 按 4 MiB 分块流式还原并校验 SHA-256。执行命令见[复现容器校验与模型提取](../README.md#复现容器校验与模型提取)。
+使用 [extract_model.py](extract_model.py) 可将 `asr_model.model` 按 4 MiB 分块流式还原并校验 SHA-256。执行命令见[复现校验、解密与提取](../README.md#复现校验解密与提取)；随包词典与用户词典的旋移异或混淆（`DecryptChar16` / `DecryptChar`）见[词表组成、混淆解密与在线更新分析](../lexicon-analysis/LEXICON_ANALYSIS.md#字符串混淆与还原算法oimeengine)。
 
 ## 1.2.1 内部文件清单
 

@@ -8,6 +8,70 @@
     "oime_engine_sha256": "6ab029cc2062d545722c77ec01bb5457c0744e75725991e18781ba4ec91158ca",
     "oime_common_sha256": "a2fb8607f7fe0b8f43061fc1b65d6cca4285dbc82e20a06e41aece5d5648d893"
   },
+  "string_obfuscation": {
+    "char8": {
+      "encrypt_symbol": "EncryptChar",
+      "decrypt_symbol": "DecryptChar",
+      "arm64_offsets": {
+        "encrypt": "0x1fde00",
+        "decrypt": "0x1fde18"
+      },
+      "key": "0xA5",
+      "encrypt_formula": "ror8(c ^ 0xA5, 3)",
+      "decrypt_formula": "rol8(c, 3) ^ 0xA5",
+      "bundled_files": [],
+      "confirmed_callers": [
+        "UsrDict",
+        "UsrBigramDict::ValueSliceToInputWord",
+        "Engine::ParseAssociationResponse",
+        "ParseCloudAssoResponseJson",
+        "MakeFeedbackContent"
+      ]
+    },
+    "char16": {
+      "encrypt_symbol": "EncryptChar16",
+      "decrypt_symbol": "DecryptChar16",
+      "arm64_offsets": {
+        "encrypt": "0x1fdf98",
+        "decrypt": "0x1fdfb0"
+      },
+      "key": "0x65C9",
+      "encrypt_formula": "ror16(u ^ 0x65C9, 7)",
+      "decrypt_formula": "rol16(u, 7) ^ 0x65C9",
+      "bundled_files": [
+        "sys_big_dict.dat",
+        "field.dat",
+        "extension.dat"
+      ],
+      "confirmed_unbundled_callers": [
+        "CloudHotWordDict",
+        "CloudPrefetchDict",
+        "UsrDict",
+        "UsrBigramDict",
+        "UsrHistoryBigramDict",
+        "UsrEnhanceDict",
+        "AsrUserNerDict",
+        "ContactDict",
+        "LegacyCommonPhraseDict",
+        "UsrWubiDict",
+        "wubi::UsrBigramDict",
+        "bihua::UsrBigramDict"
+      ]
+    },
+    "char32": {
+      "encrypt_symbol": "EncryptChar32",
+      "decrypt_symbol": "DecryptChar32",
+      "arm64_offsets": {
+        "encrypt": "0x1fdfc8",
+        "decrypt": "0x1fdfdc"
+      },
+      "key": "0x4B273E1C",
+      "encrypt_formula": "ror32(u ^ 0x4B273E1C, 4)",
+      "decrypt_formula": "rol32(u, 4) ^ 0x4B273E1C",
+      "bundled_files": [],
+      "note": "Helper functions exist in OimeEngine; no bundled dictionary callers observed."
+    }
+  },
   "oime_engine_resources_bundle": {
     "bundle_relative_path": "Contents/Frameworks/OimeEngine.framework/Versions/A/Resources/OimeEngineResources.bundle",
     "file_count": 33,
@@ -38,7 +102,8 @@
         "header_type_id": 11001,
         "build_date": "2026-03-18",
         "header_bytes": 64,
-        "header_file_bytes": 245062
+        "header_file_bytes": 245062,
+        "encoding": "custom_binary"
       },
       {
         "bundle_path": "09aee556b1a0",
@@ -50,7 +115,8 @@
         "header_type_id": 11009,
         "build_date": "2026-09-17",
         "header_bytes": 224,
-        "header_file_bytes": 6955264
+        "header_file_bytes": 6955264,
+        "encoding": "custom_binary"
       },
       {
         "bundle_path": "203edb1b31cc",
@@ -67,7 +133,9 @@
         "trie_bytes": 9207,
         "data_count": 109,
         "value_bytes": 1997,
-        "extend_bytes": 0
+        "extend_bytes": 0,
+        "encoding": "plaintext_ascii",
+        "decoded_record_count": 109
       },
       {
         "bundle_path": "3aa2ea70d0b2.micro",
@@ -75,7 +143,8 @@
         "bytes": 42544,
         "md5": "6431c078fbbf27eefb096f13368ab78d",
         "sha256": "db43856db614790bef4da9a782cb011eb0920d32906fba3595ec7559dc67afc5",
-        "format": "micro_model"
+        "format": "micro_model",
+        "encoding": "model_weights"
       },
       {
         "bundle_path": "3aa2ea70d0b2.micro.x64",
@@ -83,7 +152,8 @@
         "bytes": 42816,
         "md5": "e9415472ec45fd71783393a3742f106a",
         "sha256": "6dae27ed50ce92aeae44367fd1ec106eaded70b447ce48e267feddd611c1fd50",
-        "format": "micro_model"
+        "format": "micro_model",
+        "encoding": "model_weights"
       },
       {
         "bundle_path": "56b00eaaf9b6",
@@ -95,7 +165,8 @@
         "header_type_id": 11004,
         "build_date": "2022-09-09",
         "header_bytes": 80,
-        "header_file_bytes": 1601756
+        "header_file_bytes": 1601756,
+        "encoding": "custom_binary"
       },
       {
         "bundle_path": "5a272508274f",
@@ -107,7 +178,8 @@
         "header_type_id": 12041,
         "build_date": "2025-03-23",
         "header_bytes": 36,
-        "header_file_bytes": 92308
+        "header_file_bytes": 92308,
+        "encoding": "custom_binary"
       },
       {
         "bundle_path": "636f49ed508e",
@@ -115,7 +187,8 @@
         "bytes": 924924,
         "md5": "3cb7868aaba7628ce0bbe22153df73e9",
         "sha256": "a72c14216e07a3eb6c90a609c6a590f2751e229f6cee495c847ac0fa53a47015",
-        "format": "opencc_marisa_0.2.5"
+        "format": "opencc_marisa_0.2.5",
+        "encoding": "plaintext_marisa_trie"
       },
       {
         "bundle_path": "642794bb90df",
@@ -127,7 +200,8 @@
         "header_type_id": 31001,
         "build_date": "2023-04-07",
         "header_bytes": 28,
-        "header_file_bytes": 1436680
+        "header_file_bytes": 1436680,
+        "encoding": "custom_binary"
       },
       {
         "bundle_path": "66c18d5eaa2e",
@@ -144,7 +218,9 @@
         "trie_bytes": 125410,
         "data_count": 6245,
         "value_bytes": 131558,
-        "extend_bytes": 0
+        "extend_bytes": 0,
+        "encoding": "plaintext_utf16le",
+        "decoded_record_count": 6308
       },
       {
         "bundle_path": "6ee457976f14",
@@ -161,7 +237,9 @@
         "trie_bytes": 3479904,
         "data_count": 144357,
         "value_bytes": 2060029,
-        "extend_bytes": 6320122
+        "extend_bytes": 6320122,
+        "encoding": "plaintext_ascii",
+        "decoded_record_count": 144357
       },
       {
         "bundle_path": "7cbf0cdb728e",
@@ -178,7 +256,9 @@
         "trie_bytes": 8439830,
         "data_count": 537310,
         "value_bytes": 10981208,
-        "extend_bytes": 0
+        "extend_bytes": 0,
+        "encoding": "decrypt_char16_utf16le",
+        "decoded_record_count": 537480
       },
       {
         "bundle_path": "84ac6a563f50",
@@ -195,7 +275,9 @@
         "trie_bytes": 102390,
         "data_count": 5510,
         "value_bytes": 247336,
-        "extend_bytes": 0
+        "extend_bytes": 0,
+        "encoding": "plaintext_utf16le",
+        "decoded_record_count": 5510
       },
       {
         "bundle_path": "8bf1ace21a9c",
@@ -212,7 +294,9 @@
         "trie_bytes": 1287,
         "data_count": 15,
         "value_bytes": 217,
-        "extend_bytes": 0
+        "extend_bytes": 0,
+        "encoding": "plaintext_ascii",
+        "decoded_record_count": 15
       },
       {
         "bundle_path": "8ce02a28dedf",
@@ -229,7 +313,9 @@
         "trie_bytes": 485289,
         "data_count": 5966,
         "value_bytes": 351270,
-        "extend_bytes": 23864
+        "extend_bytes": 23864,
+        "encoding": "plaintext_utf16le",
+        "decoded_record_count": 5966
       },
       {
         "bundle_path": "945d832b70b0",
@@ -237,7 +323,8 @@
         "bytes": 64094,
         "md5": "3a3c1257358a103b7710a09c50dc67e4",
         "sha256": "241f5f798a0052204c600e17a68c6f7c4c973f20445c69c37e4644b05c70d6e1",
-        "format": "opencc_marisa_0.2.5"
+        "format": "opencc_marisa_0.2.5",
+        "encoding": "plaintext_marisa_trie"
       },
       {
         "bundle_path": "991bca749d55",
@@ -254,7 +341,9 @@
         "trie_bytes": 9239090,
         "data_count": 620881,
         "value_bytes": 11962170,
-        "extend_bytes": 1287802
+        "extend_bytes": 1287802,
+        "encoding": "plaintext_id_table",
+        "decoded_record_count": 791536
       },
       {
         "bundle_path": "9f9ec5e462c2",
@@ -266,7 +355,8 @@
         "header_type_id": 11003,
         "build_date": "2026-03-13",
         "header_bytes": 108,
-        "header_file_bytes": 26090856
+        "header_file_bytes": 26090856,
+        "encoding": "custom_binary"
       },
       {
         "bundle_path": "Inferdeepfm.micro.bin",
@@ -274,7 +364,8 @@
         "bytes": 420576,
         "md5": "4a6eb61407d34366b8c774cf6ccb024b",
         "sha256": "bf9e6bffcd86e82eeea2364c55d935e4cbaae09c2c9c797eed301bb2403d53c6",
-        "format": "micro_model"
+        "format": "micro_model",
+        "encoding": "model_weights"
       },
       {
         "bundle_path": "Inferdeepfm.micro.x64.bin",
@@ -282,7 +373,8 @@
         "bytes": 435296,
         "md5": "88bde53cb63770e3b6b78b080f268d8a",
         "sha256": "f0d91b13f7653a479826d177b8225add7c27e6b472182f2613af6ac4d2950721",
-        "format": "micro_model"
+        "format": "micro_model",
+        "encoding": "model_weights"
       },
       {
         "bundle_path": "Inferdeepfm_end.micro.bin",
@@ -290,7 +382,8 @@
         "bytes": 370608,
         "md5": "9224bb10be8f8192643ec13f3e6ac0a9",
         "sha256": "abb9d125620bd37bab361c139b05f774a999a1e062f5dc96820588eaf44822a1",
-        "format": "micro_model"
+        "format": "micro_model",
+        "encoding": "model_weights"
       },
       {
         "bundle_path": "Inferdeepfm_end.micro.x64.bin",
@@ -298,7 +391,8 @@
         "bytes": 365568,
         "md5": "475466bd48a56e21a6388fc5aab711f2",
         "sha256": "d1652122a3fbaaf7499983b7d429d924eb8594b066d813cb080d8b5aa9b8a90a",
-        "format": "micro_model"
+        "format": "micro_model",
+        "encoding": "model_weights"
       },
       {
         "bundle_path": "a35866d14c43",
@@ -306,7 +400,8 @@
         "bytes": 45384,
         "md5": "bb43d1f3c12a1f4b544e4918a1c0c299",
         "sha256": "815945a69fa2d0e602db7f81a15eceaeefe4ab25ddf6d54d5af1a91a5e3594d8",
-        "format": "opencc_marisa_0.2.5"
+        "format": "opencc_marisa_0.2.5",
+        "encoding": "plaintext_marisa_trie"
       },
       {
         "bundle_path": "ac5ee95964d3",
@@ -323,7 +418,9 @@
         "trie_bytes": 3740,
         "data_count": 335,
         "value_bytes": 670,
-        "extend_bytes": 8200
+        "extend_bytes": 8200,
+        "encoding": "plaintext_utf16le",
+        "decoded_record_count": 335
       },
       {
         "bundle_path": "asr/281be8420195",
@@ -340,7 +437,9 @@
         "trie_bytes": 4900,
         "data_count": 376,
         "value_bytes": 4344,
-        "extend_bytes": 0
+        "extend_bytes": 0,
+        "encoding": "plaintext_utf16le",
+        "decoded_record_count": 661
       },
       {
         "bundle_path": "asr/2c57d1948fe3",
@@ -357,7 +456,9 @@
         "trie_bytes": 13584,
         "data_count": 251,
         "value_bytes": 502,
-        "extend_bytes": 0
+        "extend_bytes": 0,
+        "encoding": "plaintext_utf32_ac_trie",
+        "decoded_record_count": 251
       },
       {
         "bundle_path": "asr/90afacc4f089",
@@ -374,7 +475,9 @@
         "trie_bytes": 4702032,
         "data_count": 310388,
         "value_bytes": 2532920,
-        "extend_bytes": 0
+        "extend_bytes": 0,
+        "encoding": "plaintext_utf8_trie",
+        "decoded_record_count": 310388
       },
       {
         "bundle_path": "c48352298dbd",
@@ -391,7 +494,9 @@
         "trie_bytes": 21562850,
         "data_count": 884428,
         "value_bytes": 25026580,
-        "extend_bytes": 0
+        "extend_bytes": 0,
+        "encoding": "decrypt_char16_utf16le",
+        "decoded_record_count": 899317
       },
       {
         "bundle_path": "ca0f31c7f384",
@@ -408,7 +513,9 @@
         "trie_bytes": 1934736,
         "data_count": 44223,
         "value_bytes": 1646192,
-        "extend_bytes": 6015996
+        "extend_bytes": 6015996,
+        "encoding": "plaintext_utf32_ac_trie",
+        "decoded_record_count": 44223
       },
       {
         "bundle_path": "d28f090e48f3",
@@ -416,7 +523,8 @@
         "bytes": 9782,
         "md5": "f283baf071976bce2eb4db137a39de48",
         "sha256": "eea69e525e01b8475a1b1ad45f78f25e5aa78986305f185ef6f85e11f5325387",
-        "format": "opencc_marisa_0.2.5"
+        "format": "opencc_marisa_0.2.5",
+        "encoding": "plaintext_marisa_trie"
       },
       {
         "bundle_path": "d9cce8a55257.micro",
@@ -424,7 +532,8 @@
         "bytes": 46304,
         "md5": "882f3b2fbf4dc9c11f731ec549d18837",
         "sha256": "b65f4e309c71b18d8a371cc82aeaa0012afe08969f97743a1c3cf9d9f903986b",
-        "format": "micro_model"
+        "format": "micro_model",
+        "encoding": "model_weights"
       },
       {
         "bundle_path": "d9cce8a55257.micro.x64",
@@ -432,7 +541,8 @@
         "bytes": 46560,
         "md5": "3e9e1513c22aae11d012019d6fc09edb",
         "sha256": "480b8fd49223dc006435b2bc3b2a5ed41da17fe41953db01e60f589dc8dcf9df",
-        "format": "micro_model"
+        "format": "micro_model",
+        "encoding": "model_weights"
       },
       {
         "bundle_path": "d9fb456e30c0",
@@ -449,7 +559,9 @@
         "trie_bytes": 551400,
         "data_count": 22150,
         "value_bytes": 555588,
-        "extend_bytes": 0
+        "extend_bytes": 0,
+        "encoding": "decrypt_char16_utf16le",
+        "decoded_record_count": 22916
       }
     ]
   },
@@ -658,7 +770,8 @@
         "modify_pair",
         "user_word"
       ],
-      "default_expire_days": 30
+      "default_expire_days": 30,
+      "storage_encryption": "sqlcipher (runtime context_db_device_secret via Keychain kSecClassGenericPassword)"
     }
   }
 }
