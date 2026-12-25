@@ -6,23 +6,20 @@
 
 ## 双模型容器规格
 
-下表对比 `1.2.1` 两款离线 ASR 模型的源包属性、容器格式和报告链接。
+下表聚焦 `1.2.1` 两款离线 ASR 模型的容器属性与报告链接（架构与权重共享差异见[模型结构与公开语音模型对比](../comparison/ARCHITECTURE_COMPARISON.md)）。
 
 | 属性 | 专业版（`acllm_pro_model_mac`） | 通用版（`acllm_general_model_mac`） |
 | :--- | :--- | :--- |
 | 版本与配置标签 | `1.5` · `LiteASRP_v1.2.0_7` | `1.8` · `LiteASRm_v1.0.1_5` |
 | 源包大小 | 1,487,023,817 B（约 1.48 GB） | 463,455,256 B（约 463 MB） |
 | 源包 MD5 | `4f19c90670291b502a4dd34b936e5f2f` | `a6846b0a91ac8a9579468e252c1da2e5` |
-| 容器版本 | `FLUTE v3`（Header 343 B） | `FLUTE v2`（Header 331 B） |
-| 目录表加密 | ChaCha20（Counter 1） | 明文无加密 |
-| 正文混淆 | `symphony` 相对偏移 XOR | `symphony` 相对偏移 XOR |
-| 内部文件数 | 6 | 6 |
-| 权重共享策略 | `share_weight: false`（独立权重，非流式运行于 Metal） | `share_weight: true`（共享骨干，复用 880 维音频特征） |
+| 容器与目录 | `FLUTE v3`（Header 343 B · ChaCha20 Counter 1 加密） | `FLUTE v2`（Header 331 B · 明文无加密） |
+| 内部文件与正文 | 6 个文件 · `symphony` 相对偏移 XOR | 6 个文件 · `symphony` 相对偏移 XOR |
 | 校验与解包报告 | [专业版容器校验报告](container-verify-pro.json) · [专业版解包报告](extraction-report-pro.json) | [通用版容器校验报告](container-verify-general.json) · [通用版解包报告](extraction-report-general.json) |
 
 ## 容器二进制布局
 
-### FLUTE v3（专业版 `1.5`）
+### FLUTE v3（专业版 `1.5`）与 FLUTE v2（通用版 `1.8`）
 
 下表按 0 起始字节偏移列出 FLUTE v3 的二进制布局。
 
@@ -33,21 +30,10 @@
 | `9..16` | 8 | uint64 LE：Header 总字节数（专业版为 `343`） |
 | `17..20` | 4 | uint32 LE：内部文件数（`6`） |
 | `21..32` | 12 | ChaCha20 Nonce |
-| `33..HeaderSize-1` | `HeaderSize - 33` | ChaCha20 加密后的目录表 |
+| `33..HeaderSize-1` | `HeaderSize - 33` | ChaCha20 加密后的目录表（专业版为 `310` B） |
 | `HeaderSize..EOF` | 剩余全部 | 内部文件正文（顺序紧邻排列，经 XOR 混淆） |
 
-### FLUTE v2（通用版 `1.8`）
-
-下表按 0 起始字节偏移列出 FLUTE v2 的二进制布局。
-
-| 偏移（字节） | 长度 | 说明 |
-| :--- | :--- | :--- |
-| `0..4` | 5 | Magic：`FLUTE`（ASCII） |
-| `5..8` | 4 | uint32 LE：版本号 `2` |
-| `9..16` | 8 | uint64 LE：Header 总字节数（通用版为 `331`） |
-| `17..20` | 4 | uint32 LE：内部文件数（`6`） |
-| `21..HeaderSize-1` | `HeaderSize - 21` | 明文目录表（无 Nonce；通用版为 `310` B） |
-| `HeaderSize..EOF` | 剩余全部 | 内部文件正文（顺序紧邻排列，经 XOR 混淆） |
+FLUTE v2（通用版 `1.8`）省略 `21..32` 处的 12 字节 Nonce：版本号为 `2`，Header 总字节数为 `331`，明文目录表直接位于 `21..HeaderSize-1`（`310` B），其余字段与正文布局与 FLUTE v3 相同。
 
 ### 目录项格式
 

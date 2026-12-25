@@ -41,14 +41,14 @@
 
 ## 客户端版本映射
 
-记录每次实测核验的 macOS 客户端与所对应离线模型状态（最新置顶）。
+记录每次实测核验的 macOS 客户端所属模型代次与变更状态（最新置顶）。
 
-| 客户端版本 | 记录日期 | 模型变更 | 对应模型组合 | 主程序 SHA-256（前 12 位） | Git Tag |
+| 客户端版本 | 记录日期 | 模型变更 | 所属代次 | 主程序 SHA-256（前 12 位） | Git Tag |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `1.2.1`（`1020102`） | `2026-12-24` | 无变化 | 第 2 代（专业版 `1.5` + 通用版 `1.8` + 上下文 `1.1`） | `f10720264429` | [`macos_1.2.1`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.2.1) |
-| `1.1.2`（`1010202`） | `2026-11-25` | 无变化 | 第 2 代（专业版 `1.5` + 通用版 `1.8` + 上下文 `1.1`） | `c36348f714eb` | [`macos_1.1.2`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.1.2) |
-| `1.1.1`（`1010103`） | `2026-11-18` | 重大换代 | 第 2 代（单模型拆分为双模型 + MNN `.packed`） | `8544564ffffa` | [`macos_1.1.1`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.1.1) |
-| `1.1.0`（Build `1`） | `2026-11-10` | 初始基线 | 第 1 代（单主模型 `1.8` + 上下文 `1.1`） | `5b48748fa639` | [`macos_1.1.0`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.1.0) |
+| `1.2.1`（`1020102`） | `2026-12-24` | 无变化 | 第 2 代 | `f10720264429` | [`macos_1.2.1`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.2.1) |
+| `1.1.2`（`1010202`） | `2026-11-25` | 无变化 | 第 2 代 | `c36348f714eb` | [`macos_1.1.2`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.1.2) |
+| `1.1.1`（`1010103`） | `2026-11-18` | 重大换代 | 第 2 代 | `8544564ffffa` | [`macos_1.1.1`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.1.1) |
+| `1.1.0`（Build `1`） | `2026-11-10` | 初始基线 | 第 1 代 | `5b48748fa639` | [`macos_1.1.0`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.1.0) |
 
 ## 维护与可读性约定
 

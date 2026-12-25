@@ -49,7 +49,7 @@
 
 ## 与豆包实时语音模型的区别
 
-[豆包实时语音模型](https://seed.bytedance.com/en/blog/doubao-realtime-voice-model-is-available-upon-release-high-eq-and-iq)是端到端语音对话模型，支持语音到语音以及文本到语音生成。豆包输入法本地模型只包含 VAD、特征提取、ASR 编解码与转写 Prompt，不含声码器或音频合成模块，只负责语音转文字。
+[豆包实时语音模型](https://seed.bytedance.com/en/blog/doubao-realtime-voice-model-is-available-upon-release-high-eq-and-iq)是面向端到端语音对话的模型，同时包含语音到语音与文本到语音生成能力；豆包输入法本地模型只负责语音转文字（ASR），不包含任何声码器或语音合成模块。
 
 ## 证据索引
 
