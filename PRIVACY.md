@@ -8,7 +8,8 @@
 | 离线模型配置文件（`pro-config.yaml`、`general-config.yaml`、`fbank.conf`） | 公开 |
 | FLUTE v3 固定根种子（`flute-v3-seed.bin`）、模型校验报告与词表文件清单 JSON | 公开 |
 | 结构扫描数据、架构图与公开资料链接 | 公开 |
-| 加密模型源包、解包权重（`.packed`、`.pthlite`、`.mnn` 等）与词典原文件（`.dat`、OpenCC、`context_aux` 原包等） | 不提供 |
+| 加密模型源包、解包权重（`.packed`、`.pthlite`、`.mnn` 等）与完整词典原文件（`.dat`、OpenCC、`context_aux` 原包等） | 不提供 |
+| `lexicon-analysis/samples/` 中的少量格式演示样本（每表最多 100 行，不含 `sensitive_word.dat`） | 公开 |
 | 应用二进制、动态库、内存转储与 LuLu 个人配置备份 | 不提供 |
 
 `flute-v3-seed.bin` 只用来验证 FLUTE v3 容器格式，和任何用户账号无关。本地解包结果放在 `.gitignore` 忽略的 `.local-data/` 目录里。

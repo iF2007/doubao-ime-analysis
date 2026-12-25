@@ -10,7 +10,7 @@
 | 模块 | 目录 / 入口 | 包含什么 |
 | :--- | :--- | :--- |
 | 离线 ASR 模型与容器解密 | [容器与解密文档](model-analysis/CONTAINER_AND_DECRYPTION.md) · `model-analysis/` · `model-config/` | 专业版/通用版 FLUTE v3/v2 文件结构、密钥派生、`symphony` XOR 还原、配置与解包脚本 |
-| 词表、混淆解密与微模型 | [词表与混淆解密](lexicon-analysis/LEXICON_ANALYSIS.md) · [文件清单 JSON](lexicon-analysis/bundled-lexicon-inventory.json) · `lexicon-analysis/` | 安装包自带词典与排序微模型、`DecryptChar`/`16`/`32` 解密工具、上下文辅助包与 4 层词表 |
+| 词表、混淆解密与微模型 | [词表与混淆解密](lexicon-analysis/LEXICON_ANALYSIS.md) · [词表样本](lexicon-analysis/samples/README.md) · [文件清单 JSON](lexicon-analysis/bundled-lexicon-inventory.json) | 安装包自带词典与排序微模型、`DecryptChar`/`16`/`32` 解密工具、样本数据、上下文辅助包与 4 层词表 |
 | 下载地址、联网接口与防火墙 | [CDN 直链与 LuLu 规则](OFFLINE_MODEL_DOWNLOAD.md) · [在线接口与频率](lexicon-analysis/LEXICON_ANALYSIS.md#在线获取实时查询与同步接口) | 官方模型下载参数、敏感词/用户词库同步、数据上报域名分类与 LuLu 屏蔽规则 |
 | 模型结构与公开方案对比 | [架构对比文档](comparison/ARCHITECTURE_COMPARISON.md) · `comparison/` · [架构图](diagrams/README.md) | 双模型配置差异、`.packed` 里的 `.mnn` 层索引、二进制标记，以及与 Seed-ASR / LiteASR / 实时语音模型对比 |
 | 历史版本记录与检查脚本 | [历史版本记录](MODEL_HISTORY.md) · [文件索引](FILE_INDEX.md) · `scripts/` · [隐私说明](PRIVACY.md) | 历代模型 MD5、本机只读检查脚本（`inspect_installation.py`）与仓库一致性检查（`validate_repo.py`） |
