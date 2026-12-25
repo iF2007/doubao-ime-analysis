@@ -142,7 +142,11 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
     env = loaded_json.get("environment.json")
     if not isinstance(env, dict):
         return
-    app = env.get("application", {})
+    raw_app = env.get("application")
+    if not isinstance(raw_app, dict):
+        errors.append("environment.json application must be a JSON object")
+        return
+    app = raw_app
     app_ver = app.get("version")
     app_sha = app.get("binary_sha256")
     wave_ver = app.get("wave_build_version")
@@ -151,6 +155,11 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
     if not app_ver or not app_sha:
         errors.append("environment.json missing application.version or application.binary_sha256")
         return
+
+    raw_models = env.get("models")
+    if "models" in env and not isinstance(raw_models, dict):
+        errors.append("environment.json models must be a JSON object")
+    models: dict[str, object] = raw_models if isinstance(raw_models, dict) else {}
 
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     for label, expected in (
@@ -184,7 +193,7 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
             errors.append(
                 f"MODEL_HISTORY.md missing current binary_sha256 prefix ({app_sha[:12]})"
             )
-        for variant, em in env.get("models", {}).items():
+        for variant, em in models.items():
             if isinstance(em, dict) and em.get("md5") and em["md5"] not in history_text:
                 errors.append(
                     f"MODEL_HISTORY.md missing current {variant} model MD5 ({em['md5']})"
@@ -204,13 +213,15 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
     mm = loaded_json.get("comparison/packed-mnn-layers.json")
     if isinstance(mm, list):
         for item in mm:
+            if not isinstance(item, dict):
+                errors.append("comparison/packed-mnn-layers.json contains a non-object entry")
+                continue
             if item.get("app_version") != app_ver:
                 errors.append(
                     f"comparison/packed-mnn-layers.json entry {item.get('file')!r} has "
                     f"app_version={item.get('app_version')!r} != {app_ver!r}"
                 )
 
-    models = env.get("models", {})
     for variant, cfg_rel in (
         ("pro", "model-config/pro-config.yaml"),
         ("general", "model-config/general-config.yaml"),
@@ -226,7 +237,14 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
         if isinstance(em, dict) and isinstance(erep, dict):
             if erep.get("source_bytes") != em.get("bytes") or erep.get("source_md5") != em.get("md5"):
                 errors.append(f"extraction-report-{variant}.json source metadata differs from environment.json")
-            by_path = {f.get("path"): f for f in erep.get("files", []) if isinstance(f, dict)}
+            files = erep.get("files")
+            if "files" in erep and not isinstance(files, list):
+                errors.append(f"extraction-report-{variant}.json files must be a JSON array")
+            by_path = (
+                {f.get("path"): f for f in files if isinstance(f, dict)}
+                if isinstance(files, list)
+                else {}
+            )
             for repo_rel, internal_path in (
                 (cfg_rel, "config.yaml"),
                 ("model-config/asr/feature_extractor/fbank.conf", "asr/feature_extractor/fbank.conf"),
