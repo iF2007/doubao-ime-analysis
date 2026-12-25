@@ -57,6 +57,7 @@ BACKEND_KEYWORDS = (
 
 NETWORK_DOMAINS = (
     b"effect.snssdk.com",
+    b"is.snssdk.com",
     b"byteeffecttos.com",
     b"dig.zjurl.cn",
     b"zijieapi.com",
@@ -198,7 +199,8 @@ def scan_app_bundle(app_path: Path) -> dict:
     domain_hits = {k.decode(): 0 for k in NETWORK_DOMAINS}
     sdk_versions: set[str] = set()
 
-    for binary in collect_bundle_binaries(app_path):
+    binaries = collect_bundle_binaries(app_path)
+    for binary in binaries:
         data = binary.read_bytes()
         for m in re.findall(rb"\bacllm_[a-z0-9_]+\b", data):
             declared_models.add(m.decode("ascii"))
@@ -218,7 +220,7 @@ def scan_app_bundle(app_path: Path) -> dict:
             domain_hits[dom.decode()] += data.count(dom)
 
     return {
-        "binaries_scanned": len(collect_bundle_binaries(app_path)),
+        "binaries_scanned": len(binaries),
         "declared_model_names": sorted(declared_models),
         "flute_asr_actors": sorted(flute_asr),
         "flute_vad_actors": sorted(flute_vad),
