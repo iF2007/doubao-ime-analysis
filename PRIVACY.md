@@ -8,9 +8,9 @@
 | :--- | :--- |
 | 分析文档、FLUTE v2 与 v3 验证解包脚本、仓库核验脚本 | 公开 |
 | 离线模型配置文件（`pro-config.yaml`、`general-config.yaml` 与 `fbank.conf`） | 公开 |
-| FLUTE v3 固定根种子（`flute-v3-seed.bin`）与校验报告 JSON | 公开 |
+| FLUTE v3 固定根种子（`flute-v3-seed.bin`）、模型校验报告与词表清单元数据 JSON | 公开 |
 | 静态结构证据、架构图与公开资料链接 | 公开 |
-| 加密模型源包与解包权重（`.packed`、`.pthlite`、`.mnn` 等） | 不提供 |
+| 加密模型源包、解包权重（`.packed`、`.pthlite`、`.mnn` 等）与词典/辅助词库本体（`.dat`、OpenCC、`context_aux` 原包等） | 不提供 |
 | 应用二进制、动态库、内存快照与 LuLu 个人配置备份 | 不提供 |
 
 `flute-v3-seed.bin` 只用于验证 FLUTE v3 容器格式，与任何用户账号无关。本机解包产物存放在 `.gitignore` 忽略目录 `.local-data/` 中。

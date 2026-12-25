@@ -5,7 +5,7 @@
 
 ## 核心结论
 
-豆包输入法 macOS `1.2.1` 包含专业版（1.48 GB）和通用版（463 MB）两套离线 ASR 模型，以及 108 MB 上下文辅助词典。
+豆包输入法 macOS `1.2.1` 包含专业版（1.48 GB）和通用版（463 MB）两套离线 ASR 模型、108 MB 上下文辅助词典，以及安装包随附的 161.44 MB 键盘与轻量 ASR 词典（`OimeEngineResources.bundle`，敏感词支持云端覆盖）。
 
 - 每套 ASR 模型只包含 6 个内部文件：ASR 权重采用 MNN 格式，打包在 `stream.packed` 与 `nonstream.packed`（通用版为 `no_stream.packed`）中；VAD 网络继续使用 `vad_v4.pth.pthlite`。两套模型的 VAD 网络、fbank 参数与 CMVN 矩阵完全一致。
 - 专业版与通用版在权重复用上分工明确：专业版将流式与非流式权重完全拆分（`share_weight: false`），非流式独立提取特征并运行于 Apple Metal；通用版共享骨干权重（`share_weight: true`），非流式直接复用流式输出的 880 维音频特征，体积不到专业版的三分之一。
@@ -25,7 +25,7 @@
 | 容器格式 | FLUTE v3（343 B Header，6 个文件） | FLUTE v2（331 B Header，6 个文件） | ZIP 归档（词典、NER 与拼音） |
 | 目录加密方式 | ChaCha20（种子与 Nonce 本地派生密钥） | 明文存储 | 无 |
 | 权重与特征策略 | 流式与非流式独立权重；非流式运行于 Metal | 共享骨干权重；复用 880 维音频特征 | 静态词典与辅助模型 |
-| 校验与解包报告 | [专业版容器校验报告](model-analysis/container-verify-pro.json) · [专业版解包文件清单](model-analysis/extraction-report-pro.json) | [通用版容器校验报告](model-analysis/container-verify-general.json) · [通用版解包文件清单](model-analysis/extraction-report-general.json) | 见[离线模型直链与防火墙配置](OFFLINE_MODEL_DOWNLOAD.md) |
+| 校验与解包报告 | [专业版容器校验报告](model-analysis/container-verify-pro.json) · [专业版解包文件清单](model-analysis/extraction-report-pro.json) | [通用版容器校验报告](model-analysis/container-verify-general.json) · [通用版解包文件清单](model-analysis/extraction-report-general.json) | [词表分析](lexicon-analysis/LEXICON_ANALYSIS.md) · [清单 JSON](lexicon-analysis/bundled-lexicon-inventory.json) |
 
 ## 模型演进概览
 
@@ -134,6 +134,7 @@
 | 主程序 SHA-256 | `f10720264429d1e44dd87b88fa03925f364ae9c48ba3f1f7fdeff519aafad5f2` |
 | 模型校验环境 | macOS 27.2.1 (`26B131`) · MacBook Air Apple M5 (16 GB) · Python 3.12.12 |
 | 安装包扫描来源 | `DoubaoImeInstaller_v1020102_release_20261223_173313_9baf16f6.zip`（2026-12-23，Linux Python 3.12.16 只读扫描） |
+| 词表扫描来源 | 同源安装包与官方 CDN `acllm_context_model_mac` `1.1`（2026-12-25，Linux 只读静态分析） |
 | 运行依赖 | `numpy==2.3.5` · `pycryptodome==3.23.0` |
 
 ## 合规与使用边界
