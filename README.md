@@ -17,11 +17,12 @@
 
 ## 核心结论
 
-- **离线语音分专业版和通用版**：专业版的流式与非流式权重各自独立（非流式跑在 Metal 上）；通用版共用主体权重，非流式直接复用流式输出的 880 维音频特征。两套模型共用 `vad_v4.pth.pthlite`、`fbank.conf` 与 `cmvn.txt`，ASR 权重都是 MNN `.packed` 格式。
-- **模型容器可纯本地解开**：FLUTE v3 用固定根种子、包内 Nonce 和 Header Size 本地算出密钥，再用 ChaCha20（Counter 1）解密目录；FLUTE v2 目录是明文；两者文件正文都用 `P[i] = C[i] ^ b"symphony"[i % 8] ^ (i & 255)` 还原，不联网也不读账号。
-- **随包词典有路径混淆和部分字符串混淆**：`OimeEngineResources.bundle` 没有 FLUTE/ChaCha20/AES 这类容器加密，但用一张 30 项的「12 位十六进制文件名 ↔ 真实文件名」映射表隐藏了文件名；其中 3 份 `GeneralTrie` 以及多类用户/云端词典的正文用了 `OimeEngine` 的循环移位异或（`DecryptChar16` / `DecryptChar`）。`sys.dat` 是明文 `c2id` ID 查表，其余 11 份 `GeneralTrie` 键和值都是明文。个人语音库 `ASRContext/context.db` 链接了 `sqlcipher`（运行时从钥匙串读取 `context_db_device_secret`）。
-- **在线更新与本地数据**：公共云端词典目前只注册了敏感词 `sensitive_word.dat`（`/api/v2/cloud_dict/pull`）；敏感词检查、用户词典与常用语同步都默认每 2 小时跑一次，语音上下文数据库默认 30 天清理。
-- **下载完可彻底断网**：在 LuLu 里只放行 `effect.snssdk.com:443` 和 `*.byteeffecttos.com:443` 就能下载全部离线包；下载完全部设为 **Block**，离线语音转写和键盘输入仍正常使用。
+- 离线语音分专业版和通用版。专业版的流式与非流式权重各自独立，非流式运行在 Metal 上。通用版共用主体权重，非流式直接复用流式输出的 880 维音频特征。两套模型共用 `vad_v4.pth.pthlite`、`fbank.conf` 与 `cmvn.txt`，ASR 权重都是 MNN `.packed` 格式。
+- FLUTE v3 用固定根种子、包内 Nonce 和 Header Size 本地算出密钥，再用 ChaCha20（Counter 1）解密目录。FLUTE v2 目录是明文。两者文件正文都用 `P[i] = C[i] ^ b"symphony"[i % 8] ^ (i & 255)` 还原，不联网也不读账号。
+- 随包 `OimeEngineResources.bundle` 没有容器级加密，但用一张 30 项映射表隐藏真实文件名。其中 3 份 `GeneralTrie` 以及多类用户/云端词典的正文使用 `OimeEngine` 的循环移位异或（`DecryptChar16` 和 `DecryptChar`）。`sys.dat` 是明文 `c2id` ID 查表，其余 11 份 `GeneralTrie` 的键和值都是明文。
+- 个人语音库 `ASRContext/context.db` 链接了 `sqlcipher`，运行时从钥匙串读取 `context_db_device_secret`。
+- 公共云端词典目前只注册了敏感词 `sensitive_word.dat`（`/api/v2/cloud_dict/pull`）。敏感词检查、用户词典与常用语同步都默认每 2 小时执行一次，语音上下文数据库默认 30 天清理。
+- 在 LuLu 里只放行 `effect.snssdk.com:443` 和 `*.byteeffecttos.com:443` 就能下载全部离线包。下载完后全部设为 Block，离线语音转写和键盘输入仍正常使用。
 
 ## 1.2.1 模型与词表总览
 
@@ -42,7 +43,7 @@
 
 | 客户端范围 | 包含的模型 | 容器与格式 | 主要变化 |
 | :--- | :--- | :--- | :--- |
-| `1.1.1` – `1.2.1`（当前） | 专业版 `1.5` + 通用版 `1.8` + 上下文 `1.1` | FLUTE v3 / v2（6 文件）· MNN `.packed` + VAD `.pthlite` | 单模型拆成两套；改用 MNN `.packed`；新增 `TailVadProbeActor`、`rag_words` 与 18.5 s 分段上限 |
+| `1.1.1` 至 `1.2.1`（当前） | 专业版 `1.5` + 通用版 `1.8` + 上下文 `1.1` | FLUTE v3 / v2（6 文件）· MNN `.packed` + VAD `.pthlite` | 单模型拆成两套；改用 MNN `.packed`；新增 `TailVadProbeActor`、`rag_words` 与 18.5 s 分段上限 |
 | `1.1.0`（[`macos_1.1.0`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.1.0)） | 单主模型 `1.8` + 上下文 `1.1` | FLUTE v3（20 文件）· Panther Lite `.pthlite` | 初版离线架构；28 层非流式解码，含 `non_s_draft.pthlite` 与 `model_md5s.txt` |
 
 ## 模型架构图
