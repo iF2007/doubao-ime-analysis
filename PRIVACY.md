@@ -1,32 +1,26 @@
-# 发布范围、隐私与合规声明
+# 收录范围、隐私与使用限制
 
-## 收录与排除
+## 公开与排除内容
 
-下表列出本仓库公开的文件类型和排除在仓库外的文件类型。
-
-| 内容 | 状态 |
+| 内容 | 是否收录 |
 | :--- | :--- |
-| 分析文档、FLUTE v2/v3 与词表验证解密脚本、仓库核验脚本 | 公开 |
-| 离线模型配置文件（`pro-config.yaml`、`general-config.yaml` 与 `fbank.conf`） | 公开 |
-| FLUTE v3 固定根种子（`flute-v3-seed.bin`）、模型校验报告与词表清单元数据 JSON | 公开 |
-| 静态结构证据、架构图与公开资料链接 | 公开 |
-| 加密模型源包、解包权重（`.packed`、`.pthlite`、`.mnn` 等）与词典/辅助词库本体（`.dat`、OpenCC、`context_aux` 原包等） | 不提供 |
-| 应用二进制、动态库、内存快照与 LuLu 个人配置备份 | 不提供 |
+| 分析文档、FLUTE v2/v3 与词典校验解密脚本、仓库检查脚本 | 公开 |
+| 离线模型配置文件（`pro-config.yaml`、`general-config.yaml`、`fbank.conf`） | 公开 |
+| FLUTE v3 固定根种子（`flute-v3-seed.bin`）、模型校验报告与词表文件清单 JSON | 公开 |
+| 结构扫描数据、架构图与公开资料链接 | 公开 |
+| 加密模型源包、解包权重（`.packed`、`.pthlite`、`.mnn` 等）与词典原文件（`.dat`、OpenCC、`context_aux` 原包等） | 不提供 |
+| 应用二进制、动态库、内存转储与 LuLu 个人配置备份 | 不提供 |
 
-`flute-v3-seed.bin` 只用于验证 FLUTE v3 容器格式，与任何用户账号无关。本机解包产物存放在 `.gitignore` 忽略目录 `.local-data/` 中。
+`flute-v3-seed.bin` 只用来验证 FLUTE v3 容器格式，和任何用户账号无关。本地解包结果放在 `.gitignore` 忽略的 `.local-data/` 目录里。
 
 ## 身份与路径脱敏
 
-以下规则用于避免泄露个人环境信息：
+- Git 提交作者固定为 `Anonymous <anonymous@invalid>`，不包含真实姓名或邮箱。
+- 文档和 JSON 报告里的本机主目录统一写成 `~`，脚本运行时用 `Path.home()` 动态获取。
 
-- Git 提交作者使用 `Anonymous <anonymous@invalid>`，不含个人姓名或真实邮箱。
-- 文档与校验报告中的本机主目录路径统一写成 `~`，脚本运行时通过 `Path.home()` 动态定位。
+## 使用限制
 
-## 合规与使用约束
-
-使用本仓库内容时需遵守下列边界：
-
-- 所有分析均基于本机合法获取的客户端、离线模型与随包词典，不涉及对远程服务端的未授权探测、绕过或干扰。
-- `verify_container.py`、`extract_model.py`、`flute-v3-seed.bin`、`verify_lexicon.py` 与 `extract_lexicon.py` 只用于本地格式复现和完整性校验，不能用于模型/词典提取后的商业集成或权重与词库二次分发。
-- [离线模型直链与 LuLu 防火墙配置](OFFLINE_MODEL_DOWNLOAD.md) 中的官方地址只用于个人离线部署与防火墙规则验证，禁止高并发拉取、自动化抓取或镜像分发。
-- 本项目与相关厂商无任何关联。如果权利方认为仓库存在不当内容，可通过 Issue 反馈，我们核实后会及时处理或移除。
+- 所有分析都基于本机合法获取的客户端、离线模型与随包词典，不对远程服务端做未授权探测、绕过或干扰。
+- `verify_container.py`、`extract_model.py`、`flute-v3-seed.bin`、`verify_lexicon.py` 和 `extract_lexicon.py` 只用于本地格式验证和完整性检查，不要用于商业集成或二次分发权重和词库。
+- [CDN 直链与 LuLu 规则](OFFLINE_MODEL_DOWNLOAD.md) 中的官方地址只用于个人离线部署和防火墙测试，不要高并发下载、批量抓取或镜像分发。
+- 本项目与相关厂商无关；如果权利方认为有不当内容，请通过 Issue 反馈，确认后会及时处理或移除。

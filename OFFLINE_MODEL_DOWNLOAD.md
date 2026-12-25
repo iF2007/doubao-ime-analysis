@@ -1,8 +1,8 @@
 # 1.2.1 离线模型直链与 LuLu 防火墙配置
 
-本文档记录豆包输入法 macOS `1.2.1` 离线模型的官方 CDN 下载地址、客户端下载调度参数，以及联网域名分类与 LuLu 防火墙最小放行 / 全阻断审计规则。
+本文档记录豆包输入法 macOS `1.2.1` 离线模型的官方 CDN 下载地址、客户端下载参数，以及域名分类和 LuLu 防火墙的放行 / 全屏蔽规则。
 
-> 历史版本的模型 MD5 与直链映射统一记录在[离线模型演进与版本台账](MODEL_HISTORY.md)，旧版完整文档见对应 Git Tag（例如 `macos_1.1.0`）。
+> 历史版本的模型 MD5 和直链记录见[历史版本记录](MODEL_HISTORY.md)，旧版完整文档保存在对应 Git Tag（例如 `macos_1.1.0`）。
 >
 > 以下接口参数与 CDN 地址只用于个人本地离线部署和网络审计，不要用于自动化批量抓取、镜像分发或商业调用。
 
@@ -41,7 +41,7 @@
 
    | 域名 | 用途 |
    | :--- | :--- |
-   | `pc-mon.zijieapi.com` 与 `*.zijieapi.com` | 行为与性能打点（`OimeReport` 击键记录 `recordKeyboardCommitEvent` 与体验改进数据 `reportUserExpImprovementData`） |
+   | `pc-mon.zijieapi.com` 与 `*.zijieapi.com` | 行为与性能上报（`OimeReport` 击键记录 `recordKeyboardCommitEvent` 与体验改进数据 `reportUserExpImprovementData`） |
    | `frontier*-audio-ime-*.doubao.com` | 实时云端语音转文字通道（WebSocket 和 QUIC 音频流） |
    | `speech.bytedance.com` | 云端语音识别接口 |
    | `api-normal.doubao.com` | 账号鉴权与心跳（`/passport/token/beat/v2/`） |
@@ -50,9 +50,9 @@
 
 3. 当本地目录已存在 `ASRModel/versions/.../asr_model.model` 和 `ContextAuxModel/versions/1_1/context_aux_model/` 后，在 LuLu 中将 `DoubaoIme` 和 `DoubaoImeSettings` 全部设为 **Block**。此后无需保留任何放行规则，本地离线语音转写和键盘输入仍正常工作。
 
-## 客户端下载调度参考
+## 客户端下载流程参考
 
-模型下载逻辑位于 `OimeOfflineModel` 命名空间，调用链路如下：
+模型下载逻辑位于 `OimeOfflineModel` 命名空间，调用顺序如下：
 
 ```text
 DoubaoImeSettings / IPC

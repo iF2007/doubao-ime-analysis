@@ -2,7 +2,7 @@
 
 本参考文档记录豆包输入法 macOS `1.2.1` 离线 ASR 模型（专业版 `acllm_pro_model_mac` 1.5 和通用版 `acllm_general_model_mac` 1.8）的容器布局、目录表解密、正文还原公式与内部文件校验值。
 
-> 历代模型的容器规格演变见[离线模型演进与版本台账](../MODEL_HISTORY.md)，旧版完整文件清单保留在对应 Git Tag（例如 `macos_1.1.0`）。
+> 历代模型的容器规格变化见[历史版本记录](../MODEL_HISTORY.md)，旧版完整文件清单保存在对应 Git Tag（例如 `macos_1.1.0`）。
 
 ## 双模型容器规格
 
@@ -60,7 +60,7 @@ FLUTE v2（通用版 `1.8`）省略 `21..32` 处的 12 字节 Nonce：版本号�
 5. 以 `key=M`、`nonce=Nonce`、`counter=0` 初始化 ChaCha20，加密 32 个 `0x00` 字节得到最终密钥 `K`。
 6. 以 `key=K`、`nonce=Nonce`、`counter=1`（seek 64 字节）解密目录密文 `header[33:]`。
 
-以下记录 `1.2.1` 两款模型的目录密钥派生与明文哈希实测值。
+以下为 `1.2.1` 两款模型的目录密钥派生结果与明文哈希。
 
 - 专业版 `1.5`（FLUTE v3）：
   - Nonce：`39a12d5e7dc541b5c5106c3f`
@@ -80,7 +80,7 @@ FLUTE v2 和 v3 的所有内部文件正文使用同一还原公式，其中 `i`
 P[i] = C[i] ^ b"symphony"[i % 8] ^ (i & 255)
 ```
 
-使用 [extract_model.py](extract_model.py) 可将 `asr_model.model` 按 4 MiB 分块流式还原并校验 SHA-256。执行命令见[复现校验、解密与提取](../README.md#复现校验解密与提取)；随包词典与用户词典的旋移异或混淆（`DecryptChar16` / `DecryptChar`）见[词表组成、混淆解密与在线更新分析](../lexicon-analysis/LEXICON_ANALYSIS.md#字符串混淆与还原算法oimeengine)。
+使用 [extract_model.py](extract_model.py) 可将 `asr_model.model` 按 4 MiB 分块还原并校验 SHA-256。执行命令见[复现校验、解密与提取](../README.md#复现校验解密与提取)；随包词典与用户词典的循环移位异或混淆（`DecryptChar16` / `DecryptChar`）见[词表组成、混淆解密与在线更新分析](../lexicon-analysis/LEXICON_ANALYSIS.md#字符串混淆与还原算法oimeengine)。
 
 ## 1.2.1 内部文件清单
 
