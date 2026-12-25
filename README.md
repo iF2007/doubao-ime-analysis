@@ -43,6 +43,7 @@
 - [离线模型演进与版本台账](MODEL_HISTORY.md)：历代模型变更总览、分模型线历史 MD5 台账与客户端版本映射。
 - [FLUTE 容器格式、密钥派生与内部文件清单](model-analysis/CONTAINER_AND_DECRYPTION.md)：FLUTE v2 与 v3 二进制布局、密钥派生步骤、XOR 还原算法和全部内部文件哈希。
 - [离线模型直链与 LuLu 防火墙配置](OFFLINE_MODEL_DOWNLOAD.md)：官方 CDN 下载直链、客户端调度接口参数以及最小放行和阻断规则。
+- [词表组成、加载路径与在线更新分析](lexicon-analysis/LEXICON_ANALYSIS.md)：安装包随附词典明细、上下文辅助包内容、在线拉取与同步接口及更新频率。
 - [双模型与公开语音模型架构对比](comparison/ARCHITECTURE_COMPARISON.md)：专业版与通用版的配置差异，以及与 Seed-ASR、LiteASR 和实时语音模型的对比。
 - [仓库文件索引](FILE_INDEX.md) · [发布范围、隐私与合规声明](PRIVACY.md) · [架构图说明与渲染方法](diagrams/README.md)
 
@@ -119,6 +120,7 @@
 | `scripts/` | 本机安装盘点与仓库一致性门禁脚本 |
 | `model-analysis/` | FLUTE v2 / v3 验证解包脚本、根种子与校验报告 |
 | `model-config/` | 专业版与通用版配置及 fbank 参数 |
+| `lexicon-analysis/` | 随包词典、上下文辅助包、在线更新与同步分析及清单元数据 |
 | `diagrams/` | 架构图与 Graphviz 源码 |
 | `comparison/` | 模型结构对比、运行时标记与公开资料索引 |
 

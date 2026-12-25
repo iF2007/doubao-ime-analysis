@@ -1,0 +1,664 @@
+{
+  "recorded_on": "2026-12-25",
+  "app_version": "1.2.1",
+  "wave_build_version": "1.2.1.2",
+  "build_number": "1020102",
+  "source_installer": "DoubaoImeInstaller_v1020102_release_20261223_173313_9baf16f6.zip",
+  "binaries": {
+    "oime_engine_sha256": "6ab029cc2062d545722c77ec01bb5457c0744e75725991e18781ba4ec91158ca",
+    "oime_common_sha256": "a2fb8607f7fe0b8f43061fc1b65d6cca4285dbc82e20a06e41aece5d5648d893"
+  },
+  "oime_engine_resources_bundle": {
+    "bundle_relative_path": "Contents/Frameworks/OimeEngine.framework/Versions/A/Resources/OimeEngineResources.bundle",
+    "file_count": 33,
+    "total_bytes": 161437860,
+    "mapping_table_entries": 30,
+    "unbundled_mapped_entries": [
+      {
+        "obfuscated_name": "789fc26272bd",
+        "logical_name": "sys_custom_phrase.dat"
+      },
+      {
+        "obfuscated_name": "b2de1ebe3b18",
+        "logical_name": "handwriting_dict.dat"
+      },
+      {
+        "obfuscated_name": "dca5c4868208",
+        "logical_name": "crnn_model_vocab.txt"
+      }
+    ],
+    "files": [
+      {
+        "bundle_path": "0327c67597fd",
+        "logical_name": "syllable.dat",
+        "bytes": 245062,
+        "md5": "8e7394e9ce5798e39963c85fc69a78d9",
+        "sha256": "95f3f972ce33e907e5b1bbd8cc143fabeefe1339d8c56fbc3a144aed31ae0636",
+        "format": "custom_binary_trie",
+        "header_type_id": 11001,
+        "build_date": "2026-03-18",
+        "header_bytes": 64,
+        "header_file_bytes": 245062
+      },
+      {
+        "bundle_path": "09aee556b1a0",
+        "logical_name": "sys_bihua.dat",
+        "bytes": 6955264,
+        "md5": "3f3fb94276bea120b902898276ef117d",
+        "sha256": "dbf6f0e14d5f4a2e8c73cf63f811a30efd07c75ef13f2eba224ac8f0d5aca55f",
+        "format": "custom_binary_trie",
+        "header_type_id": 11009,
+        "build_date": "2026-09-17",
+        "header_bytes": 224,
+        "header_file_bytes": 6955264
+      },
+      {
+        "bundle_path": "203edb1b31cc",
+        "logical_name": "sys_url.dat",
+        "bytes": 11252,
+        "md5": "a60ff9b831e95bc7202166f88862eab0",
+        "sha256": "b4cd7d98a0934865f83373d5383b92c18c843c4f21c0065363547940b4de2301",
+        "format": "general_trie",
+        "header_type_id": 41001,
+        "build_date": "2023-08-28",
+        "header_bytes": 48,
+        "header_file_bytes": 11252,
+        "trie_nodes": 1023,
+        "trie_bytes": 9207,
+        "data_count": 109,
+        "value_bytes": 1997,
+        "extend_bytes": 0
+      },
+      {
+        "bundle_path": "3aa2ea70d0b2.micro",
+        "logical_name": "mlp_for_cloud",
+        "bytes": 42544,
+        "md5": "6431c078fbbf27eefb096f13368ab78d",
+        "sha256": "db43856db614790bef4da9a782cb011eb0920d32906fba3595ec7559dc67afc5",
+        "format": "micro_model"
+      },
+      {
+        "bundle_path": "3aa2ea70d0b2.micro.x64",
+        "logical_name": "mlp_for_cloud",
+        "bytes": 42816,
+        "md5": "e9415472ec45fd71783393a3742f106a",
+        "sha256": "6dae27ed50ce92aeae44367fd1ec106eaded70b447ce48e267feddd611c1fd50",
+        "format": "micro_model"
+      },
+      {
+        "bundle_path": "56b00eaaf9b6",
+        "logical_name": "correct.dat",
+        "bytes": 1601756,
+        "md5": "5c5099cafac579352c785bbbb6d49cfb",
+        "sha256": "2c9efa1fb30d6f5ba4e1a5e4682445dbf16c8aabf2a34032206bd0ca1782bfe1",
+        "format": "custom_binary_trie",
+        "header_type_id": 11004,
+        "build_date": "2022-09-09",
+        "header_bytes": 80,
+        "header_file_bytes": 1601756
+      },
+      {
+        "bundle_path": "5a272508274f",
+        "logical_name": "emotion_pic_dict.dat",
+        "bytes": 92308,
+        "md5": "6879c3f34712b97c52a257b687aa9939",
+        "sha256": "3e956627a8271f157fb2587e91a1ad87262b18ffcf38ab8538b6143849573e9a",
+        "format": "custom_binary_trie",
+        "header_type_id": 12041,
+        "build_date": "2025-03-23",
+        "header_bytes": 36,
+        "header_file_bytes": 92308
+      },
+      {
+        "bundle_path": "636f49ed508e",
+        "logical_name": "sim_trad_phrases.dat",
+        "bytes": 924924,
+        "md5": "3cb7868aaba7628ce0bbe22153df73e9",
+        "sha256": "a72c14216e07a3eb6c90a609c6a590f2751e229f6cee495c847ac0fa53a47015",
+        "format": "opencc_marisa_0.2.5"
+      },
+      {
+        "bundle_path": "642794bb90df",
+        "logical_name": "wubi86_sys.dat",
+        "bytes": 3823224,
+        "md5": "bb0b66b064ee431a9635bbd3a0a35d8d",
+        "sha256": "96a5b06755ea016064d4c3560bece7354ccceeaefc853b6450dfab17568a8761",
+        "format": "custom_binary_trie",
+        "header_type_id": 31001,
+        "build_date": "2023-04-07",
+        "header_bytes": 28,
+        "header_file_bytes": 1436680
+      },
+      {
+        "bundle_path": "66c18d5eaa2e",
+        "logical_name": "incorrect_syllable.dat",
+        "bytes": 257016,
+        "md5": "34deed186682ffc49503e586d5489cbe",
+        "sha256": "596fd4e43cc568983ae13a449e9ec89ae5830bd394012457f4a65f836a2d2069",
+        "format": "general_trie",
+        "header_type_id": 12034,
+        "build_date": "2025-07-16",
+        "header_bytes": 48,
+        "header_file_bytes": 257016,
+        "trie_nodes": 12541,
+        "trie_bytes": 125410,
+        "data_count": 6245,
+        "value_bytes": 131558,
+        "extend_bytes": 0
+      },
+      {
+        "bundle_path": "6ee457976f14",
+        "logical_name": "english_sys.dat",
+        "bytes": 11860103,
+        "md5": "10bb748b49bb5832d4566afbc774fb06",
+        "sha256": "0696d2a03e8f081c4f64e5c7b3dfddd8830ced705a48d4a14586e4bff55894a3",
+        "format": "general_trie",
+        "header_type_id": 21001,
+        "build_date": "2025-08-16",
+        "header_bytes": 48,
+        "header_file_bytes": 11860103,
+        "trie_nodes": 386656,
+        "trie_bytes": 3479904,
+        "data_count": 144357,
+        "value_bytes": 2060029,
+        "extend_bytes": 6320122
+      },
+      {
+        "bundle_path": "7cbf0cdb728e",
+        "logical_name": "sys_big_dict.dat",
+        "bytes": 19421086,
+        "md5": "746d07d75ee83e1fdb71ddd0e1add267",
+        "sha256": "153fb437e3d495e855c3dfa0ce8b3ea0f64db44a07ddd712cdf4319e904affaf",
+        "format": "general_trie",
+        "header_type_id": 12035,
+        "build_date": "2026-09-30",
+        "header_bytes": 48,
+        "header_file_bytes": 19421086,
+        "trie_nodes": 843983,
+        "trie_bytes": 8439830,
+        "data_count": 537310,
+        "value_bytes": 10981208,
+        "extend_bytes": 0
+      },
+      {
+        "bundle_path": "84ac6a563f50",
+        "logical_name": "follow_dict.dat",
+        "bytes": 349774,
+        "md5": "9f34e78a5fb6b11678d78e6a2802ffa8",
+        "sha256": "ec8f9de4f317a709d29c684e9793cbef013e9545c354dd0f597e498e83af4abf",
+        "format": "general_trie",
+        "header_type_id": 12037,
+        "build_date": "2025-12-10",
+        "header_bytes": 48,
+        "header_file_bytes": 349774,
+        "trie_nodes": 10239,
+        "trie_bytes": 102390,
+        "data_count": 5510,
+        "value_bytes": 247336,
+        "extend_bytes": 0
+      },
+      {
+        "bundle_path": "8bf1ace21a9c",
+        "logical_name": "sys_emailaddress.dat",
+        "bytes": 1552,
+        "md5": "8937bfdc6f7a09c17e21ae7893dc755e",
+        "sha256": "f467deca4a642d1e54921700e4d4661c25e1943273398d4bf9d6ac87484079d9",
+        "format": "general_trie",
+        "header_type_id": 41002,
+        "build_date": "2023-08-28",
+        "header_bytes": 48,
+        "header_file_bytes": 1552,
+        "trie_nodes": 143,
+        "trie_bytes": 1287,
+        "data_count": 15,
+        "value_bytes": 217,
+        "extend_bytes": 0
+      },
+      {
+        "bundle_path": "8ce02a28dedf",
+        "logical_name": "sys_poem_gram.dat",
+        "bytes": 860471,
+        "md5": "56390bfddd8d1b4ab2ce7b9923cd49ef",
+        "sha256": "21b1be533f92891be457766fdcd7cdfcb002287cc62c8c9ca19390e3f22c20aa",
+        "format": "general_trie",
+        "header_type_id": 11010,
+        "build_date": "2024-05-07",
+        "header_bytes": 48,
+        "header_file_bytes": 860471,
+        "trie_nodes": 53921,
+        "trie_bytes": 485289,
+        "data_count": 5966,
+        "value_bytes": 351270,
+        "extend_bytes": 23864
+      },
+      {
+        "bundle_path": "945d832b70b0",
+        "logical_name": "trad_sim_characters.dat",
+        "bytes": 64094,
+        "md5": "3a3c1257358a103b7710a09c50dc67e4",
+        "sha256": "241f5f798a0052204c600e17a68c6f7c4c973f20445c69c37e4644b05c70d6e1",
+        "format": "opencc_marisa_0.2.5"
+      },
+      {
+        "bundle_path": "991bca749d55",
+        "logical_name": "sys.dat",
+        "bytes": 22489110,
+        "md5": "7e2bed9de860165e7f7104eeec4c38aa",
+        "sha256": "d8de332a9bf328bfbe26e18947aa4ba4b3ad4aea9d1d6a631a12a12101f38912",
+        "format": "general_trie",
+        "header_type_id": 11002,
+        "build_date": "2026-03-13",
+        "header_bytes": 48,
+        "header_file_bytes": 22489110,
+        "trie_nodes": 923909,
+        "trie_bytes": 9239090,
+        "data_count": 620881,
+        "value_bytes": 11962170,
+        "extend_bytes": 1287802
+      },
+      {
+        "bundle_path": "9f9ec5e462c2",
+        "logical_name": "sys_bigram.dat",
+        "bytes": 26090856,
+        "md5": "76e93b0791e5410df314b22e5db4d1b0",
+        "sha256": "7f9e63e86dc85b8dd2c458357ebf067092a05b71447bc3bf0021b0e841a8ade3",
+        "format": "custom_binary_trie",
+        "header_type_id": 11003,
+        "build_date": "2026-03-13",
+        "header_bytes": 108,
+        "header_file_bytes": 26090856
+      },
+      {
+        "bundle_path": "Inferdeepfm.micro.bin",
+        "logical_name": null,
+        "bytes": 420576,
+        "md5": "4a6eb61407d34366b8c774cf6ccb024b",
+        "sha256": "bf9e6bffcd86e82eeea2364c55d935e4cbaae09c2c9c797eed301bb2403d53c6",
+        "format": "micro_model"
+      },
+      {
+        "bundle_path": "Inferdeepfm.micro.x64.bin",
+        "logical_name": null,
+        "bytes": 435296,
+        "md5": "88bde53cb63770e3b6b78b080f268d8a",
+        "sha256": "f0d91b13f7653a479826d177b8225add7c27e6b472182f2613af6ac4d2950721",
+        "format": "micro_model"
+      },
+      {
+        "bundle_path": "Inferdeepfm_end.micro.bin",
+        "logical_name": null,
+        "bytes": 370608,
+        "md5": "9224bb10be8f8192643ec13f3e6ac0a9",
+        "sha256": "abb9d125620bd37bab361c139b05f774a999a1e062f5dc96820588eaf44822a1",
+        "format": "micro_model"
+      },
+      {
+        "bundle_path": "Inferdeepfm_end.micro.x64.bin",
+        "logical_name": null,
+        "bytes": 365568,
+        "md5": "475466bd48a56e21a6388fc5aab711f2",
+        "sha256": "d1652122a3fbaaf7499983b7d429d924eb8594b066d813cb080d8b5aa9b8a90a",
+        "format": "micro_model"
+      },
+      {
+        "bundle_path": "a35866d14c43",
+        "logical_name": "sim_trad_characters.dat",
+        "bytes": 45384,
+        "md5": "bb43d1f3c12a1f4b544e4918a1c0c299",
+        "sha256": "815945a69fa2d0e602db7f81a15eceaeefe4ab25ddf6d54d5af1a91a5e3594d8",
+        "format": "opencc_marisa_0.2.5"
+      },
+      {
+        "bundle_path": "ac5ee95964d3",
+        "logical_name": "quantifier.dat",
+        "bytes": 12658,
+        "md5": "e1b0287189bda9c9211e3cbceb516e95",
+        "sha256": "3cb05eac4d6097e004bbe230b44bd3a545c68f88c90865767ab17b9558e99e23",
+        "format": "general_trie",
+        "header_type_id": 12017,
+        "build_date": "2023-08-29",
+        "header_bytes": 48,
+        "header_file_bytes": 12658,
+        "trie_nodes": 374,
+        "trie_bytes": 3740,
+        "data_count": 335,
+        "value_bytes": 670,
+        "extend_bytes": 8200
+      },
+      {
+        "bundle_path": "asr/281be8420195",
+        "logical_name": "asr_char_error_dict.dat",
+        "bytes": 9292,
+        "md5": "0239ccf8d8f2c139f11f5fce04401af9",
+        "sha256": "ce04ead1db78f5a8e1a0bf1dc27f0dfc7a471d138ad71333a2c08c91f34db926",
+        "format": "general_trie",
+        "header_type_id": 12029,
+        "build_date": "2025-03-15",
+        "header_bytes": 48,
+        "header_file_bytes": 9292,
+        "trie_nodes": 490,
+        "trie_bytes": 4900,
+        "data_count": 376,
+        "value_bytes": 4344,
+        "extend_bytes": 0
+      },
+      {
+        "bundle_path": "asr/2c57d1948fe3",
+        "logical_name": "asr_modify_exempt_word.dat",
+        "bytes": 14134,
+        "md5": "2f17aebea917a2d23cd94a3294021abc",
+        "sha256": "33a6aeaddaef015b5f18b2aa971d3dee2c870a51982eadfc82b8131cf69ac011",
+        "format": "general_trie",
+        "header_type_id": 12048,
+        "build_date": "2026-08-12",
+        "header_bytes": 48,
+        "header_file_bytes": 14134,
+        "trie_nodes": 849,
+        "trie_bytes": 13584,
+        "data_count": 251,
+        "value_bytes": 502,
+        "extend_bytes": 0
+      },
+      {
+        "bundle_path": "asr/90afacc4f089",
+        "logical_name": "asr_ngram_dict.dat",
+        "bytes": 7235000,
+        "md5": "f68f42b1ad443a3f533e733c9d318de8",
+        "sha256": "4f62dd763c0e464463dd5442c7e15b21f34284ec2777b29314809c31bceaaf0f",
+        "format": "general_trie",
+        "header_type_id": 12032,
+        "build_date": "2025-05-23",
+        "header_bytes": 48,
+        "header_file_bytes": 7235000,
+        "trie_nodes": 522448,
+        "trie_bytes": 4702032,
+        "data_count": 310388,
+        "value_bytes": 2532920,
+        "extend_bytes": 0
+      },
+      {
+        "bundle_path": "c48352298dbd",
+        "logical_name": "field.dat",
+        "bytes": 46589478,
+        "md5": "56d6a5fd5c41f2047b6a142ff8483b7d",
+        "sha256": "84bf43e8c7976d904f20e57663d4a006553b5dfe59bac31e28546c78abd3b2e2",
+        "format": "general_trie",
+        "header_type_id": 12031,
+        "build_date": "2025-05-20",
+        "header_bytes": 48,
+        "header_file_bytes": 46589478,
+        "trie_nodes": 2156285,
+        "trie_bytes": 21562850,
+        "data_count": 884428,
+        "value_bytes": 25026580,
+        "extend_bytes": 0
+      },
+      {
+        "bundle_path": "ca0f31c7f384",
+        "logical_name": "sensitive_word.dat",
+        "bytes": 9596972,
+        "md5": "fc863e722ece40e8b729b48f8d0d81c9",
+        "sha256": "509d5723a32c640bac749ad3f29d5f752562776a1284462da5094a1471f39b63",
+        "format": "general_trie",
+        "header_type_id": 12012,
+        "build_date": "2026-10-16",
+        "header_bytes": 48,
+        "header_file_bytes": 9596972,
+        "trie_nodes": 120921,
+        "trie_bytes": 1934736,
+        "data_count": 44223,
+        "value_bytes": 1646192,
+        "extend_bytes": 6015996
+      },
+      {
+        "bundle_path": "d28f090e48f3",
+        "logical_name": "trad_sim_phrases.dat",
+        "bytes": 9782,
+        "md5": "f283baf071976bce2eb4db137a39de48",
+        "sha256": "eea69e525e01b8475a1b1ad45f78f25e5aa78986305f185ef6f85e11f5325387",
+        "format": "opencc_marisa_0.2.5"
+      },
+      {
+        "bundle_path": "d9cce8a55257.micro",
+        "logical_name": "mlp_local",
+        "bytes": 46304,
+        "md5": "882f3b2fbf4dc9c11f731ec549d18837",
+        "sha256": "b65f4e309c71b18d8a371cc82aeaa0012afe08969f97743a1c3cf9d9f903986b",
+        "format": "micro_model"
+      },
+      {
+        "bundle_path": "d9cce8a55257.micro.x64",
+        "logical_name": "mlp_local",
+        "bytes": 46560,
+        "md5": "3e9e1513c22aae11d012019d6fc09edb",
+        "sha256": "480b8fd49223dc006435b2bc3b2a5ed41da17fe41953db01e60f589dc8dcf9df",
+        "format": "micro_model"
+      },
+      {
+        "bundle_path": "d9fb456e30c0",
+        "logical_name": "extension.dat",
+        "bytes": 1107036,
+        "md5": "bd6371ee0040662a65ec786cc97c9bb0",
+        "sha256": "6e000aa4e0d9497ab651b4a2beb89a57cd069b119e9a30fc4eee6aa531b6b5c1",
+        "format": "general_trie",
+        "header_type_id": 11006,
+        "build_date": "2023-01-05",
+        "header_bytes": 48,
+        "header_file_bytes": 1107036,
+        "trie_nodes": 55140,
+        "trie_bytes": 551400,
+        "data_count": 22150,
+        "value_bytes": 555588,
+        "extend_bytes": 0
+      }
+    ]
+  },
+  "context_aux_model": {
+    "model_name": "acllm_context_model_mac",
+    "version": "1.1",
+    "archive_bytes": 108300553,
+    "archive_md5": "32c387bc13445d1b020077c168c0d2c9",
+    "archive_total_entries": 25,
+    "archive_uncompressed_bytes": 175993348,
+    "effective_file_count": 15,
+    "effective_bytes": 175981852,
+    "install_dir": "~/Library/Application Support/DoubaoIme/ContextAuxModel/versions/1_1/context_aux_model/",
+    "files": [
+      {
+        "path": "cppjieba_dict/hmm_model.utf8",
+        "bytes": 519739,
+        "compressed_bytes": 216012,
+        "zip_date": "2026-02-25",
+        "md5": "c808788fb1d79ea37115f2b46cce1a40",
+        "sha256": "f17790586ac86dd048c8adffed052c4bd2b28ed0682972c1275e59040c0589a7",
+        "lines": 34
+      },
+      {
+        "path": "cppjieba_dict/jieba.dict.utf8",
+        "bytes": 5071189,
+        "compressed_bytes": 1905196,
+        "zip_date": "2026-02-25",
+        "md5": "6ededc2d9f6bf922b26e4f8f607a31e0",
+        "sha256": "c9cbbb30e17a0d7feaa1b81debd47262875cd090cffa2604fc2adbe29a96b320",
+        "lines": 348981
+      },
+      {
+        "path": "cppjieba_dict/user.dict.utf8",
+        "bytes": 49,
+        "compressed_bytes": 52,
+        "zip_date": "2026-02-26",
+        "md5": "997b04b487f6042d63b14824b2ce948d",
+        "sha256": "495bbf49270408a1234690e1e6a97328f30a482a7a72aa769e8a12e8714b0c62",
+        "lines": 4
+      },
+      {
+        "path": "ner_model/car_ner_model_15.convert",
+        "bytes": 1903552,
+        "compressed_bytes": 1156529,
+        "zip_date": "2026-05-23",
+        "md5": "34ee3a4a4d6ff5ba7c3b1859c3098bb4",
+        "sha256": "feb5920d8fd42ea3d90e5430726002da81c4bf4ce7e2c582394746ec7b8dc58d",
+        "header": "#mdl#2#169703",
+        "theta_original": 169703,
+        "theta_compressed": 52642,
+        "compression_ratio_pct": 49.6
+      },
+      {
+        "path": "ner_model/compression_result.json",
+        "bytes": 1752,
+        "compressed_bytes": 481,
+        "zip_date": "2026-05-23",
+        "md5": "daad2a5df1cd1c233c42a38123ee84ac",
+        "sha256": "5182f1a242924d20b1055cbba6a91ad73a5a9852fa23d32ad9eb11f7083d927a"
+      },
+      {
+        "path": "ner_model/current_revision",
+        "bytes": 108,
+        "compressed_bytes": 96,
+        "zip_date": "2021-04-30",
+        "md5": "b3ae9a8188ccb929819da9ce94f81420",
+        "sha256": "8a991c9843dec0fe8d82edd3ddc293479959ad3de84c02c53424ce86696fd280"
+      },
+      {
+        "path": "ner_model/digi_ner_model_10.convert",
+        "bytes": 924183,
+        "compressed_bytes": 545446,
+        "zip_date": "2026-05-23",
+        "md5": "b32959841aa0b2b8147b342eb7d2e4aa",
+        "sha256": "e3da4c23f49ffae49484b28cfa85e2e709474f3d5d3de166455fac99c4c86759",
+        "header": "#mdl#2#86627",
+        "theta_original": 86627,
+        "theta_compressed": 23687,
+        "compression_ratio_pct": 52.15
+      },
+      {
+        "path": "ner_model/food_ner_model_15.convert",
+        "bytes": 4040884,
+        "compressed_bytes": 2541099,
+        "zip_date": "2026-05-23",
+        "md5": "f6ad7d5cb34422f61f41be12d7590912",
+        "sha256": "de48bcc52bfb151db66c74f9b6f37f7b2553d660242f8f1b211b8197bd49234d",
+        "header": "#mdl#2#339511",
+        "theta_original": 339511,
+        "theta_compressed": 101489,
+        "compression_ratio_pct": 48.52
+      },
+      {
+        "path": "ner_model/med_ner_model_new_10.convert",
+        "bytes": 2972449,
+        "compressed_bytes": 1851742,
+        "zip_date": "2026-05-23",
+        "md5": "1982ac085bea71533ea583a96d613b73",
+        "sha256": "0da3fd06a2d431d5c8467999ae2a05170c685651350a48d1cce8ada121429919",
+        "header": "#mdl#2#248678",
+        "theta_original": 248678,
+        "theta_compressed": 70807,
+        "compression_ratio_pct": 48.91
+      },
+      {
+        "path": "ner_model/meta.json",
+        "bytes": 335,
+        "compressed_bytes": 124,
+        "zip_date": "2021-04-30",
+        "md5": "7785bddb4bae15d93434e30ae3395f13",
+        "sha256": "1a767408df4ececf55778e32117be00fda648f656e731a6711b31c32c05a3843"
+      },
+      {
+        "path": "ner_model/ner_8kw_0827_pc1_25.convert",
+        "bytes": 110419698,
+        "compressed_bytes": 67387758,
+        "zip_date": "2026-05-23",
+        "md5": "7963abbdb93de461c5284d87e7c35fff",
+        "sha256": "ad01a814aefe7faedc0eac52e07bf132463ba73dad4529c102044d0eb697ce7d",
+        "header": "#mdl#2#7052553",
+        "theta_original": 7052553,
+        "theta_compressed": 4504919,
+        "compression_ratio_pct": 26.96
+      },
+      {
+        "path": "ner_model/user.txt",
+        "bytes": 110,
+        "compressed_bytes": 94,
+        "zip_date": "2026-04-11",
+        "md5": "00bbf2f6c02798ec793dd631c0bc6203",
+        "sha256": "81e151dcd8b98c43e4565a22b781dfa14f09040f757d48a28530f44372fcf6e8",
+        "lines": 6
+      },
+      {
+        "path": "ner_model/video_ner_v3_0122_10.convert",
+        "bytes": 49529749,
+        "compressed_bytes": 32499711,
+        "zip_date": "2026-05-23",
+        "md5": "69b053632000d06a39ac302423145d9c",
+        "sha256": "7c9d58ab016e0780caee086413066f56c4e6137eafd37c813e2600a591497e8f",
+        "header": "#mdl#2#2738895",
+        "theta_original": 2738895,
+        "theta_compressed": 1468322,
+        "compression_ratio_pct": 29.1
+      },
+      {
+        "path": "pinyin_dict/hzpy-utf8.txt",
+        "bytes": 568379,
+        "compressed_bytes": 175010,
+        "zip_date": "2026-04-22",
+        "md5": "0f33798e46f27be7f0d88d89e66af968",
+        "sha256": "6512602117d9cc627bb65b5c0a4983fc5371483b618b315dc773111a171f73a3",
+        "lines": 26851
+      },
+      {
+        "path": "pinyin_dict/simplified2traditional.txt",
+        "bytes": 29676,
+        "compressed_bytes": 11867,
+        "zip_date": "2026-04-22",
+        "md5": "eab7b98f704980c13fb63c5ad7a455c2",
+        "sha256": "da2db429c94fed6d87eb9149969c13e252fe5367e9c11993ca357a37ad92734c",
+        "lines": 2473
+      }
+    ]
+  },
+  "update_policies": {
+    "cloud_dict_manager": {
+      "endpoint": "https://ime.doubao.com/api/v2/cloud_dict/pull",
+      "registered_types": [
+        {
+          "type": 1,
+          "file_name": "sensitive_word.dat"
+        }
+      ],
+      "default_check_interval_ms": 7200000,
+      "settings_override_key": "cloud_dict_check_interval",
+      "settings_override_unit": "seconds",
+      "max_attempts": 4,
+      "request_timeout_ms": 3000,
+      "trigger": "OnFinishInput (pinyin, english, wubi, bihua)"
+    },
+    "user_dict_sync_task_manager": {
+      "endpoints": [
+        "https://ime.doubao.com/api/v2/stream/sync/upload",
+        "https://ime.doubao.com/api/v2/sync/version",
+        "https://ime.doubao.com/api/v2/sync/push",
+        "https://ime.doubao.com/api/v2/sync/pull"
+      ],
+      "default_schedule_interval_ms": 7200000,
+      "control_request_timeout_ms": 5000,
+      "transfer_request_timeout_ms": 180000,
+      "manual_sync_timeout_ms": 30000
+    },
+    "common_phrase_sync_task_manager": {
+      "default_schedule_interval_ms": 7200000,
+      "triggers": [
+        "AccountOrDictLoaded",
+        "CloudVersionUpdated",
+        "ScheduleSync"
+      ]
+    },
+    "samicore_context_db": {
+      "db_path": "~/Library/Application Support/DoubaoIme/ASRContext/context.db",
+      "tables": [
+        "modify_pair",
+        "user_word"
+      ],
+      "default_expire_days": 30
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # 文件索引
 
-本分支（`main`，对应 macOS `1.2.1`）共包含 **32 个文件**，可使用 `python3 scripts/validate_repo.py` 核对索引与跟踪文件是否一致。历史模型变更见 [MODEL_HISTORY.md](MODEL_HISTORY.md)，各版本完整快照归档在 Git Tag（`macos_<VERSION>`）。
+本分支（`main`，对应 macOS `1.2.1`）共包含 **34 个文件**，可使用 `python3 scripts/validate_repo.py` 核对索引与跟踪文件是否一致。历史模型变更见 [MODEL_HISTORY.md](MODEL_HISTORY.md)，各版本完整快照归档在 Git Tag（`macos_<VERSION>`）。
 
 | 目录 | 文件数 | 用途 |
 | :--- | ---: | :--- |
@@ -8,6 +8,7 @@
 | [scripts/](#scripts) | 2 | 本机安装盘点与仓库一致性门禁脚本 |
 | [model-analysis/](#model-analysis) | 9 | FLUTE v2 与 v3 验证解包脚本、根种子和校验报告 |
 | [model-config/](#model-config) | 3 | 专业版与通用版配置及 fbank 参数 |
+| [lexicon-analysis/](#lexicon-analysis) | 2 | 随包词典、上下文辅助包、在线拉取与同步机制分析及清单 |
 | [diagrams/](#diagrams) | 3 | 架构图与 Graphviz 源码 |
 | [comparison/](#comparison) | 5 | 公开模型对比、静态标记与来源链接 |
 
@@ -62,6 +63,15 @@
 | [model-config/pro-config.yaml](model-config/pro-config.yaml) | 专业版完整配置（管道、VAD、Prompt 模板与 Metal 调度） |
 | [model-config/general-config.yaml](model-config/general-config.yaml) | 通用版完整配置（共享权重、880 维特征复用与跨平台调度） |
 | [model-config/asr/feature_extractor/fbank.conf](model-config/asr/feature_extractor/fbank.conf) | 16 kHz、80 维 ASR fbank 特征参数（专业版与通用版共用） |
+
+## lexicon-analysis/
+
+下表列出词表与辅助资源分析文档和清单元数据。
+
+| 文件 | 职责 |
+| :--- | :--- |
+| [lexicon-analysis/LEXICON_ANALYSIS.md](lexicon-analysis/LEXICON_ANALYSIS.md) | 随包词典、上下文辅助包、在线拉取与同步接口及更新频率分析 |
+| [lexicon-analysis/bundled-lexicon-inventory.json](lexicon-analysis/bundled-lexicon-inventory.json) | `OimeEngineResources.bundle` 33 个文件与 `acllm_context_model_mac` 15 个有效文件的元数据、哈希与更新策略 |
 
 ## diagrams/
 
