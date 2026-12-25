@@ -46,7 +46,7 @@
 | [model-analysis/container-verify-general.json](model-analysis/container-verify-general.json) | 通用版明文目录校验报告 |
 | [model-analysis/extraction-report-pro.json](model-analysis/extraction-report-pro.json) | 专业版 6 个内部文件的大小、MD5 与 SHA-256 |
 | [model-analysis/extraction-report-general.json](model-analysis/extraction-report-general.json) | 通用版 6 个内部文件的大小、MD5 与 SHA-256 |
-| [model-analysis/key-derivation-vectors.json](model-analysis/key-derivation-vectors.json) | 真实与合成测试案例的密钥派生结果 |
+| [model-analysis/key-derivation-vectors.json](model-analysis/key-derivation-vectors.json) | FLUTE v3 密钥派生向量（含早期 1,143 B 真实案例与 1,144 B 合成案例） |
 
 ## model-config/
 

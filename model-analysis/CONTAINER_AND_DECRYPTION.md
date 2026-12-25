@@ -70,7 +70,7 @@ FLUTE v2（通用版 `1.8`）省略 `21..32` 处的 12 字节 Nonce：版本号�
 - 通用版 `1.8`（FLUTE v2，无加密）：
   - 目录明文 SHA-256：`4870a7b6f419a32066fb06b3b0d8461bc0f0a32e205d3ac80739b9adfca24392`
 
-真实及合成测试向量的独立验证记录见[密钥派生测试向量](key-derivation-vectors.json)。
+FLUTE v3 通用算法的历史真实捕获向量（`header_size: 1143`）与合成向量（`header_size: 1144`）见[密钥派生测试向量](key-derivation-vectors.json)。
 
 ## 正文混淆还原
 
