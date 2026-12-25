@@ -14,7 +14,7 @@
 | :--- | :--- | ---: | :--- | :--- |
 | 专业版 ASR（`acllm_pro_model_mac`） | `1.5` · `LiteASRP_v1.2.0_7` | 1.48 GB | `4f19c90670291b502a4dd34b936e5f2f` | `ASRModel/versions/acllm_pro_model_mac/1_5_4f19c90670291b502a4dd34b936e5f2f/asr_model.model` |
 | 通用版 ASR（`acllm_general_model_mac`） | `1.8` · `LiteASRm_v1.0.1_5` | 463 MB | `a6846b0a91ac8a9579468e252c1da2e5` | `ASRModel/versions/acllm_general_model_mac/1_8_a6846b0a91ac8a9579468e252c1da2e5/asr_model.model` |
-| 上下文辅助（`acllm_context_model_mac`） | `1.1` | 108 MB | `32c387bc13445d1b020077c168c0d2c9` | `ContextAuxModel/versions/1_1/context_aux_model/`（ZIP 解压目录，包含 `cppjieba_dict`、`ner_model` 和 `pinyin_dict`） |
+| 上下文辅助（`acllm_context_model_mac`） | `1.1` | 108 MB | `32c387bc13445d1b020077c168c0d2c9` | `ContextAuxModel/versions/1_1/context_aux_model/`（解压明细见[词表分析](lexicon-analysis/LEXICON_ANALYSIS.md)） |
 
 将下面模板中的 `<MD5>` 替换为上表对应值，即可直接访问模型文件：
 

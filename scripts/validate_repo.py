@@ -176,6 +176,7 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
         ("MODEL_HISTORY.md", f"`{app_ver}`"),
         ("OFFLINE_MODEL_DOWNLOAD.md", f"# {app_ver} "),
         ("model-analysis/CONTAINER_AND_DECRYPTION.md", f"# {app_ver} "),
+        ("lexicon-analysis/LEXICON_ANALYSIS.md", f"# {app_ver} "),
         ("comparison/ARCHITECTURE_COMPARISON.md", f"# {app_ver} "),
         ("diagrams/README.md", f"`{app_ver}`"),
     )
@@ -221,6 +222,17 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
                     f"comparison/packed-mnn-layers.json entry {item.get('file')!r} has "
                     f"app_version={item.get('app_version')!r} != {app_ver!r}"
                 )
+
+    lex = loaded_json.get("lexicon-analysis/bundled-lexicon-inventory.json")
+    if isinstance(lex, dict):
+        if lex.get("app_version") != app_ver:
+            errors.append(
+                f"lexicon-analysis/bundled-lexicon-inventory.json app_version={lex.get('app_version')!r} != {app_ver!r}"
+            )
+        if lex.get("build_number") != build_num:
+            errors.append(
+                f"lexicon-analysis/bundled-lexicon-inventory.json build_number={lex.get('build_number')!r} != {build_num!r}"
+            )
 
     for variant, cfg_rel in (
         ("pro", "model-config/pro-config.yaml"),
