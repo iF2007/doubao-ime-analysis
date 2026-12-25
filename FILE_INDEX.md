@@ -1,6 +1,6 @@
 # 文件索引
 
-本分支（`main`，对应 macOS `1.2.1`）共包含 **36 个文件**，可运行 `python3 scripts/validate_repo.py` 检查索引与 Git 跟踪文件是否一致。历史版本记录见 [MODEL_HISTORY.md](MODEL_HISTORY.md)，旧版本完整内容保存在 Git Tag（`macos_<VERSION>`）。
+本分支（`main`，对应 macOS `1.2.1`）共包含 **54 个文件**，可运行 `python3 scripts/validate_repo.py` 检查索引与 Git 跟踪文件是否一致。历史版本记录见 [MODEL_HISTORY.md](MODEL_HISTORY.md)，旧版本完整内容保存在 Git Tag（`macos_<VERSION>`）。
 
 | 目录 | 文件数 | 用途 |
 | :--- | ---: | :--- |
@@ -8,7 +8,7 @@
 | [scripts/](#scripts) | 2 | 本机信息读取与仓库一致性检查脚本 |
 | [model-analysis/](#model-analysis) | 9 | FLUTE v2 / v3 校验解包脚本、根种子与校验报告 |
 | [model-config/](#model-config) | 3 | 专业版与通用版配置及 fbank 参数 |
-| [lexicon-analysis/](#lexicon-analysis) | 4 | 词典混淆解密/校验脚本、分析文档与文件清单 |
+| [lexicon-analysis/](#lexicon-analysis) | 22 | 词典混淆解密/校验脚本、分析文档、文件清单与格式演示样本 |
 | [diagrams/](#diagrams) | 3 | 架构图与 Graphviz 源码 |
 | [comparison/](#comparison) | 5 | 模型对比文档、二进制标记与参考资料链接 |
 
@@ -64,6 +64,24 @@
 | [lexicon-analysis/verify_lexicon.py](lexicon-analysis/verify_lexicon.py) | 校验随包词典哈希、`GeneralTrie` 偏移大小、记录格式与 `DecryptChar`/`16`/`32` 自检（仅标准库） |
 | [lexicon-analysis/extract_lexicon.py](lexicon-analysis/extract_lexicon.py) | 还原文件名并导出 15 份 `GeneralTrie` 词典为 UTF-8 TSV/TXT（支持 `--verify-only`） |
 | [lexicon-analysis/bundled-lexicon-inventory.json](lexicon-analysis/bundled-lexicon-inventory.json) | `OimeEngineResources.bundle` 33 个文件与 `acllm_context_model_mac` 15 个有效文件的大小、编码、混淆参数、哈希与更新策略 |
+| [lexicon-analysis/samples/README.md](lexicon-analysis/samples/README.md) | 词表格式演示样本说明、取样规则与未收录项说明 |
+| [lexicon-analysis/samples/asr_char_error_dict.tsv](lexicon-analysis/samples/asr_char_error_dict.tsv) | `asr_char_error_dict.dat` 样本（100 行） |
+| [lexicon-analysis/samples/asr_modify_exempt_word.txt](lexicon-analysis/samples/asr_modify_exempt_word.txt) | `asr_modify_exempt_word.dat` 样本（20 行） |
+| [lexicon-analysis/samples/asr_ngram_dict.txt](lexicon-analysis/samples/asr_ngram_dict.txt) | `asr_ngram_dict.dat` 样本（100 行） |
+| [lexicon-analysis/samples/english_sys.txt](lexicon-analysis/samples/english_sys.txt) | `english_sys.dat` 样本（100 行） |
+| [lexicon-analysis/samples/extension.tsv](lexicon-analysis/samples/extension.tsv) | `extension.dat` 解密样本（100 行） |
+| [lexicon-analysis/samples/field.tsv](lexicon-analysis/samples/field.tsv) | `field.dat` 解密样本（100 行） |
+| [lexicon-analysis/samples/follow_dict.txt](lexicon-analysis/samples/follow_dict.txt) | `follow_dict.dat` 样本（100 行） |
+| [lexicon-analysis/samples/incorrect_syllable.tsv](lexicon-analysis/samples/incorrect_syllable.tsv) | `incorrect_syllable.dat` 样本（100 行） |
+| [lexicon-analysis/samples/quantifier.txt](lexicon-analysis/samples/quantifier.txt) | `quantifier.dat` 样本（20 行） |
+| [lexicon-analysis/samples/sys.tsv](lexicon-analysis/samples/sys.tsv) | `sys.dat` 查表解码样本（100 行：前 30 行 ASCII/数字 + 70 行多字中文） |
+| [lexicon-analysis/samples/sys_big_dict.tsv](lexicon-analysis/samples/sys_big_dict.tsv) | `sys_big_dict.dat` 解密样本（100 行） |
+| [lexicon-analysis/samples/sys_emailaddress.txt](lexicon-analysis/samples/sys_emailaddress.txt) | `sys_emailaddress.dat` 样本（5 行） |
+| [lexicon-analysis/samples/sys_poem_gram.txt](lexicon-analysis/samples/sys_poem_gram.txt) | `sys_poem_gram.dat` 样本（100 行） |
+| [lexicon-analysis/samples/sys_url.txt](lexicon-analysis/samples/sys_url.txt) | `sys_url.dat` 样本（20 行） |
+| [lexicon-analysis/samples/context_aux/hzpy-utf8.txt](lexicon-analysis/samples/context_aux/hzpy-utf8.txt) | `pinyin_dict/hzpy-utf8.txt` 样本（100 行） |
+| [lexicon-analysis/samples/context_aux/jieba.dict.utf8](lexicon-analysis/samples/context_aux/jieba.dict.utf8) | `cppjieba_dict/jieba.dict.utf8` 样本（100 行） |
+| [lexicon-analysis/samples/context_aux/simplified2traditional.txt](lexicon-analysis/samples/context_aux/simplified2traditional.txt) | `pinyin_dict/simplified2traditional.txt` 样本（100 行） |
 
 ## diagrams/
 
