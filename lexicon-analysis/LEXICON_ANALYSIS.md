@@ -4,12 +4,11 @@
 
 ## 核心结论
 
-- 词表分成 4 层，各管各的：安装包自带键盘输入法与轻量 ASR 词典（`OimeEngineResources.bundle`，33 个文件、约 161.44 MB）；离线语音另行下载上下文辅助包（`acllm_context_model_mac`，108.30 MB ZIP，解压后有效内容约 175.98 MB）；公共词典支持在线增量更新，目前只注册了敏感词表 `sensitive_word.dat`；个人词库、常用语与语音纠错记录留在本地并按账号同步。
-- 随包词典没有 FLUTE/ChaCha20/AES 容器级加密，但存在两层轻量混淆：一是 30 项「逻辑名 ↔ 12 位十六进制文件名」映射表混淆路径；二是 `sys_big_dict.dat`、`field.dat`、`extension.dat`（合计 **67,117,600 B / 67.12 MB**，占全包 41.6%）以及多类用户/云端词典使用 `OimeEngine` 的按位旋移异或（`DecryptChar16`、`DecryptChar`）混淆正文字符串。`sys.dat` 采用明文字符-音节 ID 查表，其余 11 份 `GeneralTrie` 键/值均为明文。
-- 仓库提供纯标准库工具 [verify_lexicon.py](verify_lexicon.py) 与 [extract_lexicon.py](extract_lexicon.py)（与 [model-analysis/](../model-analysis/) 对齐）：可校验全包哈希、`GeneralTrie` 边界与记录流，还原逻辑文件名并解出全部 15 份 `GeneralTrie` 词典（**2,769,372 条记录**）。
-- 随包词典不解压、不拷贝，直接由 `OimeEngine.engineSystemDictPath` 定位并在原处通过 `mmap` / `madvise` 只读映射。
-- 在线公共词典拉取走 `https://ime.doubao.com/api/v2/cloud_dict/pull`，默认每 **2 小时**检查一次（可被 `is.snssdk.com/service/settings/v3/` 下发的 `cloud_dict_check_interval` 秒数覆盖），在拼音、英文、五笔或笔画引擎结束输入（`OnFinishInput`）后顺带触发；下载后做 MD5 校验、防回滚检查和原子替换。
-- 用户词典与常用语同步默认每 **2 小时**调度一次；语音个人词表 `ASRContext/context.db` 链接 `sqlcipher`（运行时读取钥匙串 `context_db_device_secret`），默认过期清理周期为 **30 天**。随包词典仅随客户端发版更新。
+- 词表分为 4 层：随包键盘与轻量 ASR 词典（`OimeEngineResources.bundle`，33 文件）、独立下载的离线语音上下文辅助包（`acllm_context_model_mac`）、公共云端增量词典（目前仅注册敏感词 `sensitive_word.dat`），以及本地个人词库与同步存储。
+- 随包词典无 FLUTE/ChaCha20/AES 容器级加密，但存在两层轻量混淆：30 项「逻辑名 ↔ 12 位十六进制文件名」路径映射，以及正文按位旋移异或（`sys_big_dict.dat`、`field.dat`、`extension.dat` 占全包 41.6%，与多类用户/云端词典共用 `DecryptChar16` / `DecryptChar`）。`sys.dat` 为明文 `c2id` ID 查表，其余 11 份 `GeneralTrie` 键/值为明文。
+- 纯标准库工具 [verify_lexicon.py](verify_lexicon.py) 与 [extract_lexicon.py](extract_lexicon.py) 可完成全包哈希与 `GeneralTrie` 边界/记录流校验、文件名还原，并解出全部 15 份 `GeneralTrie` 词典（共 **2,769,372** 条记录）。
+- 随包词典不解压、不拷贝，直接由 `OimeEngine.engineSystemDictPath` 定位并在原处 `mmap` / `madvise` 只读映射；公共敏感词经 `/api/v2/cloud_dict/pull` 拉取（MD5 校验、防回滚、原子替换），与用户词典、常用语同步均默认 **2 小时**调度。
+- 个人语音上下文库 `ASRContext/context.db` 链接 `sqlcipher`（运行时读取钥匙串 `context_db_device_secret`），默认清理周期为 **30 天**；随包词典仅随客户端发版更新。
 
 ## 四层词表全景
 

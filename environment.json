@@ -1,11 +1,12 @@
 {
-  "recorded_on": "2026-12-24",
+  "recorded_on": "2026-12-25",
   "analysis_dates": [
     "2026-11-09",
     "2026-11-10",
     "2026-11-18",
     "2026-11-25",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
   ],
   "application": {
     "name": "DoubaoIme",
@@ -49,6 +50,17 @@
       "component_version_key": "1_1"
     }
   },
+  "bundled_lexicon": {
+    "bundle_name": "OimeEngineResources.bundle",
+    "file_count": 33,
+    "total_bytes": 161437860,
+    "mapping_table_entries": 30,
+    "decrypt_char16_files": 3,
+    "decrypt_char16_bytes": 67117600,
+    "oime_engine_sha256": "6ab029cc2062d545722c77ec01bb5457c0744e75725991e18781ba4ec91158ca",
+    "oime_common_sha256": "a2fb8607f7fe0b8f43061fc1b65d6cca4285dbc82e20a06e41aece5d5648d893",
+    "inventory_report": "lexicon-analysis/bundled-lexicon-inventory.json"
+  },
   "host": {
     "os": "macOS",
     "version": "27.2.1",
@@ -68,5 +80,5 @@
     "lldb": "lldb-2103.0.34.407",
     "graphviz": "16.1.2"
   },
-  "execution": "Official installer DoubaoImeInstaller_v1020102_release_20261223_173313_9baf16f6.zip was inspected read-only on Linux (Python 3.12.16) for Info.plist, binary SHA-256, runtime markers, FLUTE/symphony code paths, and bundle strings; diagrams/doubao-asr-architecture.png was rendered with Graphviz 2.43.0 (Noto Sans CJK SC). Live effect.snssdk.com/model/api/arithmetics metadata (aid=685343, busi_id=843934, sdk_version=1.0.0, device_platform=mac) and byteeffecttos.com HTTP HEAD responses confirmed all three offline models (versions, byte sizes, MD5 ETags, and Last-Modified dates) are unchanged. Container headers, ChaCha20 key derivation, symphony XOR payloads, and extracted configs were verified read-only on the macOS host recorded above."
+  "execution": "Official installer DoubaoImeInstaller_v1020102_release_20261223_173313_9baf16f6.zip was inspected read-only on Linux (Python 3.12.16) for Info.plist, binary SHA-256, runtime markers, FLUTE/symphony code paths, OimeEngineResources.bundle dictionaries, OimeEngine ARM64 DecryptChar/16/32 rotate+XOR helpers, sqlcipher/context_db_device_secret linkage, and network endpoints; verify_lexicon.py and extract_lexicon.py validated all 33 bundle files and 15 GeneralTrie dicts (2,769,372 records). diagrams/doubao-asr-architecture.png was rendered with Graphviz 2.43.0 (Noto Sans CJK SC). Live effect.snssdk.com/model/api/arithmetics metadata (aid=685343, busi_id=843934, sdk_version=1.0.0, device_platform=mac) and byteeffecttos.com HTTP HEAD responses confirmed all three offline models (versions, byte sizes, MD5 ETags, and Last-Modified dates) are unchanged. Container headers, ChaCha20 key derivation, symphony XOR payloads, and extracted configs were verified read-only on the macOS host recorded above."
 }
