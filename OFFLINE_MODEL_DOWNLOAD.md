@@ -45,7 +45,8 @@
    | `frontier*-audio-ime-*.doubao.com` | 实时云端语音转文字通道（WebSocket 和 QUIC 音频流） |
    | `speech.bytedance.com` | 云端语音识别接口 |
    | `api-normal.doubao.com` | 账号鉴权与心跳（`/passport/token/beat/v2/`） |
-   | `ime.doubao.com` 与 `ime.oceancloudapi.com` | 云端词库同步与配置下发 |
+   | `ime.doubao.com` 与 `ime.oceancloudapi.com` | 公共敏感词下发（`/api/v2/cloud_dict/pull`）、实时云端候选、云端词库同步与配置接口（详见[词表分析](lexicon-analysis/LEXICON_ANALYSIS.md#在线获取实时查询与同步接口)） |
+   | `is.snssdk.com` | 服务端配置下发（`/service/settings/v3/`，客户端支持解析 `cloud_dict_check_interval` 等参数） |
 
 3. 当本地目录已存在 `ASRModel/versions/.../asr_model.model` 和 `ContextAuxModel/versions/1_1/context_aux_model/` 后，在 LuLu 中将 `DoubaoIme` 和 `DoubaoImeSettings` 全部设为 **Block**。此后无需保留任何放行规则，本地离线语音转写和键盘输入仍正常工作。
 
