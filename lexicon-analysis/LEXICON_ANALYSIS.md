@@ -159,7 +159,7 @@
 | `ASRContext/context.db` 清理 | 默认 **30 天**（`CleanModifyPair` / `CleanUserWord`） | 清理任务调用 | — |
 | `tryUploadUserWords()` | 二进制中未见固定秒数（取决于运行状态） | 输入法失活 / 会话结束 | — |
 | 随包 `OimeEngineResources.bundle` | 随客户端发版更新 | 安装 / 升级 `.app` | — |
-| `acllm_context_model_mac` | 随服务端返回的新版本更新 | 离线模型下载/更新流程 | 见上文 `effect.snssdk.com` 链接 |
+| `acllm_context_model_mac` | 随服务端返回的新版本更新 | 离线模型下载/更新流程 | 见[CDN 直链与防火墙规则](../OFFLINE_MODEL_DOWNLOAD.md) |
 
 ## 分析样本与说明
 
