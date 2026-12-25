@@ -115,7 +115,7 @@
 
 | 路径 | 职责 |
 | :--- | :--- |
-| 根目录 | 入口文档、模型演进台账、下载与防火墙指南、维护规范、[environment.json](environment.json) 与依赖清单 |
+| 根目录 | 入口文档、模型演进台账、下载与防火墙指南、维护规范、`environment.json` 与依赖清单 |
 | `scripts/` | 本机安装盘点与仓库一致性门禁脚本 |
 | `model-analysis/` | FLUTE v2 / v3 验证解包脚本、根种子与校验报告 |
 | `model-config/` | 专业版与通用版配置及 fbank 参数 |
