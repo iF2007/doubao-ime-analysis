@@ -126,25 +126,17 @@ def collect_app_info(app_path: Path) -> dict:
 
 def collect_bundle_binaries(app_path: Path) -> list[Path]:
     binaries: list[Path] = []
-    for candidate in (
-        list((app_path / "Contents/MacOS").glob("*"))
-        if (app_path / "Contents/MacOS").is_dir()
-        else []
-    ):
-        if candidate.is_file():
-            binaries.append(candidate)
+    macos_dir = app_path / "Contents/MacOS"
+    if macos_dir.is_dir():
+        binaries.extend(p for p in sorted(macos_dir.iterdir()) if p.is_file())
 
     apps_dir = app_path / "Contents/Applications"
     if apps_dir.is_dir():
-        for exe in sorted(apps_dir.glob("*.app/Contents/MacOS/*")):
-            if exe.is_file():
-                binaries.append(exe)
+        binaries.extend(p for p in sorted(apps_dir.glob("*.app/Contents/MacOS/*")) if p.is_file())
 
     fw_dir = app_path / "Contents/Frameworks"
     if fw_dir.is_dir():
-        for dylib in sorted(fw_dir.glob("*.dylib")):
-            if dylib.is_file():
-                binaries.append(dylib)
+        binaries.extend(p for p in sorted(fw_dir.glob("*.dylib")) if p.is_file())
         for fw in sorted(fw_dir.glob("*.framework")):
             fw_bin = fw / "Versions/A" / fw.stem
             if fw_bin.is_file():
@@ -195,8 +187,10 @@ def scan_app_bundle(app_path: Path) -> dict:
     flute_asr: set[str] = set()
     flute_vad: set[str] = set()
     oime_report_methods: set[str] = set()
-    backend_hits = {k.decode(): 0 for k in BACKEND_KEYWORDS}
-    domain_hits = {k.decode(): 0 for k in NETWORK_DOMAINS}
+    backend_pairs = [(k.decode(), k) for k in BACKEND_KEYWORDS]
+    domain_pairs = [(k.decode(), k) for k in NETWORK_DOMAINS]
+    backend_hits = {name: 0 for name, _ in backend_pairs}
+    domain_hits = {name: 0 for name, _ in domain_pairs}
     sdk_versions: set[str] = set()
 
     binaries = collect_bundle_binaries(app_path)
@@ -214,10 +208,10 @@ def scan_app_bundle(app_path: Path) -> dict:
                 oime_report_methods.add(s)
         for m in re.findall(rb"2\.9\.\d{2,4}", data):
             sdk_versions.add(m.decode("ascii"))
-        for kw in BACKEND_KEYWORDS:
-            backend_hits[kw.decode()] += data.count(kw)
-        for dom in NETWORK_DOMAINS:
-            domain_hits[dom.decode()] += data.count(dom)
+        for name, kw in backend_pairs:
+            backend_hits[name] += data.count(kw)
+        for name, dom in domain_pairs:
+            domain_hits[name] += data.count(dom)
 
     return {
         "binaries_scanned": len(binaries),
@@ -317,18 +311,18 @@ def scan_packed_metadata(app_version: str, extracted_specs: list[tuple[str, Path
             blob_lower = blob.lower()
 
             mnns = sorted(
-                set(
+                {
                     m.decode("ascii")
                     for m in re.findall(
                         rb"(?:stream|nonstream|no_stream)/[A-Za-z0-9_.-]+\.mnn(?:\.weight)?",
                         blob,
                     )
-                )
+                }
             )
             dec_layers = sorted(
-                set(int(m) for m in re.findall(rb"gpt2\.transformer\.h\.(\d+)\.", blob))
+                {int(m) for m in re.findall(rb"gpt2\.transformer\.h\.(\d+)\.", blob)}
             )
-            enc_layers = sorted(set(int(m) for m in re.findall(rb"encoders\.(\d+)\.", blob)))
+            enc_layers = sorted({int(m) for m in re.findall(rb"encoders\.(\d+)\.", blob)})
             feature_markers = sorted(
                 marker
                 for marker in ("audio_proj", "gpt", "macaron", "ntp1", "rope")
@@ -342,7 +336,7 @@ def scan_packed_metadata(app_version: str, extracted_specs: list[tuple[str, Path
                     "model_name": model_info.get("name"),
                     "model_version": model_info.get("version"),
                     "config_label": config_label,
-                    "file": str(packed.relative_to(root_dir).as_posix()),
+                    "file": packed.relative_to(root_dir).as_posix(),
                     "file_bytes": size,
                     "scanned_head_bytes": min(head_limit, size),
                     "scanned_tail_bytes": min(tail_limit, size),

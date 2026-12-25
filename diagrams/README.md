@@ -1,15 +1,11 @@
 # 离线语音模型架构图
 
-下表列出架构图成品与 Graphviz 源文件。
-
 | 文件 | 说明 |
 | :--- | :--- |
 | [doubao-asr-architecture.png](doubao-asr-architecture.png) | README 展示的 `1.2.1` 架构图（5670 × 1177 像素） |
 | [doubao-asr-architecture.dot](doubao-asr-architecture.dot) | 可编辑的 Graphviz 源码 |
 
 ## 图例
-
-图中的颜色与连线分别代表以下组件和路径：
 
 - 蓝色节点表示流式识别路径（`stream.packed`）。
 - 紫色节点表示非流式上下文路径（专业版为 `nonstream.packed`，通用版为 `no_stream.packed`）。
@@ -21,10 +17,10 @@
 
 ## 重新渲染
 
-安装 Graphviz 后，在仓库根目录运行以下命令可重新生成 `doubao-asr-architecture.png`：
+安装 Graphviz 后，在仓库根目录运行以下命令重新生成 `doubao-asr-architecture.png`：
 
 ```sh
 dot -Tpng diagrams/doubao-asr-architecture.dot -o diagrams/doubao-asr-architecture.png
 ```
 
-源码默认使用 `PingFang SC` 字体；当前成品在 Linux 下将字体替换为 `Noto Sans CJK SC` 渲染（Graphviz `2.43.0`）。在 macOS 或其他中文字体下重新渲染时输出尺寸会有差异，更新成品后需同步修改上表记录的像素尺寸。
+源码默认使用 `PingFang SC` 字体。当前成品在 Linux 下将字体替换为 `Noto Sans CJK SC` 渲染（Graphviz `2.43.0`）。在 macOS 或其他中文字体下重新渲染时输出尺寸会有差异，更新成品后需同步修改上表记录的像素尺寸。

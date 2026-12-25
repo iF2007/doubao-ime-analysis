@@ -1,15 +1,8 @@
 #!/usr/bin/env python3
-"""Decode and extract GeneralTrie dictionaries from Doubao IME OimeEngineResources.bundle.
+"""Decode GeneralTrie dictionaries from Doubao IME OimeEngineResources.bundle.
 
-Mirrors model-analysis/extract_model.py:
-- Restores obfuscated 12-hex filenames to logical names via verify_lexicon.FILENAME_MAP.
-- Decodes DecryptChar16-obfuscated payloads (sys_big_dict.dat, field.dat, extension.dat),
-  char-ID-indexed sys.dat, and key-indexed plaintext GeneralTrie dicts into UTF-8 files
-  under .local-data/extracted-lexicon/ (ignored by Git).
-- Supports --verify-only to compare decoded outputs against an existing extraction directory
-  without writing to disk.
-
-Uses Python standard library only.
+Restores obfuscated filenames, decodes DecryptChar16 and char-ID payloads into UTF-8
+files under .local-data/extracted-lexicon/, and supports --verify-only. Stdlib only.
 """
 
 from __future__ import annotations
@@ -27,6 +20,7 @@ from verify_lexicon import (
     DEFAULT_BUNDLE_DIR,
     FILENAME_MAP,
     GENERAL_TRIE_TYPE_META,
+    TRIE_NODE_FORMATS,
     decrypt_u16_str,
     format_path,
     hash_bytes,
@@ -37,49 +31,45 @@ from verify_lexicon import (
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT_DIR = REPO_ROOT / ".local-data" / "extracted-lexicon"
 
+_KEY_FORMATTERS: dict[str, Callable[[list[int]], str]] = {
+    "ascii": lambda cur: bytes(cur).decode("ascii"),
+    "utf8": lambda cur: bytes(cur).decode("utf-8", errors="replace"),
+    "raw_utf16le": lambda cur: bytes(cur).decode("utf-16le", errors="replace"),
+    "codepoint": lambda cur: "".join(chr(cp) for cp in cur),
+    "syllables": lambda cur: ",".join(str(cp) for cp in cur),
+}
+
+
 def _iter_trie_keys(data: bytes, hdr: dict[str, int | str], key_mode: str):
+    fmt_key = _KEY_FORMATTERS.get(key_mode)
+    if fmt_key is None:
+        raise ValueError(f"Unknown key_mode: {key_mode}")
+
     tnodes = int(hdr["trie_nodes"])
+    if tnodes == 0:
+        return
     toff = int(hdr["trie_offset"])
     nw = int(hdr["node_width"])
     vsz = int(hdr["value_bytes"])
     voff = int(hdr["value_offset"])
     val_sec = memoryview(data)[voff : voff + vsz]
-    struct_fmt = "<BII" if nw == 9 else ("<HII" if nw == 10 else "<IIII")
-    unpack = struct.Struct(struct_fmt).unpack_from
+    unpack = struct.Struct(TRIE_NODE_FORMATS[nw]).unpack_from
 
-    if tnodes == 0:
-        return
     stack: list[tuple[int, list[int]]] = [(0, [])]
     while stack:
         idx, prefix = stack.pop()
         rec = unpack(data, toff + idx * nw)
-        key_unit = rec[0]
-        c0 = rec[-2]
-        v0 = rec[-1]
+        key_unit, c0, v0 = rec[0], rec[-2], rec[-1]
         if idx + 1 < tnodes:
             rec_next = unpack(data, toff + (idx + 1) * nw)
-            c1 = rec_next[-2]
-            v1 = rec_next[-1]
+            c1, v1 = rec_next[-2], rec_next[-1]
         else:
-            c1 = tnodes
-            v1 = vsz
+            c1, v1 = tnodes, vsz
         if c1 < c0 or v1 < v0 or v1 > vsz:
             raise ValueError(f"Non-monotonic or out-of-range trie node at index {idx}")
         cur = prefix if idx == 0 else prefix + [key_unit]
         if v1 > v0:
-            if key_mode == "ascii":
-                key_str = bytes(cur).decode("ascii")
-            elif key_mode == "utf8":
-                key_str = bytes(cur).decode("utf-8", errors="replace")
-            elif key_mode == "raw_utf16le":
-                key_str = bytes(cur).decode("utf-16le", errors="replace")
-            elif key_mode == "codepoint":
-                key_str = "".join(chr(cp) for cp in cur)
-            elif key_mode == "syllables":
-                key_str = ",".join(str(cp) for cp in cur)
-            else:
-                raise ValueError(f"Unknown key_mode: {key_mode}")
-            yield key_str, val_sec[v0:v1]
+            yield fmt_key(cur), val_sec[v0:v1]
         end_c = min(c1, tnodes)
         start_c = min(c0, tnodes)
         for ch_idx in range(end_c - 1, start_c - 1, -1):
@@ -129,8 +119,7 @@ def _decode_sys_dict(data: bytes, hdr: dict[str, int | str]):
 
 
 def _decode_keys_only(data: bytes, hdr: dict[str, int | str], key_mode: str):
-    for key_str, _ in _iter_trie_keys(data, hdr, key_mode):
-        yield key_str
+    return (key_str for key_str, _ in _iter_trie_keys(data, hdr, key_mode))
 
 
 def _decode_asr_char_error(data: bytes, hdr: dict[str, int | str]):
@@ -252,6 +241,34 @@ def extract_one(
     }
 
 
+def _collect_targets(args: argparse.Namespace) -> list[tuple[Path, str]]:
+    if args.file is not None:
+        single = args.file.expanduser().resolve()
+        return [(single, format_path(single))]
+
+    bundle_dir = args.bundle.expanduser().resolve()
+    if not bundle_dir.is_dir():
+        raise FileNotFoundError(f"Bundle directory not found: {bundle_dir}")
+
+    only_set = (
+        {item.strip() for item in args.only.split(",") if item.strip()}
+        if args.only
+        else None
+    )
+    targets: list[tuple[Path, str]] = []
+    for rel, logical in sorted(FILENAME_MAP.items()):
+        candidate = bundle_dir / rel
+        if not candidate.is_file():
+            continue
+        if only_set is not None and logical not in only_set:
+            continue
+        with candidate.open("rb") as fh:
+            prefix = fh.read(4)
+        if len(prefix) == 4 and struct.unpack("<I", prefix)[0] in DECODERS:
+            targets.append((candidate, rel))
+    return targets
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Decode GeneralTrie dictionaries from Doubao IME OimeEngineResources.bundle."
@@ -294,34 +311,7 @@ def main() -> int:
         elif not output_dir.is_dir():
             raise FileNotFoundError(f"Output directory does not exist: {output_dir}")
 
-        only_set = (
-            {item.strip() for item in args.only.split(",") if item.strip()}
-            if args.only
-            else None
-        )
-
-        targets: list[tuple[Path, str]] = []
-        if args.file is not None:
-            single = args.file.expanduser().resolve()
-            targets.append((single, format_path(single)))
-        else:
-            bundle_dir = args.bundle.expanduser().resolve()
-            if not bundle_dir.is_dir():
-                raise FileNotFoundError(f"Bundle directory not found: {bundle_dir}")
-            for rel, logical in sorted(FILENAME_MAP.items()):
-                candidate = bundle_dir / rel
-                if not candidate.is_file():
-                    continue
-                if only_set is not None and logical not in only_set:
-                    continue
-                with candidate.open("rb") as fh:
-                    prefix = fh.read(4)
-                if len(prefix) < 4:
-                    continue
-                raw_type = struct.unpack("<I", prefix)[0]
-                if raw_type in DECODERS:
-                    targets.append((candidate, rel))
-
+        targets = _collect_targets(args)
         if not targets:
             raise ValueError("No supported GeneralTrie dictionaries matched the selection")
 
@@ -329,13 +319,14 @@ def main() -> int:
             extract_one(src, label, output_dir, args.verify_only)
             for src, label in targets
         ]
+        total_recs = sum(int(item["records"]) for item in extracted)
 
         if not args.verify_only:
             report = {
                 "bundle_path": format_path(args.file if args.file else args.bundle),
                 "output_dir": format_path(output_dir),
                 "file_count": len(extracted),
-                "total_records": sum(int(item["records"]) for item in extracted),
+                "total_records": total_recs,
                 "files": extracted,
             }
             (output_dir / "extraction-report.json").write_text(
@@ -344,7 +335,6 @@ def main() -> int:
             )
 
         action = "Verified" if args.verify_only else "Extracted"
-        total_recs = sum(int(item["records"]) for item in extracted)
         print(
             f"{action} {len(extracted)} GeneralTrie dictionaries "
             f"({total_recs} records) in {format_path(output_dir)}."

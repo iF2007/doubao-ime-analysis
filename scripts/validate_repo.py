@@ -5,10 +5,10 @@ Checks:
 1. All tracked JSON files parse cleanly.
 2. FILE_INDEX.md matches `git ls-files` exactly (including reported file counts).
 3. All relative Markdown links resolve to existing files.
-4. Privacy & hygiene: no `/Users/<name>` leaks, no forbidden model/weight artifacts tracked.
+4. Privacy & hygiene: no `/Users/<name>` leaks, no forbidden model/dict/binary artifacts tracked.
 5. Cross-file version, SHA-256, and architecture diagram PNG dimensions stay in sync.
-6. Optional `--verify-local`: verifies `model-config/` against `.local-data/extracted-*`
-   and runs `model-analysis/verify_container.py` against all locally installed models.
+6. Optional `--verify-local`: verifies `model-config/` against `.local-data/extracted-*`,
+   runs `model-analysis/verify_container.py`, and runs `lexicon-analysis/verify_lexicon.py`.
 """
 
 import argparse
@@ -32,8 +32,10 @@ FORBIDDEN_EXTENSIONS = {
     ".safetensors",
     ".dylib",
     ".zip",
+    ".dat",
 }
 FORBIDDEN_PREFIXES = (".local-data/", ".local-tools/", ".audit/", "lulu-backups/")
+TEXT_SCAN_EXTENSIONS = {".md", ".json", ".yaml", ".yml", ".py", ".dot", ".conf", ".txt", ".tsv", ".utf8"}
 USER_PATH_RE = re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+/")
 USER_PATH_PLACEHOLDERS = {
     "/Users/<user>/",
@@ -120,7 +122,7 @@ def check_privacy_and_hygiene(tracked: list[str], errors: list[str], warnings: l
         path = REPO_ROOT / rel
         if path.suffix.lower() in FORBIDDEN_EXTENSIONS:
             errors.append(f"Forbidden binary/model artifact tracked in git: {rel}")
-        if path.suffix.lower() in {".md", ".json", ".yaml", ".yml", ".py", ".dot", ".conf", ".txt"}:
+        if path.suffix.lower() in TEXT_SCAN_EXTENSIONS:
             text = path.read_text(encoding="utf-8", errors="ignore")
             for hit in USER_PATH_RE.findall(text):
                 if hit in USER_PATH_PLACEHOLDERS:
@@ -142,11 +144,10 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
     env = loaded_json.get("environment.json")
     if not isinstance(env, dict):
         return
-    raw_app = env.get("application")
-    if not isinstance(raw_app, dict):
+    app = env.get("application")
+    if not isinstance(app, dict):
         errors.append("environment.json application must be a JSON object")
         return
-    app = raw_app
     app_ver = app.get("version")
     app_sha = app.get("binary_sha256")
     wave_ver = app.get("wave_build_version")
@@ -177,6 +178,7 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
         ("OFFLINE_MODEL_DOWNLOAD.md", f"# {app_ver} "),
         ("model-analysis/CONTAINER_AND_DECRYPTION.md", f"# {app_ver} "),
         ("lexicon-analysis/LEXICON_ANALYSIS.md", f"# {app_ver} "),
+        ("lexicon-analysis/samples/README.md", f"`{app_ver}`"),
         ("comparison/ARCHITECTURE_COMPARISON.md", f"# {app_ver} "),
         ("diagrams/README.md", f"`{app_ver}`"),
     )
@@ -332,9 +334,8 @@ def check_local_models(errors: list[str], warnings: list[str]) -> None:
         ]
         for repo_rel, local_rel in config_pairs:
             local_path = REPO_ROOT / local_rel
-            if local_path.is_file():
-                if (REPO_ROOT / repo_rel).read_bytes() != local_path.read_bytes():
-                    errors.append(f"{repo_rel} differs from local extracted {local_rel}")
+            if local_path.is_file() and (REPO_ROOT / repo_rel).read_bytes() != local_path.read_bytes():
+                errors.append(f"{repo_rel} differs from local extracted {local_rel}")
 
     lex_script = REPO_ROOT / "lexicon-analysis/verify_lexicon.py"
     if lex_script.is_file():
@@ -368,7 +369,7 @@ def main() -> int:
     parser.add_argument(
         "--verify-local",
         action="store_true",
-        help="Also verify local installed ASR models and compare extracted configs against model-config/",
+        help="Also run local ASR/lexicon verification and compare extracted configs against model-config/",
     )
     args = parser.parse_args()
 

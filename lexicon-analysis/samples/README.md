@@ -1,6 +1,6 @@
 # 词表格式演示样本
 
-本目录存放豆包输入法 macOS `1.2.1`（`1020102`）中部分词表的少量格式演示样本（共 17 个文件，合计 23,028 B），用于快速了解各词典导出后的字段和编码。仓库不提供完整词典文件；如需在本地生成全量文件，运行 `python3 lexicon-analysis/extract_lexicon.py`（输出到 `.local-data/extracted-lexicon/`）。
+本目录存放豆包输入法 macOS `1.2.1`（`1020102`）中部分词表的格式演示样本，共 17 个文件、合计 23,028 B，用于查看各词典导出后的字段和编码。仓库不提供完整词典文件。本地生成全量文件请运行 `python3 lexicon-analysis/extract_lexicon.py`，输出位于 `.local-data/extracted-lexicon/`。
 
 取样规则如下：
 
@@ -36,7 +36,7 @@
 
 ## 未收录样本的词表与原因
 
-- `sensitive_word.dat`（44,223 条）：出于合规与安全考虑不存放敏感词样本。本地可运行 `python3 lexicon-analysis/extract_lexicon.py --only sensitive_word.dat` 查看。
-- 6 份定制头二进制词典（`syllable.dat`、`sys_bigram.dat`、`correct.dat`、`sys_bihua.dat`、`emotion_pic_dict.dat`、`wubi86_sys.dat`）、4 份 OpenCC MARISA 字典、8 份 `.micro` / `.bin` 微模型与 6 份 `#mdl#2#` NER 模型：不是 `GeneralTrie` 或纯文本格式。
-- `cppjieba_dict/hmm_model.utf8`（34 行）：单行最长 186,681 字符，不适合按行截取样本。
-- `cppjieba_dict/user.dict.utf8`（4 行）与 `ner_model/user.txt`（6 行）：原文件本身只有数行，不直接收录完整文件。
+- `sensitive_word.dat`（44,223 条）出于合规与安全考虑不存放样本。本地可运行 `python3 lexicon-analysis/extract_lexicon.py --only sensitive_word.dat` 查看。
+- 6 份定制头二进制词典（`syllable.dat`、`sys_bigram.dat`、`correct.dat`、`sys_bihua.dat`、`emotion_pic_dict.dat`、`wubi86_sys.dat`）、4 份 OpenCC MARISA 字典、8 份 `.micro` / `.bin` 微模型与 6 份 `#mdl#2#` NER 模型不是 `GeneralTrie` 或纯文本格式，因此未收录。
+- `cppjieba_dict/hmm_model.utf8` 共 34 行，但单行最长 186,681 字符，不适合按行截取样本。
+- `cppjieba_dict/user.dict.utf8`（4 行）和 `ner_model/user.txt`（6 行）原文件本身只有数行，不直接收录完整文件。

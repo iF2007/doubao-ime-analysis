@@ -74,7 +74,7 @@
 | [lexicon-analysis/samples/follow_dict.txt](lexicon-analysis/samples/follow_dict.txt) | `follow_dict.dat` 样本（100 行） |
 | [lexicon-analysis/samples/incorrect_syllable.tsv](lexicon-analysis/samples/incorrect_syllable.tsv) | `incorrect_syllable.dat` 样本（100 行） |
 | [lexicon-analysis/samples/quantifier.txt](lexicon-analysis/samples/quantifier.txt) | `quantifier.dat` 样本（20 行） |
-| [lexicon-analysis/samples/sys.tsv](lexicon-analysis/samples/sys.tsv) | `sys.dat` 查表解码样本（100 行：前 30 行 ASCII/数字 + 70 行多字中文） |
+| [lexicon-analysis/samples/sys.tsv](lexicon-analysis/samples/sys.tsv) | `sys.dat` 查表解码样本（100 行，前 30 行 ASCII/数字与 70 行多字中文） |
 | [lexicon-analysis/samples/sys_big_dict.tsv](lexicon-analysis/samples/sys_big_dict.tsv) | `sys_big_dict.dat` 解密样本（100 行） |
 | [lexicon-analysis/samples/sys_emailaddress.txt](lexicon-analysis/samples/sys_emailaddress.txt) | `sys_emailaddress.dat` 样本（5 行） |
 | [lexicon-analysis/samples/sys_poem_gram.txt](lexicon-analysis/samples/sys_poem_gram.txt) | `sys_poem_gram.dat` 样本（100 行） |

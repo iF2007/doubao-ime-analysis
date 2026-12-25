@@ -4,13 +4,13 @@
 
 ## 核心结论
 
-- 本地模型与 Seed-ASR / AcLLM 是同一条技术路线：Conformer 声学编码器接带上下文的音频条件 LLM 解码器（支持对话历史、光标上下文、热词与纠错提示），裁剪后放在端侧离线运行。
-- 本地模型和 `efeslab/LiteASR` 不是同一种架构。LiteASR 对 Whisper 编码器做 SVD 低秩压缩；本地模型用 80 维 fbank、24 层 Conformer、GPT 风格解码器，运行在 MNN 和 Panther 上。`LiteASRP_*` 和 `LiteASRm_*` 只是名称相近。
-- 本地模型也不同于豆包实时语音模型：包里只有 VAD、特征提取、ASR 编解码和转写 Prompt，没有语音合成部分。
+- 本地模型与 Seed-ASR / AcLLM 属同一技术路线，由 Conformer 声学编码器接带上下文的音频条件 LLM 解码器（支持对话历史、光标上下文、热词与纠错提示），裁剪后放在端侧离线运行。
+- 本地模型与 `efeslab/LiteASR` 架构不同。LiteASR 对 Whisper 编码器做 SVD 低秩压缩，本地模型用 80 维 fbank、24 层 Conformer 和 GPT 风格解码器，运行在 MNN 与 Panther 上。`LiteASRP_*` 和 `LiteASRm_*` 只是名称相近。
+- 本地模型也不同于面向端到端语音对话与语音合成的[豆包实时语音模型](https://seed.bytedance.com/en/blog/doubao-realtime-voice-model-is-available-upon-release-high-eq-and-iq)。包内只有 VAD、特征提取、ASR 编解码和转写 Prompt，不含声码器或语音合成模块。
 
 ## 专业版与通用版结构对比
 
-`1.2.1` 通过 `AsrContextExecutor` 和 `IntegrationEngineCreator` 运行 MNN `.packed` 离线模型，两套模型共用 `tail_vad_probe`（10 帧尾静音快速检测）、`rag_words`（热词注入）和 18.5 s 分段上限。具体差异如下：
+`1.2.1` 通过 `AsrContextExecutor` 和 `IntegrationEngineCreator` 运行 MNN `.packed` 离线模型。两套模型共用 `tail_vad_probe`（10 帧尾静音快速检测）、`rag_words`（热词注入）和 18.5 s 分段上限。
 
 | 对比项 | 专业版（`acllm_pro_model_mac` 1.5） | 通用版（`acllm_general_model_mac` 1.8） |
 | :--- | :--- | :--- |
@@ -18,14 +18,14 @@
 | 源包大小 | 1.48 GB（FLUTE v3） | 463 MB（FLUTE v2） |
 | 权重共享 | `share_weight: false`（流式与非流式完全分开） | `share_weight: true`（共用主体权重） |
 | 非流式音频输入 | 独立 `nonstream_feature_extractor`，直接输入 `fbank` | 复用流式输出的 880 维音频特征（`audio_proj`，4 倍下采样） |
-| 运行设备 | 流式跑在 `cpu`，非流式跑在 `metal` | macOS 流式编码用 `metal`、解码用 `cpu`，非流式全用 `metal`；Android 配置 `hexagon` |
+| 运行设备 | 流式跑在 `cpu`，非流式跑在 `metal` | macOS 流式编码用 `metal`、解码用 `cpu`，非流式全用 `metal`，Android 配置 `hexagon` |
 | 解码器与图结构 | `stream.packed` 12 层、`nonstream.packed` 29 层（都内嵌 `.mnn` 与 RoPE） | `stream.packed` 12 层解码与编码器 `0..15` 层，`no_stream.packed` 含编码器 `16..23` 层（共 24 层 Macaron Conformer） |
 | 非流式最大 Token | `256` | `1000` |
 | Prompt 模板 | `lr_context`、`default` | `lr_context`、`default`、`bot_context` |
 
 ## 与 efeslab/LiteASR 的区别
 
-对照 [LiteASR 提交 `da5be85`](https://github.com/efeslab/LiteASR/tree/da5be85382a6fc22245803c18c820b5c1b049ef8) 和公开模型 `lite-whisper-large-v3-turbo`（配置摘录见[公开模型与论文参考](public-references.json)）：
+对照 [LiteASR 提交 `da5be85`](https://github.com/efeslab/LiteASR/tree/da5be85382a6fc22245803c18c820b5c1b049ef8) 和公开模型 `lite-whisper-large-v3-turbo`（配置摘录见[公开模型与论文参考](public-references.json)）。
 
 | 对比项 | 豆包输入法本地模型（`1.2.1`） | LiteASR（`lite-whisper-large-v3-turbo`） |
 | :--- | :--- | :--- |
@@ -38,7 +38,7 @@
 
 ## 与 Seed-ASR 及 AcLLM 的对应关系
 
-[Seed-ASR 论文 v1](https://arxiv.org/html/2407.04675v1) 提出了 Audio-conditioned LLM（AcLLM）架构，论文摘要提到已用于豆包语音识别；[Seed-ASR 官方演示页](https://bytedancespeech.github.io/seedasr_tech_report/)里的上下文字段和本地 `config.yaml` 中的 Prompt 占位符一致：
+[Seed-ASR 论文 v1](https://arxiv.org/html/2407.04675v1) 提出 Audio-conditioned LLM（AcLLM）架构，摘要提到该架构已用于豆包语音识别。[Seed-ASR 官方演示页](https://bytedancespeech.github.io/seedasr_tech_report/)中的上下文字段与本地 `config.yaml` 中的 Prompt 占位符一致。
 
 | 对比项 | Seed-ASR 论文与演示 | 豆包输入法 `1.2.1` 本地模型 |
 | :--- | :--- | :--- |
@@ -47,12 +47,10 @@
 | 对话与角色上下文 | 对话历史、角色名称与设定、修改记录 | `@@DIALOG@@`、`@@BOT_NAME@@`、`@@BOT_DESC@@`、`@@USER_MODIFY@@` |
 | 输入法上下文 | 音频结合上下文转写 | 额外加入光标前后文 `@@CUR_CONTEXT@@`、`@@HOTWORDS@@` 与 `rag_words` |
 
-## 与豆包实时语音模型的区别
-
-[豆包实时语音模型](https://seed.bytedance.com/en/blog/doubao-realtime-voice-model-is-available-upon-release-high-eq-and-iq)面向端到端语音对话，包含语音到语音和语音合成能力；豆包输入法本地模型只做语音转文字（ASR），没有声码器或语音合成模块。
-
 ## 原始数据
 
-- 模型配置：[专业版配置](../model-config/pro-config.yaml) · [通用版配置](../model-config/general-config.yaml) · [ASR fbank 参数](../model-config/asr/feature_extractor/fbank.conf)
-- 扫描记录：[主程序字符串标记](runtime-markers.json) · [`.packed` 内嵌 `.mnn` 与层索引](packed-mnn-layers.json)
-- 公开资料：[仓库与论文链接](sources.json) · [LiteASR 与论文摘录](public-references.json)
+| 类别 | 文件 |
+| :--- | :--- |
+| 模型配置 | [专业版配置](../model-config/pro-config.yaml) · [通用版配置](../model-config/general-config.yaml) · [ASR fbank 参数](../model-config/asr/feature_extractor/fbank.conf) |
+| 扫描记录 | [主程序字符串标记](runtime-markers.json) · [`.packed` 内嵌 `.mnn` 与层索引](packed-mnn-layers.json) |
+| 公开资料 | [仓库与论文链接](sources.json) · [LiteASR 与论文摘录](public-references.json) |
