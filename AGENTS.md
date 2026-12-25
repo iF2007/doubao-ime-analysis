@@ -21,8 +21,8 @@
    ```
 
    重点检查输出中的 `diff_vs_repo`、`bundle_scan` 与 `local_models`：
-   - 如果只有主程序更新且模型未变，只刷新应用指纹、运行时标记、版本号与架构图标题，并在 `MODEL_HISTORY.md` 中扩展对应客户端区间、追加客户端映射行。
-   - 如果模型、容器或推理架构发生变化，先对变化部分做静态与解包分析，再更新解包脚本、`model-config/`、`model-analysis/CONTAINER_AND_DECRYPTION.md`、报告 JSON、`comparison/ARCHITECTURE_COMPARISON.md`、架构图，并在 `MODEL_HISTORY.md` 顶部新增代次行及变更模型对应分表行（遵守其 8 行折叠约定）。
+   - 如果只有主程序更新且模型未变，只刷新应用指纹、运行时标记、版本号与架构图标题，并按 [MODEL_HISTORY.md](MODEL_HISTORY.md#维护与可读性约定) 扩展客户端区间与映射行。
+   - 如果模型、容器或推理架构发生变化，先对变化部分做静态与解包分析，再更新解包脚本、`model-config/`、`model-analysis/CONTAINER_AND_DECRYPTION.md`、报告 JSON、`comparison/ARCHITECTURE_COMPARISON.md`、架构图，并按 [MODEL_HISTORY.md](MODEL_HISTORY.md#维护与可读性约定) 更新代际总览与对应分表。
 
 2. 校验本地离线模型并按需提取或刷新元数据：
 

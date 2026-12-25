@@ -27,4 +27,4 @@
 dot -Tpng diagrams/doubao-asr-architecture.dot -o diagrams/doubao-asr-architecture.png
 ```
 
-源码默认使用 `PingFang SC` 字体；当前成品（`5670 × 1177` 像素）在 Linux 下将字体替换为 `Noto Sans CJK SC` 渲染（Graphviz `2.43.0`）。在 macOS 或其他中文字体下重新渲染时输出尺寸会有差异，更新成品后需同步修改本文件记录的尺寸。
+源码默认使用 `PingFang SC` 字体；当前成品在 Linux 下将字体替换为 `Noto Sans CJK SC` 渲染（Graphviz `2.43.0`）。在 macOS 或其他中文字体下重新渲染时输出尺寸会有差异，更新成品后需同步修改上表记录的像素尺寸。

@@ -7,11 +7,10 @@
 
 豆包输入法 macOS `1.2.1` 包含专业版（1.48 GB）和通用版（463 MB）两套离线 ASR 模型，以及 108 MB 上下文辅助词典。
 
-- 每套 ASR 模型只包含 6 个内部文件。ASR 权重采用 MNN 格式，打包在 `stream.packed` 与 `nonstream.packed`（通用版文件名为 `no_stream.packed`）中；VAD 网络继续使用 `vad_v4.pth.pthlite`。两套模型的 VAD 网络、fbank 参数和 CMVN 矩阵完全一致。
-- 专业版（`LiteASRP_v1.2.0_7`）将流式和非流式权重分开保存（`share_weight: false`），非流式路径独立提取特征并在 Apple Metal GPU 上运行。
-- 通用版（`LiteASRm_v1.0.1_5`）共享流式和非流式骨干权重（`share_weight: true`），非流式路径直接复用流式输出的 880 维音频特征，体积不到专业版的三分之一。
-- 专业版使用 FLUTE v3 容器，通过固定 32 字节根种子、包内 12 字节 Nonce 和 Header Size 本地派生密钥，再用 ChaCha20（Counter 1）解密目录表，整个过程不联网也不读取账号信息。通用版使用 FLUTE v2 容器，目录表从偏移 21 字节起明文存储。
-- FLUTE v2 与 v3 的内部文件正文采用同一条 XOR 公式还原：`P[i] = C[i] ^ b"symphony"[i % 8] ^ (i & 255)`，其中 `i` 是每个内部文件内的相对字节偏移。
+- 每套 ASR 模型只包含 6 个内部文件：ASR 权重采用 MNN 格式，打包在 `stream.packed` 与 `nonstream.packed`（通用版为 `no_stream.packed`）中；VAD 网络继续使用 `vad_v4.pth.pthlite`。两套模型的 VAD 网络、fbank 参数与 CMVN 矩阵完全一致。
+- 专业版与通用版在权重复用上分工明确：专业版将流式与非流式权重完全拆分（`share_weight: false`），非流式独立提取特征并运行于 Apple Metal；通用版共享骨干权重（`share_weight: true`），非流式直接复用流式输出的 880 维音频特征，体积不到专业版的三分之一。
+- 专业版使用 FLUTE v3 容器，通过固定 32 字节根种子、包内 12 字节 Nonce 和 Header Size 本地派生密钥，再用 ChaCha20（Counter 1）解密目录表，不联网也不读取账号信息；通用版使用 FLUTE v2 容器，目录表从偏移 21 字节起明文存储。
+- FLUTE v2 与 v3 的内部文件正文采用同一条按文件内相对偏移计算的 XOR 公式还原：`P[i] = C[i] ^ b"symphony"[i % 8] ^ (i & 255)`。
 - 官方离线包托管在 `byteeffecttos.com` CDN。在 LuLu 防火墙中仅放行 `effect.snssdk.com:443` 和 `*.byteeffecttos.com:443` 即可下载模型；下载完成后，断网状态下本地离线转写仍然正常。
 
 ## 1.2.1 模型清单
@@ -30,12 +29,12 @@
 
 ## 模型演进概览
 
-下表按模型代次倒序汇总已观察到的离线模型结构变化（连续无模型变更的客户端合并为版本区间；仅保留最近 5 个模型代次，完整分模型台账、历史 MD5 与全部客户端映射见 [离线模型演进与版本台账](MODEL_HISTORY.md)）。
+仅保留最近 5 个模型代次（连续无模型变更的客户端合并为区间）；完整体积、历史 MD5 分表与客户端映射见[离线模型演进与版本台账](MODEL_HISTORY.md)。
 
-| 客户端范围 | 模型阵容 | 体积 | 容器与推理格式 | 相对上一代的关键变更 |
-| :--- | :--- | :--- | :--- | :--- |
-| `1.1.1` – `1.2.1`（当前） | 专业版 `1.5` + 通用版 `1.8` + 上下文 `1.1` | 1.48 GB + 463 MB + 108 MB | FLUTE v3 / v2（6 文件）· MNN `.packed` + VAD `.pthlite` | 单模型拆分为双模型；迁移至 MNN `.packed`；新增 `TailVadProbeActor`、`rag_words` 与 18.5 s 分段上限 |
-| `1.1.0`（[`macos_1.1.0`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.1.0)） | 单主模型 `1.8` + 上下文 `1.1` | 825 MB + 108 MB | FLUTE v3（20 文件）· Panther Lite `.pthlite` | 初始离线架构；28 层非流式解码，含 `non_s_draft.pthlite` 与 `model_md5s.txt` |
+| 客户端范围 | 模型阵容 | 容器与推理格式 | 核心变更 |
+| :--- | :--- | :--- | :--- |
+| `1.1.1` – `1.2.1`（当前） | 专业版 `1.5` + 通用版 `1.8` + 上下文 `1.1` | FLUTE v3 / v2（6 文件）· MNN `.packed` + VAD `.pthlite` | 单模型拆分为双模型；迁移至 MNN `.packed`；新增 `TailVadProbeActor`、`rag_words` 与 18.5 s 分段上限 |
+| `1.1.0`（[`macos_1.1.0`](https://github.com/iF2007/doubao-ime-analysis/tree/macos_1.1.0)） | 单主模型 `1.8` + 上下文 `1.1` | FLUTE v3（20 文件）· Panther Lite `.pthlite` | 初始离线架构；28 层非流式解码，含 `non_s_draft.pthlite` 与 `model_md5s.txt` |
 
 ## 文档导航
 
@@ -114,23 +113,14 @@
 
 下表列出仓库顶层目录分工；完整文件列表见[仓库文件索引](FILE_INDEX.md)。
 
-```text
-doubao-ime-analysis/
-├── README.md                   仓库入口、核心结论与复现步骤
-├── MODEL_HISTORY.md            离线模型代际演进、分模型线台账与客户端映射
-├── AGENTS.md                   AI Agent 维护规范与更新门禁
-├── UPDATE_PROMPT.md            新版发布时的复用更新 Prompt
-├── OFFLINE_MODEL_DOWNLOAD.md   官方 CDN 直链、调度接口与 LuLu 规则
-├── FILE_INDEX.md               仓库全部文件的职责索引
-├── PRIVACY.md                  收录范围、隐私脱敏与合规边界
-├── environment.json            应用指纹、模型元数据与分析环境
-├── requirements.txt            Python 运行依赖
-├── scripts/                    本机安装盘点与仓库一致性门禁脚本
-├── model-analysis/             FLUTE v2 和 v3 验证解包脚本、根种子与校验报告
-├── model-config/               专业版与通用版配置及 fbank 参数
-├── diagrams/                   架构图与 Graphviz 源码
-└── comparison/                 模型结构对比、运行时标记与公开资料索引
-```
+| 路径 | 职责 |
+| :--- | :--- |
+| 根目录 | 入口文档、模型演进台账、下载与防火墙指南、维护规范、[environment.json](environment.json) 与依赖清单 |
+| `scripts/` | 本机安装盘点与仓库一致性门禁脚本 |
+| `model-analysis/` | FLUTE v2 / v3 验证解包脚本、根种子与校验报告 |
+| `model-config/` | 专业版与通用版配置及 fbank 参数 |
+| `diagrams/` | 架构图与 Graphviz 源码 |
+| `comparison/` | 模型结构对比、运行时标记与公开资料索引 |
 
 ## 分析环境
 
