@@ -175,7 +175,7 @@ def encrypt_char16_bytes(data: bytes) -> bytes:
     src.frombytes(data)
     if sys.byteorder != "little":
         src.byteswap()
-    dst = array.array("H", (_ENC16_LUT[x] for x in src))
+    dst = array.array("H", map(_ENC16_LUT.__getitem__, src))
     if sys.byteorder != "little":
         dst.byteswap()
     return dst.tobytes()
@@ -188,7 +188,7 @@ def decrypt_char16_bytes(data: bytes) -> bytes:
     src.frombytes(data)
     if sys.byteorder != "little":
         src.byteswap()
-    dst = array.array("H", (_DEC16_LUT[x] for x in src))
+    dst = array.array("H", map(_DEC16_LUT.__getitem__, src))
     if sys.byteorder != "little":
         dst.byteswap()
     return dst.tobytes()
@@ -309,23 +309,20 @@ def iter_trie_value_slices(data: bytes, hdr: dict[str, int | str]):
 
     prev_c = -1
     prev_v = -1
-    nodes_w2: list[int] = []
+    val_sec = memoryview(data)[voff : voff + vsz]
     for i in range(tnodes):
         rec = unpack(data, toff + i * nw)
         c_idx = rec[-2]
         v_idx = rec[-1]
         if c_idx < prev_c or v_idx < prev_v or v_idx > vsz:
             raise ValueError(f"Non-monotonic or out-of-range trie node at index {i}")
+        if i > 0 and v_idx > prev_v:
+            yield val_sec[prev_v:v_idx]
         prev_c = c_idx
         prev_v = v_idx
-        nodes_w2.append(v_idx)
 
-    val_sec = memoryview(data)[voff : voff + vsz]
-    for i in range(tnodes):
-        v0 = nodes_w2[i]
-        v1 = nodes_w2[i + 1] if i + 1 < tnodes else vsz
-        if v1 > v0:
-            yield val_sec[v0:v1]
+    if tnodes > 0 and vsz > prev_v:
+        yield val_sec[prev_v:vsz]
 
 
 def verify_record_stream(

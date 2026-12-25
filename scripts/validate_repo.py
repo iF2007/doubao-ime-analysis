@@ -266,13 +266,17 @@ def check_cross_file_consistency(loaded_json: dict[str, object], errors: list[st
             if erep.get("source_bytes") != em.get("bytes") or erep.get("source_md5") != em.get("md5"):
                 errors.append(f"extraction-report-{variant}.json source metadata differs from environment.json")
             files = erep.get("files")
-            if "files" in erep and not isinstance(files, list):
+            if not isinstance(files, list):
                 errors.append(f"extraction-report-{variant}.json files must be a JSON array")
-            by_path = (
-                {f.get("path"): f for f in files if isinstance(f, dict)}
-                if isinstance(files, list)
-                else {}
-            )
+                files = []
+            by_path = {}
+            for f in files:
+                if isinstance(f, dict):
+                    by_path[f.get("path")] = f
+                else:
+                    errors.append(
+                        f"extraction-report-{variant}.json files contains a non-object entry"
+                    )
             for repo_rel, internal_path in (
                 (cfg_rel, "config.yaml"),
                 ("model-config/asr/feature_extractor/fbank.conf", "asr/feature_extractor/fbank.conf"),

@@ -49,16 +49,24 @@ def _iter_trie_keys(data: bytes, hdr: dict[str, int | str], key_mode: str):
     struct_fmt = "<BII" if nw == 9 else ("<HII" if nw == 10 else "<IIII")
     unpack = struct.Struct(struct_fmt).unpack_from
 
-    nodes = [unpack(data, toff + i * nw) for i in range(tnodes)]
+    if tnodes == 0:
+        return
     stack: list[tuple[int, list[int]]] = [(0, [])]
     while stack:
         idx, prefix = stack.pop()
-        rec = nodes[idx]
+        rec = unpack(data, toff + idx * nw)
         key_unit = rec[0]
         c0 = rec[-2]
         v0 = rec[-1]
-        c1 = nodes[idx + 1][-2] if idx + 1 < tnodes else tnodes
-        v1 = nodes[idx + 1][-1] if idx + 1 < tnodes else vsz
+        if idx + 1 < tnodes:
+            rec_next = unpack(data, toff + (idx + 1) * nw)
+            c1 = rec_next[-2]
+            v1 = rec_next[-1]
+        else:
+            c1 = tnodes
+            v1 = vsz
+        if c1 < c0 or v1 < v0 or v1 > vsz:
+            raise ValueError(f"Non-monotonic or out-of-range trie node at index {idx}")
         cur = prefix if idx == 0 else prefix + [key_unit]
         if v1 > v0:
             if key_mode == "ascii":
