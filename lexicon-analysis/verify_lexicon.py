@@ -23,7 +23,6 @@ from pathlib import Path
 import struct
 import sys
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
 INVENTORY_PATH = Path(__file__).resolve().parent / "bundled-lexicon-inventory.json"
 DEFAULT_BUNDLE_DIR = Path(
     "/Library/Input Methods/DoubaoIme.app/Contents/Frameworks/"
@@ -168,30 +167,25 @@ def decrypt_char16(value: int) -> int:
     return _DEC16_LUT[value & 0xFFFF]
 
 
-def encrypt_char16_bytes(data: bytes) -> bytes:
+def _map_char16_bytes(data: bytes, lut: array.array) -> bytes:
     if len(data) % 2:
         raise ValueError(f"UTF-16LE buffer length must be even, got {len(data)}")
     src = array.array("H")
     src.frombytes(data)
     if sys.byteorder != "little":
         src.byteswap()
-    dst = array.array("H", map(_ENC16_LUT.__getitem__, src))
+    dst = array.array("H", map(lut.__getitem__, src))
     if sys.byteorder != "little":
         dst.byteswap()
     return dst.tobytes()
+
+
+def encrypt_char16_bytes(data: bytes) -> bytes:
+    return _map_char16_bytes(data, _ENC16_LUT)
 
 
 def decrypt_char16_bytes(data: bytes) -> bytes:
-    if len(data) % 2:
-        raise ValueError(f"UTF-16LE buffer length must be even, got {len(data)}")
-    src = array.array("H")
-    src.frombytes(data)
-    if sys.byteorder != "little":
-        src.byteswap()
-    dst = array.array("H", map(_DEC16_LUT.__getitem__, src))
-    if sys.byteorder != "little":
-        dst.byteswap()
-    return dst.tobytes()
+    return _map_char16_bytes(data, _DEC16_LUT)
 
 
 def decrypt_u16_str(data: bytes) -> str:
@@ -325,6 +319,11 @@ def iter_trie_value_slices(data: bytes, hdr: dict[str, int | str]):
         yield val_sec[prev_v:vsz]
 
 
+def _check_val_nodes(val_nodes: int, hdr: dict[str, int | str]) -> None:
+    if val_nodes != int(hdr["data_count"]):
+        raise ValueError(f"val_nodes={val_nodes} != data_count={hdr['data_count']}")
+
+
 def verify_record_stream(
     data: bytes,
     hdr: dict[str, int | str],
@@ -346,8 +345,7 @@ def verify_record_stream(
             while pos < end:
                 if pos + hdr_len > end:
                     raise ValueError(f"Truncated record header in type_id={type_id}")
-                parsed = u16_hdr(sl, pos)
-                slen = parsed[-1]
+                slen = u16_hdr(sl, pos)[-1]
                 pos += hdr_len
                 if slen % 2 or pos + slen + 2 > end:
                     raise ValueError(f"Invalid syllable length {slen} in type_id={type_id}")
@@ -356,18 +354,15 @@ def verify_record_stream(
                 pos += 2
                 if wlen % 2 or pos + wlen > end:
                     raise ValueError(f"Invalid word length {wlen} in type_id={type_id}")
-                if record_count < 32:
-                    raw = bytes(sl[pos : pos + wlen])
+                if sample_decode_ok and record_count < 32:
                     try:
-                        text = decrypt_u16_str(raw)
-                        if not text:
+                        if not decrypt_u16_str(bytes(sl[pos : pos + wlen])):
                             sample_decode_ok = False
                     except UnicodeDecodeError:
                         sample_decode_ok = False
                 pos += wlen
                 record_count += 1
-        if val_nodes != int(hdr["data_count"]):
-            raise ValueError(f"val_nodes={val_nodes} != data_count={hdr['data_count']}")
+        _check_val_nodes(val_nodes, hdr)
         return {
             "val_nodes": val_nodes,
             "record_count": record_count,
@@ -375,7 +370,6 @@ def verify_record_stream(
         }
 
     if type_id == 11002:
-        # sys.dat: validate c2id table in extend section and by-node records
         eoff = int(hdr["extend_offset"])
         esz = int(hdr["extend_bytes"])
         if esz < 56:
@@ -395,14 +389,13 @@ def verify_record_stream(
                 pos += 8
                 if slen % 2 or pos + slen > end:
                     raise ValueError(f"Invalid char-ID length {slen} in sys.dat")
-                if record_count < 32:
+                if sample_decode_ok and record_count < 32:
                     ids = struct.unpack_from(f"<{slen // 2}H", sl, pos)
                     if any(idx >= c2id_count for idx in ids):
                         sample_decode_ok = False
                 pos += slen
                 record_count += 1
-        if val_nodes != int(hdr["data_count"]):
-            raise ValueError(f"val_nodes={val_nodes} != data_count={hdr['data_count']}")
+        _check_val_nodes(val_nodes, hdr)
         return {
             "val_nodes": val_nodes,
             "record_count": record_count,
@@ -412,8 +405,7 @@ def verify_record_stream(
 
     for _ in iter_trie_value_slices(data, hdr):
         val_nodes += 1
-    if val_nodes != int(hdr["data_count"]):
-        raise ValueError(f"val_nodes={val_nodes} != data_count={hdr['data_count']}")
+    _check_val_nodes(val_nodes, hdr)
     return {"val_nodes": val_nodes}
 
 
@@ -424,12 +416,11 @@ def hash_bytes(data: bytes) -> tuple[str, str]:
 def verify_single_file(path: Path, expected: dict[str, object] | None = None) -> dict[str, object]:
     data = path.read_bytes()
     md5, sha256 = hash_bytes(data)
-    rel_name = path.name
-    logical_name = None
     if expected is not None:
         rel_name = str(expected["bundle_path"])
         logical_name = expected.get("logical_name")
     else:
+        rel_name = path.name
         logical_name = FILENAME_MAP.get(path.name)
 
     result: dict[str, object] = {
@@ -448,8 +439,7 @@ def verify_single_file(path: Path, expected: dict[str, object] | None = None) ->
             and sha256 == expected["sha256"]
         )
         result["inventory_hash_match"] = hash_ok
-        if not hash_ok:
-            result["verified"] = False
+        result["verified"] = hash_ok
 
     if data.startswith(OPENCC_MAGIC):
         result["format"] = "opencc_marisa_0.2.5"
@@ -512,7 +502,7 @@ def verify_bundle(bundle_dir: Path, inventory_path: Path | None) -> dict[str, ob
             inv_files[rec["bundle_path"]] = rec
 
     actual_files = sorted(
-        str(p.relative_to(bundle_dir).as_posix())
+        p.relative_to(bundle_dir).as_posix()
         for p in bundle_dir.rglob("*")
         if p.is_file()
     )
@@ -530,11 +520,7 @@ def verify_bundle(bundle_dir: Path, inventory_path: Path | None) -> dict[str, ob
             obfuscated_count += 1
         results.append(rec)
 
-    all_ok = (
-        not missing
-        and not extra
-        and all(bool(r["verified"]) for r in results)
-    )
+    all_ok = not missing and not extra and all(r["verified"] for r in results)
     return {
         "bundle_path": format_path(bundle_dir),
         "inventory_checked": bool(inv_files),

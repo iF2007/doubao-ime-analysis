@@ -26,14 +26,14 @@
 | 位宽 | 函数与 ARM64 偏移 | 常量 | 加密公式 | 解密公式 | 使用位置 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 8 位 | `EncryptChar`（`0x1fde00`） / `DecryptChar`（`0x1fde18`） | `0xA5` | `ror8(c ^ 0xA5, 3)` | `rol8(c, 3) ^ 0xA5` | 无随包词典使用；用于 `UsrDict`、`UsrBigramDict::ValueSliceToInputWord`、`Engine::ParseAssociationResponse`、`ParseCloudAssoResponseJson`、`MakeFeedbackContent` |
-| 16 位 | `EncryptChar16`（`0x1fdf98`） / `DecryptChar16`（`0x1fdfb0`） | `0x65C9` | `ror16(u ^ 0x65C9, 7)` | `rol16(u, 7) ^ 0x65C9` | **随包 3 份**：`sys_big_dict.dat`、`field.dat`、`extension.dat`（`1,459,713` 条词条）；另用于 `CloudHotWordDict`、`CloudPrefetchDict`、`UsrDict`、`UsrBigramDict`、`UsrHistoryBigramDict`、`UsrEnhanceDict`、`AsrUserNerDict`、`ContactDict`、`LegacyCommonPhraseDict`、`UsrWubiDict`、`wubi::UsrBigramDict`、`bihua::UsrBigramDict` |
+| 16 位 | `EncryptChar16`（`0x1fdf98`） / `DecryptChar16`（`0x1fdfb0`） | `0x65C9` | `ror16(u ^ 0x65C9, 7)` | `rol16(u, 7) ^ 0x65C9` | 随包 3 份：`sys_big_dict.dat`、`field.dat`、`extension.dat`（1,459,713 条词条）；另用于 `CloudHotWordDict`、`CloudPrefetchDict`、`UsrDict`、`UsrBigramDict`、`UsrHistoryBigramDict`、`UsrEnhanceDict`、`AsrUserNerDict`、`ContactDict`、`LegacyCommonPhraseDict`、`UsrWubiDict`、`wubi::UsrBigramDict`、`bihua::UsrBigramDict` |
 | 32 位 | `EncryptChar32`（`0x1fdfc8`） / `DecryptChar32`（`0x1fdfdc`） | `0x4B273E1C` | `ror32(u ^ 0x4B273E1C, 4)` | `rol32(u, 4) ^ 0x4B273E1C` | 只有辅助函数，随包词典未调用 |
 
 [verify_lexicon.py](verify_lexicon.py) 的 `--self-test` 已对 8 位（全部 256 个值）和 16 位（全部 65,536 个值）做完整往返测试，并用随包文件里的真实字节验证：
 
-- `bytes.fromhex("e7ed7c80")` → `"阿安"`（`sys_big_dict.dat`）
-- `bytes.fromhex("cb10cb18")` → `"AE"`（`field.dat`）
-- `bytes.fromhex("cb1007ac")` → `"A星"`（`extension.dat`）
+- `bytes.fromhex("e7ed7c80")` 解码为 `"阿安"`（`sys_big_dict.dat`）
+- `bytes.fromhex("cb10cb18")` 解码为 `"AE"`（`field.dat`）
+- `bytes.fromhex("cb1007ac")` 解码为 `"A星"`（`extension.dat`）
 
 ## 安装包随附词典（`OimeEngineResources.bundle`）
 

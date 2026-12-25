@@ -37,8 +37,6 @@ from verify_lexicon import (
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT_DIR = REPO_ROOT / ".local-data" / "extracted-lexicon"
 
-# Supported GeneralTrie decoders: type_id -> (output filename, decoder function)
-# Decoder takes (raw_bytes, header) and yields UTF-8 text lines (without trailing '\n').
 def _iter_trie_keys(data: bytes, hdr: dict[str, int | str], key_mode: str):
     tnodes = int(hdr["trie_nodes"])
     toff = int(hdr["trie_offset"])
@@ -97,12 +95,8 @@ def _decode_obfuscated_word_dict(data: bytes, hdr: dict[str, int | str], has_fla
         end = len(sl)
         while pos < end:
             parsed = hdr_unpack(sl, pos)
-            if has_flag:
-                freq, flag, slen = parsed
-            else:
-                freq, slen = parsed
-                flag = None
             pos += hdr_len
+            slen = parsed[-1]
             syls = struct.unpack_from(f"<{slen // 2}H", sl, pos)
             pos += slen
             (wlen,) = u16_one(sl, pos)
@@ -111,9 +105,9 @@ def _decode_obfuscated_word_dict(data: bytes, hdr: dict[str, int | str], has_fla
             pos += wlen
             syl_str = ",".join(str(s) for s in syls)
             if has_flag:
-                yield f"{word}\t{freq}\t{flag}\t{syl_str}"
+                yield f"{word}\t{parsed[0]}\t{parsed[1]}\t{syl_str}"
             else:
-                yield f"{word}\t{freq}\t{syl_str}"
+                yield f"{word}\t{parsed[0]}\t{syl_str}"
 
 
 def _decode_sys_dict(data: bytes, hdr: dict[str, int | str]):
@@ -180,6 +174,7 @@ def _decode_incorrect_syllable(data: bytes, hdr: dict[str, int | str]):
 
 DecoderFn = Callable[[bytes, dict[str, int | str]], object]
 
+# type_id -> (output filename, decoder yielding UTF-8 lines without trailing '\n')
 DECODERS: dict[int, tuple[str, DecoderFn]] = {
     11002: ("sys.tsv", _decode_sys_dict),
     11006: ("extension.tsv", lambda d, h: _decode_obfuscated_word_dict(d, h, has_flag=False)),
