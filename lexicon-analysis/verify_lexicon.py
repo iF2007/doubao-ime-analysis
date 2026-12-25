@@ -133,6 +133,7 @@ CUSTOM_HEADER_SIZES: dict[int, int] = {
 }
 
 OPENCC_MAGIC = b"OPENCC_MARISA_0.2.5"
+TRIE_NODE_FORMATS: dict[int, str] = {9: "<BII", 10: "<HII", 16: "<IIII"}
 
 
 def format_path(path: Path) -> str:
@@ -262,7 +263,7 @@ def parse_general_trie_header(data: bytes) -> dict[str, int | str]:
     if trie_nodes == 0 or trie_bytes % trie_nodes != 0:
         raise ValueError(f"Invalid trie geometry: nodes={trie_nodes}, bytes={trie_bytes}")
     node_width = trie_bytes // trie_nodes
-    if node_width not in (9, 10, 16):
+    if node_width not in TRIE_NODE_FORMATS:
         raise ValueError(f"Unsupported trie node width: {node_width}")
     if trie_offset != 48:
         raise ValueError(f"Unexpected trie_offset={trie_offset}")
@@ -298,8 +299,7 @@ def iter_trie_value_slices(data: bytes, hdr: dict[str, int | str]):
     nw = int(hdr["node_width"])
     voff = int(hdr["value_offset"])
     vsz = int(hdr["value_bytes"])
-    struct_fmt = "<BII" if nw == 9 else ("<HII" if nw == 10 else "<IIII")
-    unpack = struct.Struct(struct_fmt).unpack_from
+    unpack = struct.Struct(TRIE_NODE_FORMATS[nw]).unpack_from
 
     prev_c = -1
     prev_v = -1
@@ -403,8 +403,7 @@ def verify_record_stream(
             "sample_decode_ok": sample_decode_ok,
         }
 
-    for _ in iter_trie_value_slices(data, hdr):
-        val_nodes += 1
+    val_nodes = sum(1 for _ in iter_trie_value_slices(data, hdr))
     _check_val_nodes(val_nodes, hdr)
     return {"val_nodes": val_nodes}
 
@@ -416,16 +415,9 @@ def hash_bytes(data: bytes) -> tuple[str, str]:
 def verify_single_file(path: Path, expected: dict[str, object] | None = None) -> dict[str, object]:
     data = path.read_bytes()
     md5, sha256 = hash_bytes(data)
-    if expected is not None:
-        rel_name = str(expected["bundle_path"])
-        logical_name = expected.get("logical_name")
-    else:
-        rel_name = path.name
-        logical_name = FILENAME_MAP.get(path.name)
-
     result: dict[str, object] = {
-        "file": rel_name,
-        "logical_name": logical_name,
+        "file": str(expected["bundle_path"]) if expected is not None else path.name,
+        "logical_name": expected.get("logical_name") if expected is not None else FILENAME_MAP.get(path.name),
         "bytes": len(data),
         "md5": md5,
         "sha256": sha256,
@@ -451,40 +443,45 @@ def verify_single_file(path: Path, expected: dict[str, object] | None = None) ->
         result["encoding"] = "model_weights"
         return result
 
-    if len(data) >= 48:
-        type_id = struct.unpack_from("<I", data, 0)[0]
-        if type_id in GENERAL_TRIE_TYPE_META:
-            hdr = parse_general_trie_header(data)
-            meta = GENERAL_TRIE_TYPE_META[type_id]
-            result["logical_name"] = logical_name or meta["logical_name"]
-            result["format"] = "general_trie"
-            result["encoding"] = meta["encoding"]
-            result["header"] = hdr
-            stream = verify_record_stream(data, hdr, type_id)
-            result.update(stream)
-            if stream.get("sample_decode_ok") is False:
-                result["verified"] = False
-            return result
-        if type_id in CUSTOM_HEADER_SIZES:
-            hsz_expected = CUSTOM_HEADER_SIZES[type_id]
-            bdate_raw, hsz, sec_bytes = struct.unpack_from("<III", data, 4)
-            bdate = format_build_date(bdate_raw)
-            header_ok = (
-                hsz == hsz_expected
-                and bdate is not None
-                and (sec_bytes == len(data) if type_id != 31001 else sec_bytes <= len(data))
-            )
-            result["format"] = "custom_binary_trie"
-            result["encoding"] = "custom_binary"
-            result["header"] = {
-                "type_id": type_id,
-                "build_date": bdate,
-                "header_bytes": hsz,
-                "header_file_bytes": sec_bytes,
-            }
-            if not header_ok:
-                result["verified"] = False
-            return result
+    if len(data) < 48:
+        result["format"] = "unknown"
+        result["verified"] = False
+        return result
+
+    type_id = struct.unpack_from("<I", data, 0)[0]
+    if type_id in GENERAL_TRIE_TYPE_META:
+        hdr = parse_general_trie_header(data)
+        meta = GENERAL_TRIE_TYPE_META[type_id]
+        result["logical_name"] = result["logical_name"] or meta["logical_name"]
+        result["format"] = "general_trie"
+        result["encoding"] = meta["encoding"]
+        result["header"] = hdr
+        stream = verify_record_stream(data, hdr, type_id)
+        result.update(stream)
+        if stream.get("sample_decode_ok") is False:
+            result["verified"] = False
+        return result
+
+    if type_id in CUSTOM_HEADER_SIZES:
+        hsz_expected = CUSTOM_HEADER_SIZES[type_id]
+        bdate_raw, hsz, sec_bytes = struct.unpack_from("<III", data, 4)
+        bdate = format_build_date(bdate_raw)
+        header_ok = (
+            hsz == hsz_expected
+            and bdate is not None
+            and (sec_bytes == len(data) if type_id != 31001 else sec_bytes <= len(data))
+        )
+        result["format"] = "custom_binary_trie"
+        result["encoding"] = "custom_binary"
+        result["header"] = {
+            "type_id": type_id,
+            "build_date": bdate,
+            "header_bytes": hsz,
+            "header_file_bytes": sec_bytes,
+        }
+        if not header_ok:
+            result["verified"] = False
+        return result
 
     result["format"] = "unknown"
     result["verified"] = False
@@ -567,18 +564,17 @@ def main() -> int:
     try:
         if args.self_test:
             report = run_self_test()
-            print(json.dumps(report, ensure_ascii=False, indent=2))
-            return 0 if report["self_test_passed"] else 1
-
-        if args.file is not None:
+            ok = bool(report["self_test_passed"])
+        elif args.file is not None:
             report = verify_single_file(args.file.expanduser())
             report["file"] = format_path(args.file)
-            print(json.dumps(report, ensure_ascii=False, indent=2))
-            return 0 if report["verified"] else 1
+            ok = bool(report["verified"])
+        else:
+            report = verify_bundle(args.bundle.expanduser(), args.inventory)
+            ok = bool(report["all_verified"])
 
-        report = verify_bundle(args.bundle.expanduser(), args.inventory)
         print(json.dumps(report, ensure_ascii=False, indent=2))
-        return 0 if report["all_verified"] else 1
+        return 0 if ok else 1
     except Exception as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
         return 1
