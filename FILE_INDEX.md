@@ -22,11 +22,11 @@
 | [AGENTS.md](AGENTS.md) | AI Agent 版本更新流程、核验门禁与分工规范 |
 | [FILE_INDEX.md](FILE_INDEX.md) | 仓库文件职责清单 |
 | [MODEL_HISTORY.md](MODEL_HISTORY.md) | 离线模型代际演进、分模型线历史 MD5 台账与客户端版本映射 |
-| [OFFLINE_MODEL_DOWNLOAD.md](OFFLINE_MODEL_DOWNLOAD.md) | 离线模型官方 CDN 直链、调度协议与 LuLu 防火墙规则 |
+| [OFFLINE_MODEL_DOWNLOAD.md](OFFLINE_MODEL_DOWNLOAD.md) | 离线模型 CDN 直链、下载调度协议、域名分类与 LuLu 防火墙规则 |
 | [PRIVACY.md](PRIVACY.md) | 收录范围、隐私脱敏与合规约束 |
-| [README.md](README.md) | 仓库入口、核心结论与复现命令 |
+| [README.md](README.md) | 仓库入口、分析全景、核心结论、资产总览与复现命令 |
 | [UPDATE_PROMPT.md](UPDATE_PROMPT.md) | 新版发布时的复用更新 Prompt |
-| [environment.json](environment.json) | 应用指纹、模型元数据与分析环境 |
+| [environment.json](environment.json) | 应用指纹、离线模型与随包词典元数据及分析环境 |
 | [requirements.txt](requirements.txt) | 验证与解包脚本的 Python 依赖 |
 
 ## scripts/

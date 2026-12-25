@@ -1,6 +1,6 @@
 # AI Agent 维护指南
 
-本仓库记录豆包输入法 macOS 离线语音模型与词表的静态分析结果、验证工具与架构文档。每次客户端新版发布时，由 AI Agent 配合仓库脚本完成核验与更新。可直接复制使用的触发 Prompt 见 [UPDATE_PROMPT.md](UPDATE_PROMPT.md)。
+本仓库记录豆包输入法 macOS 离线语音模型、词表/微模型混淆解密、联网接口与防火墙规则的静态分析结果及验证工具。每次客户端新版发布时，由 AI Agent 配合仓库脚本完成核验与更新。可直接复制使用的触发 Prompt 见 [UPDATE_PROMPT.md](UPDATE_PROMPT.md)。
 
 ## 基本准则
 
@@ -60,11 +60,11 @@
    git push origin main refs/tags/macos_<VERSION>
    ```
 
-   推送完成后，检查并更新 GitHub 仓库描述，只写当前版本和模型阵容，不提旧版本：
+   推送完成后，检查并更新 GitHub 仓库描述，覆盖当前版本与主要分析范围，不提旧版本：
 
    ```sh
    gh repo view --json nameWithOwner,description
-   gh repo edit --description "<仅描述当前版本与模型阵容的说明，不提旧版本>"
+   gh repo edit --description "<仅描述当前版本与主要分析范围，不提旧版本>"
    ```
 
 ## 脚本与 Agent 分工
