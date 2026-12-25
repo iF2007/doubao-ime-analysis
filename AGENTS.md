@@ -24,14 +24,17 @@
    - 如果只有主程序更新且模型未变，只刷新应用指纹、运行时标记、版本号与架构图标题，并按 [MODEL_HISTORY.md](MODEL_HISTORY.md#维护与可读性约定) 扩展客户端区间与映射行。
    - 如果模型、容器或推理架构发生变化，先对变化部分做静态与解包分析，再更新解包脚本、`model-config/`、`model-analysis/CONTAINER_AND_DECRYPTION.md`、报告 JSON、`comparison/ARCHITECTURE_COMPARISON.md`、架构图，并按 [MODEL_HISTORY.md](MODEL_HISTORY.md#维护与可读性约定) 更新代际总览与对应分表。
 
-2. 校验本地离线模型并按需提取或刷新元数据：
+2. 校验本地离线模型与随包词典并按需提取或刷新元数据：
 
    ```sh
    python3 model-analysis/verify_container.py --all
    python3 model-analysis/extract_model.py --all --verify-only
+   python3 lexicon-analysis/verify_lexicon.py --self-test
+   python3 lexicon-analysis/verify_lexicon.py
+   python3 lexicon-analysis/extract_lexicon.py --verify-only
    ```
 
-   如果这是初次提取新模型，先去掉 `--verify-only` 将模型解包到 `.local-data/`。如需同步 `comparison/runtime-markers.json` 或 `comparison/packed-mnn-layers.json`，运行：
+   如果这是初次提取新模型或词典，先去掉 `--verify-only` 将产物解包到 `.local-data/`。如需同步 `comparison/runtime-markers.json` 或 `comparison/packed-mnn-layers.json`，运行：
 
    ```sh
    python3 scripts/inspect_installation.py --write-runtime-markers
@@ -68,5 +71,5 @@
 
 以下任务分别由脚本和 Agent 承担：
 
-- 脚本负责确定性操作：指纹采集、全包字符串扫描、`runtime-markers.json` 与 `packed-mnn-layers.json` 生成、FLUTE 容器校验与解包，以及 JSON、链接、索引、隐私和跨文件一致性检查。
+- 脚本负责确定性操作：指纹采集、全包字符串扫描、`runtime-markers.json` 与 `packed-mnn-layers.json` 生成、FLUTE 容器校验与解包、随包词典校验与 `GeneralTrie` 解码，以及 JSON、链接、索引、隐私和跨文件一致性检查。
 - Agent 负责研判与修订：分析新模型或新推理后端的格式变化、更新文档正文、调整架构图结构，以及撰写 Git 提交信息与 GitHub 仓库描述。
